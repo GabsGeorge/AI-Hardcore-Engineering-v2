@@ -469,7 +469,9 @@ contrato não documentava os 422 que a API devolve para corpo inválido.
   parte recusada é trocada por um aviso e o turno é marcado `output:rewritten`. (4) Erro
   aprovado igual a zero vale para os seis tipos de erro plantados no conjunto, escritos para a
   medição, não para qualquer erro. **O que falta**: as perguntas de taxa no chat, o golden set e
-  `guard_rates.py` com ele ligado.
+  `guard_rates.py` com ele ligado. Uma reprodução sem modelo dos turnos gravados em 2026-12-23
+  dá 9 ou 10 de 10 nas três perguntas de taxa e **não valida a pergunta composta da máquina**
+  (sem veredito gravado em 18 de 20 turnos; nos 2 que têm, nenhuma resposta completa).
 - **O que**: na revalidação do QA (2026-11-26, 38 turnos com o modelo real) 7 respostas foram
   trocadas por "não encontrei base suficiente". A causa principal do QA (compostas julgadas sem os
   dados da conta) foi corrigida; dos 7 que sobraram, uns são acertos (número ou preço diferente da

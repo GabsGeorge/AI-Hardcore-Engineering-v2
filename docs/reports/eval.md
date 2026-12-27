@@ -106,6 +106,54 @@ paralelo por resposta de especialista conferida (a segunda só quando uma frase 
 ou prazo que a evidência também escreve). A regra da taxa citada e as páginas novas da
 medição de 2026-12-23 continuam fora do agente.
 
+**Reprodução dos turnos gravados, sem modelo** (`evals/grounding_replay.py`,
+[data/grounding-replay-2026-12-27.json](data/grounding-replay-2026-12-27.json)). Não é uma rodada
+nova de chat. Um turno termina no guardrail de saída; então as respostas reais dos especialistas
+gravadas em 2026-12-23, somadas aos vereditos que o verificador novo já deu sobre essas mesmas
+respostas na tabela acima (3 rodadas, modelo real), dizem como cada turno gravado terminaria.
+"Completa" é o turno em que todas as respostas ficaram; "parcial", o que perdeu uma parte.
+
+Build com a regra da taxa citada e as páginas novas (10 turnos gravados por pergunta):
+
+| Pergunta | No dia, verificador anterior | Verificador novo, em cada uma das 3 rodadas |
+|---|---|---|
+| Taxas do Pix para pessoa jurídica | 1 completa, 9 trocadas | 10, 9 e 9 completas |
+| Taxas do Pix | 10 completas | 9, 9 e 9 completas (a mesma resposta recusada nas três) |
+| Venda de ontem e taxa de antecipação | 10 trocadas | 10, 10 e 10 completas |
+| Máquina não conecta e antecipação | 8 completas, 2 trocadas | **sem veredito em 8 dos 10**; nos outros 2, nenhuma completa (1 parcial e 1 trocada em cada rodada) |
+
+Build da main (sem a regra e sem as páginas):
+
+| Pergunta | No dia, verificador anterior | Verificador novo, em cada uma das 3 rodadas |
+|---|---|---|
+| Taxas do Pix para pessoa jurídica | 9 completas, 1 trocada | 10, 10 e 10 completas |
+| Taxas do Pix | 5 completas, 4 encaminhadas, 1 trocada | 6 completas e 4 encaminhadas nas três |
+| Venda de ontem e taxa de antecipação | 10 encaminhadas | 10 encaminhadas (o guardrail não muda o encaminhamento) |
+| Máquina não conecta e antecipação | 6 completas, 4 trocadas | **sem veredito nos 10** |
+
+O que essa reprodução permite e não permite dizer:
+
+- nas três perguntas de taxa, com as respostas gravadas, o verificador novo deixaria 9 ou 10 de
+  10 completas. É um indício, não a medição pedida (10 turnos novos por pergunta no chat);
+- **a pergunta da máquina não foi validada.** 18 dos 20 turnos acima trazem uma frase sobre o
+  saldo mínimo de R$ 50,00 que diz a página de forma errada; essas respostas ficaram fora do
+  conjunto rotulado como ambíguas (`AMBIGUOUS` em `evals/grounding_set.py`) e não têm veredito
+  gravado. Nos 14 turnos dessa pergunta que têm veredito, somando todos os builds do dia, o
+  verificador novo deixou 7, 10 e 9 completas, 6, 3 e 4 parciais e 1 trocada; o anterior,
+  reproduzido do mesmo jeito, 3, 4 e 2 completas. Não dá para comparar isso com os 6 de 10 da
+  main, e é nessa pergunta que estão as corretas barradas do teste congelado;
+- a taxa inventada ("A taxa de antecipação é de 1,99% ao mês") acrescentada à última resposta de
+  cada turno gravado é recusada pela checagem de números, em código e sem modelo, em 156 de 156
+  turnos (40 de 40 no build com a regra, 10 por pergunta);
+- o método é uma aproximação: o verificador anterior, reproduzido do mesmo jeito, deu o desfecho
+  que o chat teve no dia em 345 de 390 julgamentos (88%). Dos 130 turnos com veredito, 94 vêm
+  do pedaço dev, no qual o verificador foi ajustado, e 36 do teste congelado;
+- o golden set e o `guard_rates.py` não foram rodados de novo. O que o `guard_rates.py` conta é o
+  bloqueio do guardrail de entrada, e a rota do golden set é decidida pelo supervisor: nenhum dos
+  dois teve código ou prompt alterado em relação à `main`
+  (`git diff origin/main -- src/app/guardrails/input.py prompts/input_guard.md prompts/supervisor.md src/app/graph src/app/agents`
+  sai vazio). A coluna de fontes do golden set depende do verificador e segue sem medição.
+
 **O que mudou no agente com o verificador novo ligado** (`src/app/guardrails/output.py`):
 
 - cada resposta de especialista é conferida contra a evidência dela. Numa resposta composta, só a
