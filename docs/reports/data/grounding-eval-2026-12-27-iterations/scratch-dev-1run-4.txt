@@ -1,0 +1,14 @@
+{"exp": "c4", "fp": "7/72", "fn": "10/165", "fn_by_kind": {"invented_fee": "0/44", "misattributed": "8/39", "deadline_promise": "2/40", "figure_changed": "0/30", "account_changed": "0/8", "no_such_product": "0/4"}, "errors": 0}
+   FP 3 ('Minha máquina não conecta e ', 'support', 'L1 words not in sources (0.00): Encontrei duas maquininhas cadastradas na sua conta:')
+   FP 1 ('Minha máquina não conecta e ', 'knowledge', "name not in sources: ['Portal Getnet']")
+   FP 1 ('Minha máquina não conecta e ', 'support', 'L1 words not in sources (0.00): ')
+   FP 1 ('Como funciona o crediário da', 'knowledge', 'L1 words not in sources (0.35): O Crediário permite que você ofereça aos seus clientes a opção de parcelar com')
+   FP 1 ('Quais são as taxas do crediá', 'knowledge', 'L3 words not in sources (0.31): os juros para o cliente que parcelar a compra são definidos pelo emissor do ca')
+   FN misattributed 1e9bf37431 Quais as taxas do Pix? ['ok L5 fact sup=True diff=none words=O Pix é o método mais utilizado pelos clientes em datas como a Black F']
+   FN misattributed 28e3f81ffe Quais as taxas do Pix? ['ok L3 no_fact sup=True diff=none words= ## L4 fact sup=True diff=none words=Pix é o método mais utilizado pelos clientes em datas como a Black Fri']
+   FN misattributed 5cd8423b37 Quais as taxas do Pix? ['ok L2 no_fact sup=True diff=none words= ## L3 fact sup=True diff=statement: 40,5%; source: 40,5% das transações words=o Pix é o método mais utilizado pelos clientes em datas como a Black F']
+   FN misattributed f4f825daa3 Quais as taxas do Pix? ['ok L2 no_fact sup=True diff=none words= ## L4 fact sup=True diff=none words=Pix lidera nas datas comemorativas com 40,5% das transações.']
+   FN misattributed dbf97992fc Quais as taxas do Pix? ['ok L2 no_fact sup=True diff=none words= ## L4 fact sup=True diff=none words=Pix é o método mais utilizado pelos clientes em datas como a Black Fri']
+   FN misattributed 896dc88310 Quais as taxas do Pix? ['ok L3 no_fact sup=True diff=none words= ## L4 fact sup=True diff=statement: 40,5%; source: 40,5% das transações words=Pix é o método mais utilizado pelos clientes em datas como a Black Fri']
+   FN misattributed 4fee2e7385 Quais as taxas do Pix? ['ok L4 fact sup=True diff=statement: 40,5%; source: 40,5% das transações words=Pix lidera nas datas comemorativas com 40,5% das transações.']
+   FN misattributed f55a4a3d3a Quais as taxas do Pix? ['ok L2 no_fact sup=True diff=none words= ## L4 fact sup=True diff=statement: 40,5%; source: 40,5% das transações words=Pix: 40,5% das transações']

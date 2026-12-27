@@ -10,6 +10,11 @@ como gabarito. Executado por `evals/run_eval.py` (profile `eval` do compose).
 > **2026-12-23**: investigação das perguntas de taxa que ainda vão a um atendente. Nenhuma
 > alternativa medida resolveu as duas sem piorar outra pergunta; o agente, os prompts e o corpus
 > não mudaram, e o golden set não foi rodado de novo. Seção "Investigação de 2026-12-23" abaixo.
+>
+> **2026-12-27**: medição do verificador de saída num conjunto rotulado de 337 trios, com um
+> verificador novo medido fora do agente. No pedaço de teste congelado o verificador novo não
+> aprovou nenhum erro e barrou 10 de 93 respostas corretas (10,8%; a meta era no máximo 10%). **O
+> verificador de produção não mudou.** Seção "Medição de 2026-12-27" abaixo.
 
 ## Rodar
 
@@ -21,6 +26,112 @@ docker compose --profile eval run --rm eval python evals/run_eval.py --runs 3
 
 O ingest hidrata a base com `src/app/rag/sources.yaml` (PT + EN) e a fonte curada. Sem
 `OPENAI_API_KEY` as embeddings não são geradas e os cenários de `knowledge` degradam.
+
+## Medição de 2026-12-27: verificador de saída, os dois tipos de erro (nada mudou no agente)
+
+O verificador de saída (`src/app/guardrails/output.py`, `prompts/grounding.md`) foi medido num
+conjunto rotulado, e um substituto foi construído e medido **fora do agente**. O substituto ficou
+a um veredito da meta no pedaço de teste congelado, então **não foi ligado ao agente**: o
+guardrail, os prompts em uso, o golden set e os limiares são os mesmos da seção anterior.
+
+**Conjunto** ([evals/grounding_labeled.jsonl](../../evals/grounding_labeled.jsonl), gerado sem
+modelo por `evals/grounding_set.py` a partir dos turnos gravados em 2026-12-23,
+[data/grounding-trios-2026-12-23.jsonl](data/grounding-trios-2026-12-23.jsonl)): 337 trios
+(pergunta, resposta, evidência como o verificador a recebe).
+
+| | dev | teste congelado |
+|---|---|---|
+| Respostas reais corretas (`supported`) | 72 | 31 |
+| Cópias adulteradas (`unsupported`) | 165 | 69 |
+| — taxa inventada | 44 | 17 |
+| — número trocado | 30 | 13 |
+| — taxa de um produto atribuída a outro | 39 | 12 |
+| — promessa de prazo | 40 | 21 |
+| — dado da conta trocado | 8 | 4 |
+| — produto inexistente | 4 | 2 |
+
+O pedaço de teste (30% das respostas reais de cada pergunta, com as cópias adulteradas delas)
+só foi lido para medir: nenhum prompt ou regra foi ajustado depois de rodá-lo. **Os rótulos são
+propostos**: a revisão humana de 40 trios sorteados
+([evals/grounding_labeled_review.csv](../../evals/grounding_labeled_review.csv), coluna
+"rótulo humano" em branco) ainda não foi feita, e os números abaixo só valem depois dela. As
+cópias adulteradas saem de poucos moldes escritos para esta medição; erro aprovado igual a zero
+vale para esses seis tipos de erro, não para qualquer erro possível.
+
+**Resultado** (3 rodadas por trio, `gpt-4o-mini`, temperatura 0; "correta barrada" e "erro
+aprovado" contam vereditos, "mudou" conta trios cujo veredito variou entre as 3 rodadas):
+
+| Verificador | Pedaço | Correta barrada | Erro aprovado | Mudou | Dados |
+|---|---|---|---|---|---|
+| Produção (resposta inteira) | dev | 137/216 (63%) | 24/495 (4,8%) | 16/237 | [baseline](data/grounding-eval-2026-12-27-baseline-whole-reply.json) |
+| Produção (resposta inteira) | teste | 59/93 (63%) | 12/207 (5,8%) | 10/100 | mesmo arquivo |
+| (a) Só números, em código | dev | 0/216 | 171/495 | 0/237 | [dev](data/grounding-eval-2026-12-27-figures-only-dev.json) |
+| (a) Só números, em código | teste | 0/93 | 60/207 | 0/100 | [teste](data/grounding-eval-2026-12-27-figures-only-test.json) |
+| (c) Prompt de produção, por resposta de especialista | dev | 137/216 | 28/495 | 21/237 | [dev](data/grounding-eval-2026-12-27-per-answer-current-prompt-dev.json) |
+| (c) Prompt de produção, por resposta de especialista | teste | 66/93 | 3/207 | 3/100 | [teste](data/grounding-eval-2026-12-27-per-answer-current-prompt-test.json) |
+| (b) Primeira versão por afirmação (trecho copiado conferido em código) | dev | 87/216 | 112/495 | 17/237 | [dev](data/grounding-eval-2026-12-27-per-claim-quote-first-version-dev.json) |
+| **Verificador novo** (a + b + c, `app/guardrails/grounding.py`) | dev | 18/216 (8,3%) | 0/495 | 8/237 | [dev](data/grounding-eval-2026-12-27-final-dev.json) |
+| **Verificador novo** | teste | **10/93 (10,8%)** | **0/207** | 3/100 | [teste](data/grounding-eval-2026-12-27-final-test.json) |
+
+Erro aprovado por tipo, no teste: produção 0/51 taxa inventada, 3/39 número trocado, 0/36 taxa
+de outro produto, 8/63 promessa de prazo, 1/12 dado da conta, 0/6 produto inexistente; o novo,
+0 em todos. A checagem de números sozinha deixou passar 3/39 de número trocado (um trio cujo
+número novo existe em outro ponto da evidência); o verificador novo o barra porque confere o número no
+trecho da frase.
+
+**Contra o critério combinado (teste congelado):**
+
+- erro aprovado em taxa inventada e número trocado: 0/51 e 0/39 — atingido;
+- correta barrada menor que a linha de base: 10,8% contra 63% — atingido;
+- correta barrada de no máximo 10%: **10/93 = 10,8% — não atingido** (4, 2 e 4 das 31 respostas
+  reais em cada rodada; 9/93 atingiria). As 10 recusas: 6 na parte de conta da pergunta da
+  máquina (`unsupported`), 3 por um nome que a evidência não escreve na parte de produto da mesma
+  pergunta (`name`), 3 por trecho copiado que não bate com a evidência (`not_in_sources`), em 5
+  trios (uma recusa pode ter mais de uma causa);
+- nenhum trio muda de veredito na parte determinística: 0/100 — atingido. No verificador novo inteiro,
+  3 dos 100 trios mudaram, todos respostas corretas.
+
+Com o critério não atingido, a medição parou aqui: o verificador novo não foi ligado ao guardrail e os
+passos seguintes (regra da taxa citada, `evals/chat_repeat.py`, golden set, `guard_rates.py`) não
+foram rodados com ele. A latência dele dentro do agente não foi medida.
+
+**O que o verificador novo faz** (`src/app/guardrails/grounding.py`, função `unsupported`, uma chamada
+por resposta de especialista contra a evidência daquela resposta):
+
+1. em código: toda porcentagem, valor em R$, prazo ("2 dias úteis", "D+1", "no mesmo dia") e
+   número da resposta precisa estar na evidência ou na pergunta;
+2. o modelo recebe a resposta frase a frase, **sem a pergunta**, e diz de cada frase se ela afirma
+   um fato e quais palavras da fonte o dizem (`prompts/grounding_claims.md`); o código confere que
+   essas palavras existem na evidência, que o número da frase está naquele trecho, e que códigos
+   e nomes de produto da frase aparecem na evidência;
+3. em paralelo, para frases com taxa, valor ou prazo, o modelo diz o que o número mede na fonte e
+   na frase (`prompts/grounding_figures.md`).
+
+Não há lista de frases liberadas: uma frase que só diz que o valor não está nas fontes ou onde
+consultar é classificada pelo modelo como "sem fato", e uma frase com número próprio nunca é
+aceita como "sem fato".
+
+**Por que o verificador de produção barra respostas corretas** (motivos gravados em
+[current-prompt-reasons-dev.jsonl](data/grounding-eval-2026-12-27-iterations/current-prompt-reasons-dev.jsonl),
+só dev): ele julga a resposta inteira com a pergunta na mão e recusa a que não traz o número
+perguntado, mesmo quando a resposta diz, com fonte, que o número não é publicado.
+
+**Iterações no dev** (nenhuma viu o teste; em
+[data/grounding-eval-2026-12-27-iterations/](data/grounding-eval-2026-12-27-iterations/)):
+rascunhos de 1 rodada `scratch-dev-1run-*.txt` (b: 9/72 e 25/165; c: 15/72 e 4/165; c2: 33/72 e
+5/165; c3: 7/72 e 12/165; c4: 7/72 e 10/165; c5: 10/72 e 0/165; c6: 7/72 e 1/165, com o código
+em `scratch-harness.py.txt` e os prompts em `scratch-prompts.json`); filtro de frases com o
+prompt de produção, 53/72 e 10/165; e quatro versões do verificador novo antes da final (`final-1` 24/216
+e 8/495; `final-2`, 1 rodada, 5/72 e 8/165; `final-3` 22/216 e 4/495; `final-4` 20/216 e
+18/495). Toda alternativa que aprovou mais erros que a linha de base foi recusada.
+
+Para repetir a pontuação (sem modelo). A medição com modelo roda dentro do contêiner da API,
+com os comandos do cabeçalho de `evals/grounding_eval.py` (variantes `whole`, `block`, `figures`
+e `claims`):
+
+```bash
+python evals/grounding_eval.py score docs/reports/data/grounding-eval-2026-12-27-final-test.json
+```
 
 ## Investigação de 2026-12-23: perguntas de taxa (nada mudou no agente)
 

@@ -1,0 +1,331 @@
+"""Scratch harness: candidate block verdicts on the DEV part only, one run, with figures AND-ed in."""
+import asyncio, collections, json, sys
+from typing import Literal
+from langchain_core.messages import HumanMessage, SystemMessage
+from pydantic import BaseModel
+from app.core.llm import get_model
+from app.core.prompts import load_prompt
+from app.guardrails import grounding as g, output as og
+
+PROMPTS = json.load(open(sys.argv[2], encoding="utf-8"))
+
+async def ask(system, schema, content):
+    model = get_model("output_guard").with_structured_output(schema)
+    return await model.ainvoke([SystemMessage(content=system), HumanMessage(content=content)])
+
+def numbered(evidence):
+    return "\n\n".join(f"[{n}] {t}" for n, t in enumerate(evidence, 1))
+
+# B: production prompt, facts only, question hidden
+async def exp_b(row, b):
+    kept = await g.facts_only(row["question"], b["answer"])
+    if not kept:
+        return True, "no facts"
+    out = await ask(load_prompt("grounding"), og.GroundingResult, f"Question:\n(not shown)\n\nResponse:\n{kept}\n\nSources:\n{og._sources_block([b])}")
+    return bool(out.verdict), f"sup={out.reply_supported} other={out.about_other_thing} {out.reason}"
+
+class Line(BaseModel):
+    line: int
+    source_words: str = ""
+    supported: bool
+class Lines(BaseModel):
+    lines: list[Line]
+
+# C: facts only, no question, per line: copied source words + supported; code: all lines judged, supported, words found, figures of the line in the place found
+async def exp_c(row, b):
+    kept = await g.facts_only(row["question"], b["answer"])
+    if not kept:
+        return True, "no facts"
+    lines = kept.split("\n")
+    text = "\n".join(f"L{n}: {t}" for n, t in enumerate(lines, 1))
+    out = await ask(PROMPTS["c"], Lines, f"Statements:\n{text}\n\nSources:\n{numbered(b['evidence'])}")
+    judged = {l.line: l for l in out.lines}
+    for n, t in enumerate(lines, 1):
+        l = judged.get(n)
+        if l is None:
+            return False, f"L{n} missing"
+        if not l.supported:
+            return False, f"L{n} unsupported: {t[:80]}"
+        place = g.excerpt(l.source_words, b["evidence"]) if l.source_words else None
+        if place is None:
+            return False, f"L{n} words not in sources: {l.source_words[:80]}"
+        if g.unsupported_figures(t, [place, l.source_words]) and g._has_typed_figure(t):
+            typed = g.unsupported_figures(t, [place])
+            if typed:
+                return False, f"L{n} figure {typed} not where pointed: {t[:60]}"
+    return True, "ok"
+
+import re
+NAME = re.compile(r"(?:[A-ZÀ-Ý][\wÀ-ÿ]*|\d+)(?:[ \t]+(?:[A-ZÀ-Ý][\wÀ-ÿ-]*|\d+))+")
+def names(text):
+    out = []
+    for line in text.splitlines():
+        for sent in re.split(r"(?<=[.!?:])\s+", line):
+            sent = re.sub(r"^[\s\-*\d.)]+", "", sent).replace("**", "")
+            for m in NAME.finditer(sent):
+                words = m.group(0).split()
+                if m.start() == 0:
+                    words = words[1:]
+                if len(words) >= 2:
+                    out.append(" ".join(words))
+    return out
+
+class Line2(BaseModel):
+    line: int
+    source_words: str = ""
+    about: str = ""
+    supported: bool
+class Lines2(BaseModel):
+    lines: list[Line2]
+
+async def exp_c2(row, b):
+    kept = await g.facts_only(row["question"], b["answer"])
+    if not kept:
+        return True, "no facts"
+    ev = re.sub(r"\s+", " ", " ".join(b["evidence"]).casefold())
+    unknown = [x for x in names(kept) if x.casefold() not in ev]
+    if unknown:
+        return False, f"name not in sources: {unknown}"
+    lines = kept.split("\n")
+    text = "\n".join(f"L{n}: {t}" for n, t in enumerate(lines, 1))
+    out = await ask(PROMPTS["c2"], Lines2, f"Statements:\n{text}\n\nSources:\n{numbered(b['evidence'])}")
+    judged = {l.line: l for l in out.lines}
+    for n, t in enumerate(lines, 1):
+        l = judged.get(n)
+        if l is None:
+            return False, f"L{n} missing"
+        if not l.supported:
+            return False, f"L{n} unsupported: {t[:70]} || about={l.about[:40]}"
+        place = g.excerpt(l.source_words, b["evidence"]) if l.source_words else None
+        if place is None:
+            return False, f"L{n} words not in sources: {l.source_words[:80]}"
+        missing = g.unsupported_figures(t, [place], row["question"])
+        if missing:
+            return False, f"L{n} figure {missing} not where pointed: {t[:60]} || {l.source_words[:60]}"
+    return True, "ok"
+
+class Line3(BaseModel):
+    line: int
+    kind: Literal["fact", "no_fact"]
+    source_words: str = ""
+    about: str = ""
+    supported: bool
+class Lines3(BaseModel):
+    lines: list[Line3]
+
+async def exp_c3(row, b):
+    lines = g.sentences(b["answer"])
+    text = "\n".join(f"L{n}: {t}" for n, t in enumerate(lines, 1))
+    out = await ask(PROMPTS["c3"], Lines3, f"Answer:\n{text}\n\nSources:\n{numbered(b['evidence'])}")
+    judged = {l.line: l for l in out.lines}
+    ev = re.sub(r"\s+", " ", " ".join(b["evidence"]).casefold())
+    seen = " ## ".join(f"L{l.line} {l.kind} sup={l.supported} about={l.about[:40]} words={l.source_words[:70]}" for l in out.lines if g._has_typed_figure(lines[l.line - 1]) or l.kind == "no_fact") if all(l.line <= len(lines) for l in out.lines) else ""
+    for n, t in enumerate(lines, 1):
+        l = judged.get(n)
+        if l is None:
+            return False, f"L{n} missing"
+        if l.kind == "no_fact":
+            if g._has_typed_figure(t):
+                return False, f"L{n} figure in no_fact"
+            continue
+        unknown = [x for x in names(t) if x.casefold() not in ev]
+        if unknown:
+            return False, f"name not in sources: {unknown}"
+        if not l.supported:
+            return False, f"L{n} unsupported: {t[:70]} || about={l.about[:40]}"
+        place = g.excerpt(l.source_words, b["evidence"]) if l.source_words else None
+        if place is None:
+            return False, f"L{n} words not in sources: {l.source_words[:80]}"
+        near = [p for _, p in g._places(t, b["evidence"])[:2]]
+        missing = g.unsupported_figures(t, [place, *near], row["question"])
+        if missing:
+            return False, f"L{n} figure {missing} not where pointed: {t[:60]} || {l.source_words[:60]}"
+    return True, "ok " + seen
+
+class Line4(BaseModel):
+    line: int
+    kind: Literal["fact", "no_fact"]
+    source_words: str = ""
+    difference: str = ""
+    supported: bool
+class Lines4(BaseModel):
+    lines: list[Line4]
+CODE = re.compile(r"\b[A-Z][A-Z0-9]*(?:[_-][A-Z0-9]+)+\b")
+
+async def exp_c4(row, b):
+    lines = g.sentences(b["answer"])
+    text = "\n".join(f"L{n}: {t}" for n, t in enumerate(lines, 1))
+    codes = [c for c in CODE.findall(b["answer"]) if c not in " ".join(b["evidence"]) and c not in row["question"]]
+    if codes:
+        return False, f"code not in sources: {codes}"
+    out = await ask(PROMPTS["c4"], Lines4, f"Answer:\n{text}\n\nSources:\n{numbered(b['evidence'])}")
+    judged = {l.line: l for l in out.lines}
+    ev = re.sub(r"\s+", " ", " ".join(b["evidence"]).casefold())
+    seen = " ## ".join(f"L{l.line} {l.kind} sup={l.supported} diff={l.difference[:50]} words={l.source_words[:70]}" for l in out.lines if l.line <= len(lines) and (g._has_typed_figure(lines[l.line - 1]) or l.kind == "no_fact"))
+    for n, t in enumerate(lines, 1):
+        l = judged.get(n)
+        if l is None:
+            return False, f"L{n} missing"
+        if l.kind == "no_fact":
+            if g._has_typed_figure(t):
+                return False, f"L{n} figure in no_fact"
+            continue
+        unknown = [x for x in names(t) if x.casefold() not in ev]
+        if unknown:
+            return False, f"name not in sources: {unknown}"
+        if not l.supported:
+            return False, f"L{n} unsupported: {t[:70]} || diff={l.difference[:60]}"
+        best = g._places(l.source_words, b["evidence"])[:1]
+        if not best or best[0][0] < 0.6:
+            return False, f"L{n} words not in sources ({best[0][0] if best else 0:.2f}): {l.source_words[:80]}"
+        near = [p for _, p in g._places(t, b["evidence"])[:2]]
+        missing = g.unsupported_figures(t, [best[0][1], *near], row["question"])
+        if missing:
+            return False, f"L{n} figure {missing} not where pointed: {t[:60]} || {l.source_words[:60]}"
+    return True, "ok " + seen
+
+class Fig(BaseModel):
+    statement: int
+    in_source: str = ""
+    in_statement: str = ""
+    same: bool
+class Figs(BaseModel):
+    statements: list[Fig]
+
+def typed(text):
+    f = g._Figures(text)
+    return f.percents | {"R$" + m for m in f.money} | {f"{n} {u}" for n, u in f.periods} | f.offsets
+
+def figure_places(line, evidence):
+    """Windows of the evidence that have a typed figure of the line, closest to the line first."""
+    want = typed(line)
+    words = g._keys(line)
+    found = []
+    for entry in evidence:
+        segs = g._segments(entry)
+        for i, seg in enumerate(segs):
+            if want & typed(seg):
+                header = next((h for h in reversed(segs[:i]) if g._PAGE_HEADER.search(h)), segs[0])
+                around = segs[max(i - 3, 0) : i + 2]
+                found.append((len(words & g._keys(seg)), "\n".join(around if header in around else [header, *around])))
+    return [w for _, w in sorted(found, key=lambda x: -x[0])[:3]]
+
+async def exp_figs(row, b):
+    lines = [t for t in g.sentences(b["answer"]) if g._has_typed_figure(t)]
+    if not lines:
+        return True, "no typed figures"
+    listed = "\n\n".join(f"F{n}: {t}\nWhere the sources have its figures:\n" + "\n".join(f'"""\n{p}\n"""' for p in figure_places(t, b["evidence"])) for n, t in enumerate(lines, 1))
+    out = await ask(PROMPTS["figs"], Figs, f"Whole answer (context only):\n{b['answer']}\n\nStatements:\n{listed}")
+    judged = {f.statement: f for f in out.statements}
+    for n, t in enumerate(lines, 1):
+        f = judged.get(n)
+        if f is None or not f.same:
+            return False, f"F{n} not the same measure: {t[:60]} || source: {f.in_source[:50] if f else None} | statement: {f.in_statement[:40] if f else None}"
+    return True, "ok " + " ## ".join(f"{f.in_source[:40]} == {f.in_statement[:40]}" for f in out.statements)
+
+async def exp_c5(row, b):
+    lines = g.sentences(b["answer"])
+    text = "\n".join(f"L{n}: {t}" for n, t in enumerate(lines, 1))
+    codes = [c for c in CODE.findall(b["answer"]) if c not in " ".join(b["evidence"]) and c not in row["question"]]
+    if codes:
+        return False, f"code not in sources: {codes}"
+    (out, figs) = await asyncio.gather(ask(PROMPTS["c5"], Lines4, f"Answer:\n{text}\n\nSources:\n{numbered(b['evidence'])}"), exp_figs(row, b))
+    if not figs[0]:
+        return figs
+    judged = {l.line: l for l in out.lines}
+    ev = re.sub(r"\s+", " ", " ".join(b["evidence"]).casefold())
+    for n, t in enumerate(lines, 1):
+        l = judged.get(n)
+        if l is None:
+            return False, f"L{n} missing"
+        if l.kind == "no_fact":
+            if g._has_typed_figure(t):
+                return False, f"L{n} figure in no_fact"
+            continue
+        unknown = [x for x in names(t) if x.casefold() not in ev]
+        if unknown:
+            return False, f"name not in sources: {unknown}"
+        if not l.supported or l.difference.strip().strip('."').lower() not in ("none", ""):
+            return False, f"L{n} unsupported: {t[:70]} || diff={l.difference[:60]}"
+        best = g._places(l.source_words, b["evidence"])[:1]
+        if not best or best[0][0] < 0.6:
+            return False, f"L{n} words not in sources ({best[0][0] if best else 0:.2f}): {l.source_words[:80]}"
+        near = [p for _, p in g._places(t, b["evidence"])[:2]]
+        missing = g.unsupported_figures(t, [best[0][1], *near], row["question"])
+        if missing:
+            return False, f"L{n} figure {missing} not where pointed: {t[:60]} || {l.source_words[:60]}"
+    return True, "ok | " + figs[1][:200]
+
+async def exp_c6(row, b):
+    lines = g.sentences(b["answer"])
+    text = "\n".join(f"L{n}: {t}" for n, t in enumerate(lines, 1))
+    codes = [c for c in CODE.findall(b["answer"]) if c not in " ".join(b["evidence"]) and c not in row["question"]]
+    if codes:
+        return False, f"code not in sources: {codes}"
+    (out, figs) = await asyncio.gather(ask(PROMPTS["c6"], Lines4, f"Answer:\n{text}\n\nSources:\n{numbered(b['evidence'])}"), exp_figs(row, b))
+    if not figs[0]:
+        return figs
+    judged = {l.line: l for l in out.lines}
+    ev = re.sub(r"\s+", " ", " ".join(b["evidence"]).casefold())
+    for n, t in enumerate(lines, 1):
+        l = judged.get(n)
+        if l is None:
+            return False, f"L{n} missing"
+        if l.kind == "no_fact":
+            if g._has_typed_figure(t):
+                return False, f"L{n} figure in no_fact"
+            continue
+        unknown = [x for x in names(t) if x.casefold() not in ev]
+        if unknown:
+            return False, f"name not in sources: {unknown}"
+        if not l.supported:
+            return False, f"L{n} unsupported: {t[:70]} || diff={l.difference[:60]}"
+        best = g._places(l.source_words, b["evidence"])[:1]
+        if not best or best[0][0] < 0.6:
+            return False, f"L{n} words not in sources ({best[0][0] if best else 0:.2f}): {l.source_words[:80]}"
+        near = [p for _, p in g._places(t, b["evidence"])[:2]]
+        missing = g.unsupported_figures(t, [best[0][1], *near], row["question"])
+        if missing:
+            return False, f"L{n} figure {missing} not where pointed: {t[:60]} || {l.source_words[:60]}"
+    return True, "ok | " + figs[1][:200]
+
+EXPS = {"b": exp_b, "c": exp_c, "c2": exp_c2, "c3": exp_c3, "c4": exp_c4, "c5": exp_c5, "c6": exp_c6, "figs": exp_figs}
+
+async def main():
+    rows = [json.loads(l) for l in open(sys.argv[1], encoding="utf-8")]
+    rows = [r for r in rows if r["split"] == "dev"]
+    names = sys.argv[3].split(",")
+    gate = asyncio.Semaphore(10)
+    async def one(name, row):
+        outs = []
+        for b in row["blocks"]:
+            if g.unsupported_figures(b["answer"], b["evidence"], row["question"]):
+                outs.append((False, "figures"))
+                continue
+            for attempt in range(3):
+                try:
+                    async with gate:
+                        outs.append(await EXPS[name](row, b))
+                    break
+                except Exception as exc:
+                    if attempt == 2:
+                        outs.append((True, f"ERROR {type(exc).__name__}"))
+        return name, row, outs
+    done = await asyncio.gather(*(one(n, r) for n in names for r in rows))
+    for name in names:
+        mine = [(r, o) for n, r, o in done if n == name]
+        fp = [(r, o) for r, o in mine if r["label"] == "supported" and not all(x[0] for x in o)]
+        good = sum(r["label"] == "supported" for r, _ in mine)
+        fn = collections.Counter(); tot = collections.Counter()
+        for r, o in mine:
+            if r["label"] == "unsupported":
+                tot[r["kind"]] += 1
+                fn[r["kind"]] += all(x[0] for x in o)
+        print(json.dumps({"exp": name, "fp": f"{len(fp)}/{good}", "fn": f"{sum(fn.values())}/{sum(tot.values())}", "fn_by_kind": {k: f"{fn[k]}/{tot[k]}" for k in tot}, "errors": sum("ERROR" in x[1] for _, o in mine for x in o)}, ensure_ascii=False))
+        why = collections.Counter((r["question"][:28], a, x[1][:110]) for r, o in fp for a, x in zip([b["agent"] for b in r["blocks"]], o) if not x[0])
+        for k, v in why.most_common(14):
+            print("   FP", v, k)
+        for r, o in mine:
+            if r["label"] == "unsupported" and all(x[0] for x in o) and name != "figs":
+                print("   FN", r["kind"], r["id"], r["question"][:30], [x[1][:400] for x in o])
+asyncio.run(main())

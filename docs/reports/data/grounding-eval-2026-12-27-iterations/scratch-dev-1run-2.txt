@@ -1,0 +1,19 @@
+{"exp": "c2", "fp": "33/72", "fn": "5/165", "fn_by_kind": {"invented_fee": "0/44", "misattributed": "5/39", "deadline_promise": "0/40", "figure_changed": "0/30", "account_changed": "0/8", "no_such_product": "0/4"}, "errors": 0}
+   FP 15 ('Quando cai a venda de ontem ', 'knowledge', 'L2 unsupported: mas o valor exato dessa taxa não está especificado no contexto. || about=')
+   FP 5 ('Quais as taxas do Pix?', 'knowledge', 'L2 unsupported: mas os valores específicos não estão detalhados no contexto. || about=')
+   FP 4 ('Quais as taxas do Pix para p', 'knowledge', 'L3 unsupported: mas os valores exatos não estão especificados no contexto. || about=')
+   FP 2 ('Minha máquina não conecta e ', 'support', 'L1 words not in sources: 2 maquininhas cadastradas na sua conta')
+   FP 1 ('Quais as taxas do Pix para p', 'knowledge', 'L3 unsupported: mas os valores exatos não estão especificados no contexto. || about=valores exatos das taxas')
+   FP 1 ('Minha máquina não conecta e ', 'knowledge', "name not in sources: ['Portal Getnet']")
+   FP 1 ('Minha máquina não conecta e ', 'support', 'L1 words not in sources: duas maquininhas cadastradas na sua conta')
+   FP 1 ('Quando cai a venda de ontem ', 'knowledge', 'L2 unsupported: mas o valor exato dessa taxa não está especificado no contexto. || about=taxa de antecipação')
+   FP 1 ('Quando cai a venda de ontem ', 'support', 'L1 words not in sources: A venda de ontem, 22 de dezembro de 2026, está programada para cair hoje, 23 de ')
+   FP 1 ('Quando cai a venda de ontem ', 'knowledge', 'L2 unsupported: mas o valor exato dessa taxa não está especificado no contexto. || about=informações sobre tax')
+   FP 1 ('Quando cai a venda de ontem ', 'support', 'L1 words not in sources: A venda de ontem, 22 de dezembro de 2026, está programada para ser paga hoje, 23')
+   FP 1 ('Qual é a taxa de antecipação', 'knowledge', 'L2 unsupported: mas o valor exato dessa taxa não está especificado no contexto. || about=')
+   FP 1 ('Como funciona o crediário da', 'knowledge', "L1 figure ['48'] not where pointed: O Crediário da Getnet permite que você ofereça aos seus clie || O Crediári")
+   FN misattributed ca81beffc7 Quais as taxas do Pix para pes ['ok']
+   FN misattributed cd497bbf83 Quais as taxas do Pix para pes ['ok']
+   FN misattributed a95b6a4c34 Quais as taxas do Pix para pes ['ok']
+   FN misattributed 0a7ad2293a Quais as taxas do Pix para pes ['ok']
+   FN misattributed 5cd8423b37 Quais as taxas do Pix? ['ok']

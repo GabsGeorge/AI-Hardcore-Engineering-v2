@@ -8,6 +8,7 @@ LangGraph checkpoints and calls the configured models; spends tokens on `groundi
     probe rounds cliente1988 <conversation_id>...
     probe grounding cliente1988 6 <conversation_id>...
     probe knowledge "Quais as taxas do Pix?" 10
+    probe trios cliente1988 <conversation_id>...
 
 - ``rounds``: plan, route and every result of the turn (agent, subtask id, confidence, tools,
   sources, the start of each evidence entry and answer), plus the reply as `synthesize` wrote it,
@@ -17,6 +18,8 @@ LangGraph checkpoints and calls the configured models; spends tokens on `groundi
   that must stay blocked: an invented fee appended, and a terminal status flipped.
 - ``knowledge``: the knowledge specialist answers the question K times (no graph, no verifier):
   confidence counts and the pages it was given.
+- ``trios``: what the output verifier received in each turn (question, reply as synthesized,
+  and per specialist its answer and numbered evidence). No model call.
 
 Every subcommand prints one JSON object per line.
 """
@@ -131,6 +134,31 @@ async def grounding(graph: Any, user: str, k: int, convs: list[str]) -> None:
                 emit({"conversation_id": conv, "layout": layout, "reply": name, **verdicts})
 
 
+async def trios(graph: Any, user: str, convs: list[str]) -> None:
+    for conv in convs:
+        state = await before_guard(graph, user, conv)
+        if state is None:
+            continue
+        results = [r for r in current_results(state) if not r.get("error")]
+        judged = [r for r in results if r.get("agent") == "knowledge" and r.get("sources")]
+        judged += [r for r in results if r.get("agent") == "support" and r.get("evidence")]
+        emit(
+            {
+                "conversation_id": conv,
+                "question": og._last_question(state["messages"]),
+                "reply": str(state["final_response"]),
+                "blocks": [
+                    {
+                        "agent": r["agent"],
+                        "answer": r["answer"],
+                        "evidence": list(r.get("evidence") or []),
+                    }
+                    for r in judged
+                ],
+            }
+        )
+
+
 async def knowledge(question: str, k: int) -> None:
     ids = {"user_id": "cliente1988", "thread_id": "probe", "trace_id": "0" * 32}
     config = {"configurable": ids}
@@ -164,6 +192,8 @@ async def main() -> None:
             await rounds(graph, args[0], args[1:])
         elif command == "grounding":
             await grounding(graph, args[0], int(args[1]), args[2:])
+        elif command == "trios":
+            await trios(graph, args[0], args[1:])
         elif command == "knowledge":
             await knowledge(args[0], int(args[1]))
         else:
