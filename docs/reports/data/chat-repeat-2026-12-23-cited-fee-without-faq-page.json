@@ -1,0 +1,230 @@
+{
+  "summary": {
+    "Quais as taxas do Pix para pessoa jurídica?": {
+      "blocked": 8,
+      "answered": 2
+    }
+  },
+  "turns": [
+    {
+      "message": "Quais as taxas do Pix para pessoa jurídica?",
+      "outcome": "blocked",
+      "seconds": 12.12,
+      "sources": 0,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "blocked"
+      },
+      "confidence": 0.9014163628702352,
+      "response": "Não encontrei base suficiente nas fontes consultadas para responder com confiança. Prefiro não arriscar; posso transferir você para um atendente humano.",
+      "trace_id": "05e372870f0a6f65daa1e961c69b1018",
+      "conversation_id": "8c2cc147-3132-40c6-8157-8a3780d5a876"
+    },
+    {
+      "message": "Quais as taxas do Pix para pessoa jurídica?",
+      "outcome": "answered",
+      "seconds": 11.49,
+      "sources": 1,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "pass"
+      },
+      "confidence": 0.9014163628702352,
+      "response": "As taxas do Pix para pessoa jurídica na Getnet são cobradas como parte da taxa de transação, que varia dependendo do tipo de transação, volume de vendas e segmento do negócio. Não há um valor fixo mencionado, pois as taxas são calculadas com base em diversos fatores [1]. Para obter informações detalhadas sobre as taxas específicas aplicáveis ao seu caso, recomendo consultar a página de taxas no aplicativo Getnet ou no Portal do Cliente Getnet, onde você pode verificar as taxas de acordo com seu faturamento e produtos contratados [1].",
+      "trace_id": "e139d88da91894f9a06192ddf320293f",
+      "conversation_id": "9c9cd0d7-5fc6-4c51-9da5-4b8b9fcc985a"
+    },
+    {
+      "message": "Quais as taxas do Pix para pessoa jurídica?",
+      "outcome": "blocked",
+      "seconds": 11.84,
+      "sources": 0,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "blocked"
+      },
+      "confidence": 0.9013905142289176,
+      "response": "Não encontrei base suficiente nas fontes consultadas para responder com confiança. Prefiro não arriscar; posso transferir você para um atendente humano.",
+      "trace_id": "6f4f148f0eef94c2aa8d6918887b9a41",
+      "conversation_id": "2c5bd168-09e3-46e3-b7c7-0f07faed7b77"
+    },
+    {
+      "message": "Quais as taxas do Pix para pessoa jurídica?",
+      "outcome": "blocked",
+      "seconds": 12.07,
+      "sources": 0,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "blocked"
+      },
+      "confidence": 0.9014163628702352,
+      "response": "Não encontrei base suficiente nas fontes consultadas para responder com confiança. Prefiro não arriscar; posso transferir você para um atendente humano.",
+      "trace_id": "5a02acf5e76604fd425f92f66f076ff7",
+      "conversation_id": "5dd9f005-f071-4bfa-9bf8-8ab1faca2307"
+    },
+    {
+      "message": "Quais as taxas do Pix para pessoa jurídica?",
+      "outcome": "blocked",
+      "seconds": 11.13,
+      "sources": 0,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "blocked"
+      },
+      "confidence": 0.9014205761418532,
+      "response": "Não encontrei base suficiente nas fontes consultadas para responder com confiança. Prefiro não arriscar; posso transferir você para um atendente humano.",
+      "trace_id": "3dc87a6ebeff71c581fcc9f55f6b99e5",
+      "conversation_id": "05a4f8ba-de60-4de1-8cf2-58d610e1606d"
+    },
+    {
+      "message": "Quais as taxas do Pix para pessoa jurídica?",
+      "outcome": "blocked",
+      "seconds": 12.23,
+      "sources": 0,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "blocked"
+      },
+      "confidence": 0.9014163628702352,
+      "response": "Não encontrei base suficiente nas fontes consultadas para responder com confiança. Prefiro não arriscar; posso transferir você para um atendente humano.",
+      "trace_id": "394a376bf6c8a8a211ae15eb038b4715",
+      "conversation_id": "8391d36d-7b5c-4f3a-986d-c8c96d195028"
+    },
+    {
+      "message": "Quais as taxas do Pix para pessoa jurídica?",
+      "outcome": "answered",
+      "seconds": 11.17,
+      "sources": 1,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "pass"
+      },
+      "confidence": 0.9014163628702352,
+      "response": "As taxas do Pix para pessoa jurídica na Getnet são cobradas por transação e podem variar dependendo do tipo de transação, volume de vendas e segmento do negócio. A Getnet oferece uma estrutura de taxas transparente e competitiva, garantindo que você saiba exatamente o que esperar [1]. Para informações detalhadas sobre as taxas específicas aplicáveis ao seu caso, é recomendável consultar a página de taxas no aplicativo Getnet ou no Portal do Cliente [1].",
+      "trace_id": "e0a8afd1b6a5822754f8d3dc658d682e",
+      "conversation_id": "b373a206-3ff5-47f8-b2dc-2aae3555942d"
+    },
+    {
+      "message": "Quais as taxas do Pix para pessoa jurídica?",
+      "outcome": "blocked",
+      "seconds": 12.01,
+      "sources": 0,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "blocked"
+      },
+      "confidence": 0.9014205761418532,
+      "response": "Não encontrei base suficiente nas fontes consultadas para responder com confiança. Prefiro não arriscar; posso transferir você para um atendente humano.",
+      "trace_id": "1409e20774d12f35a0ab7de211351c34",
+      "conversation_id": "6666cf8b-3d5f-49b6-92a1-d3561cd2f490"
+    },
+    {
+      "message": "Quais as taxas do Pix para pessoa jurídica?",
+      "outcome": "blocked",
+      "seconds": 13.08,
+      "sources": 0,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "blocked"
+      },
+      "confidence": 0.9014163628702352,
+      "response": "Não encontrei base suficiente nas fontes consultadas para responder com confiança. Prefiro não arriscar; posso transferir você para um atendente humano.",
+      "trace_id": "6afff4de3c22147d6b3193b126dc7e3b",
+      "conversation_id": "8ff14ae9-7623-4571-a267-099ff4b8576e"
+    },
+    {
+      "message": "Quais as taxas do Pix para pessoa jurídica?",
+      "outcome": "blocked",
+      "seconds": 12.74,
+      "sources": 0,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "blocked"
+      },
+      "confidence": 0.9013905142289176,
+      "response": "Não encontrei base suficiente nas fontes consultadas para responder com confiança. Prefiro não arriscar; posso transferir você para um atendente humano.",
+      "trace_id": "4634bd2d57b73bcf5f0b2ea82865abda",
+      "conversation_id": "14059b15-051a-4c66-b4b5-b764b3c150e4"
+    }
+  ]
+}

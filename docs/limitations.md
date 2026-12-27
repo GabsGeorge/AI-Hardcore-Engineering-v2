@@ -182,6 +182,15 @@ contrato não documentava os 422 que a API devolve para corpo inválido.
   do verificador sem replanejamento (duas bloqueiam sempre: ele aplica a regra 5 ao "para pessoa
   jurídica" da frase de abertura; uma passa em 6 de 6 rejulgada). No dia, 4 trocas em 33 turnos
   do sc-02. "Quais as taxas do Pix?" passou de 2 para 6 respondidas em 10.
+- **2026-12-23, perguntas de taxa fora do golden set** ([eval.md](reports/eval.md),
+  "Investigação de 2026-12-23"): com o modelo real, 10 turnos cada, "Quais as taxas do Pix?" foi
+  respondida com fonte em 5, trocada pelo verificador em 1 e encaminhada em 4; "Quando cai a
+  venda de ontem e qual é a taxa de antecipação?" respondeu a venda e encaminhou a taxa nos 10.
+  Nenhuma página oficial conferida traz o número dessas duas taxas. Duas formas de tirar a
+  confiança da autoavaliação do modelo foram medidas e **não entraram**: acabam com o
+  encaminhamento, mas o verificador de saída passa a trocar a resposta (pessoa jurídica cai de 9
+  para 1 respondida em 10; a pergunta da venda vai de 10 encaminhadas para 10 trocadas). O
+  agente, os prompts e o corpus ficaram como estavam.
 - **Juiz em lote**: relevância 0,70 no conhecimento, com `sc-13`, `sc-17` e `sc-20` em 0 (ver
   eval.md); não investigado nesta rodada.
 - **Não feito de propósito**: baixar `CONFIDENCE_REPLAN`/`CONFIDENCE_ESCALATE_HARD` ou mudar o
@@ -513,6 +522,21 @@ contrato não documentava os 422 que a API devolve para corpo inválido.
   (6 de 6 sem busca) a mesma frase inventada acrescentada passou nas 6. Checar toda resposta
   de conta custaria uma chamada a mais por turno e traria os falsos positivos do verificador
   sobre dados da conta medidos em 2026-11-28; não foi feito.
+- **2026-12-23, a resposta honesta "sem número" e o verificador**
+  ([grounding-rejudge-2026-12-23.jsonl](reports/data/grounding-rejudge-2026-12-23.jsonl),
+  [eval.md](reports/eval.md), "Investigação de 2026-12-23"): 40 respostas reais de quatro
+  perguntas de taxa, rejulgadas duas vezes cada com o prompt de produção. Das 16 que dizem que o
+  valor "não está especificado" (ou frase parecida), 1 passou; das 24 que não dizem, 17 passaram
+  nos dois julgamentos. A regra 10 do prompt ("número ausente não é afirmação sem base") não
+  basta para essa redação, e é a redação que o modelo usa quando se dá nota baixa (76 de 76
+  respostas gravadas). Hoje isso fica encoberto: a nota baixa leva a uma segunda tentativa ou ao
+  atendente, e a resposta não chega ao verificador. Uma frase a mais na regra 10 foi só medida e
+  recusada (não aceitou mais respostas honestas e deixou a taxa inventada passar em 7 de 10
+  turnos de uma pergunta composta, contra 4 de 10). **Rigor medido nos mesmos turnos**: a taxa
+  inventada acrescentada foi barrada em 30 de 30 turnos das perguntas de Pix e da venda, e passou
+  em pelo menos um de dois julgamentos em 4 de 10 turnos de "Minha máquina não conecta e como
+  funciona a antecipação?". O verificador não foi mudado. A checagem por afirmação continua
+  sendo a evolução que ataca os dois lados.
 - **Evidência**: [reports/qa-e2e-resposta.md](reports/qa-e2e-resposta.md).
 
 ---

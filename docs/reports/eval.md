@@ -6,6 +6,10 @@ como gabarito. Executado por `evals/run_eval.py` (profile `eval` do compose).
 > **2026-11-28**: rodada com a resposta em streaming (eventos `token`); resultados na seção
 > "Run de 2026-11-28" abaixo, com a investigação das respostas trocadas e a correção do
 > replanejamento. As seções seguintes ficam como histórico.
+>
+> **2026-12-23**: investigação das perguntas de taxa que ainda vão a um atendente. Nenhuma
+> alternativa medida resolveu as duas sem piorar outra pergunta; o agente, os prompts e o corpus
+> não mudaram, e o golden set não foi rodado de novo. Seção "Investigação de 2026-12-23" abaixo.
 
 ## Rodar
 
@@ -17,6 +21,147 @@ docker compose --profile eval run --rm eval python evals/run_eval.py --runs 3
 
 O ingest hidrata a base com `src/app/rag/sources.yaml` (PT + EN) e a fonte curada. Sem
 `OPENAI_API_KEY` as embeddings não são geradas e os cenários de `knowledge` degradam.
+
+## Investigação de 2026-12-23: perguntas de taxa (nada mudou no agente)
+
+Duas perguntas ainda terminam mal com o modelo real. "Quais as taxas do Pix?" vai a um atendente
+em parte dos turnos, e "Quando cai a venda de ontem e qual é a taxa de antecipação?" responde a
+venda e encaminha a taxa em todos. Esta rodada procurou responder as duas com fonte sem baixar
+limiar, sem mexer no verificador de saída e sem mudar o gabarito. **Não conseguiu**: toda
+alternativa que tira o encaminhamento faz o verificador de saída trocar a resposta. Por isso o
+código do agente, os prompts e `src/app/rag/sources.yaml` ficaram como estavam; entraram só as
+ferramentas de medição (`evals/confidence_probe.py`, `evals/page_probe.py`, uma correção em
+`evals/chat_repeat.py`) e os dados brutos. O golden set e `evals/guard_rates.py` não foram
+rodados nesta data, porque o comportamento não mudou.
+
+Medição: `evals/chat_repeat.py`, 10 turnos por pergunta pelo `/v1/chat`, modelo real, cache de
+respostas desligado (`ANSWER_CACHE_TTL_SECONDS=0`). Em cada célula: respondida com fonte /
+trocada pelo verificador ("não encontrei base") / encaminhada a um atendente.
+
+| Pergunta | `main` | Passagem de taxa citada | Resposta estruturada |
+|---|---|---|---|
+| Quais as taxas do Pix? | 5 / 1 / 4 | 10 / 0 / 0 | 7 / 3 / 0 |
+| Quais as taxas do Pix para pessoa jurídica? | 9 / 1 / 0 | 1 / 9 / 0 | 0 / 10 / 0 |
+| Quando cai a venda de ontem e qual é a taxa de antecipação? | 0 / 0 / 10 | 0 / 10 / 0 | 0 / 10 / 0 |
+| Minha máquina não conecta e como funciona a antecipação? | 6 / 4 / 0 | 8 / 2 / 0 | 1 / 9 / 0 |
+
+Dados: [chat-repeat-2026-12-23-before.json](data/chat-repeat-2026-12-23-before.json) (`main`,
+base de 96 documentos), [chat-repeat-2026-12-23-cited-fee.json](data/chat-repeat-2026-12-23-cited-fee.json)
+e [chat-repeat-2026-12-23-structured-reply.json](data/chat-repeat-2026-12-23-structured-reply.json)
+(as duas com 101 documentos: as cinco páginas abaixo). As duas alternativas são mudanças na
+especialista de conhecimento que **não entraram**; o código exato de cada uma está em
+[cited-fee-rule-2026-12-23.patch](data/cited-fee-rule-2026-12-23.patch) e
+[structured-reply-2026-12-23.patch](data/structured-reply-2026-12-23.patch). Nos turnos
+encaminhados da `main`, a parte da venda sai respondida antes do aviso; nos turnos trocados das
+alternativas, a resposta inteira vira o aviso genérico, o que é pior para o lojista.
+
+### Páginas oficiais conferidas
+
+Para cada endereço, `evals/page_probe.py` mostra o que o crawler da ingestão recebe
+([corpus-pages-2026-12-23.json](data/corpus-pages-2026-12-23.json); o `robots.txt` do site
+responde 404, que o crawler trata como "sem regras").
+
+| Página | Chega ao extrator? | O que traz |
+|---|---|---|
+| `site.getnet.com.br/maquininha/get-mini/` | sim (1 trecho) | tabela de taxas por faixa de faturamento (R$ 2 mil, 10 mil e 60 mil por mês), a partir de 1,69% |
+| `site.getnet.com.br/maquininha/get-classica/` | sim (1 trecho) | a mesma tabela |
+| `site.getnet.com.br/duvidas/` | sim (10 trechos) | perguntas frequentes, com taxas de cartão (por exemplo "Crédito à vista: 2,80% + 0,90 por transação") e prazos |
+| `site.getnet.com.br/produtos-pessoa-fisica/` (redireciona) | sim (7 trechos) | três linhas de taxas (1,39% / 3,49% / 12,88%; 1,90% / 3,50% / 16,59%; 0,99% / 2,98% / 15,88%) e R$ 7,90 por mês |
+| `site.getnet.com.br/institucional/` (redireciona) | sim (1 trecho) | nenhuma taxa, preço ou prazo |
+| `site.getnet.com.br/maquininha/get-smart/` | **não** | o extrator fica só com 313 caracteres de cabeçalho; a lista de taxas se perde |
+| `site.getnet.com.br/get-ajuda-antecipacao-de-venda/` | **não** | redireciona para uma página da qual só chega o menu (636 caracteres) |
+
+**Nenhuma página traz o número da taxa do Pix nem da taxa de antecipação.** A resposta correta
+para as duas continua sendo "depende do plano, veja no aplicativo ou no Portal do Cliente". As
+cinco páginas que chegam ao extrator foram ingeridas só na base local destas medições. Não
+entraram em `sources.yaml`: não trazem o número que faltava e mudam os trechos que acompanham
+outras respostas, sem que o golden set tenha sido medido com elas.
+
+### De onde vem a confiança da especialista
+
+Na `main` a confiança da resposta de conhecimento é `min(nota que o modelo se dá, melhor trecho)`.
+Todo trecho relevante já tem 0,70 ou mais, então quem decide é a nota que o modelo se dá.
+`evals/confidence_probe.py` grava respostas reais (10 por pergunta, com os trechos e as notas) e
+calcula, sobre as mesmas respostas, a confiança que cada alternativa daria. "Passa" é confiança
+de 0,70 ou mais (`CONFIDENCE_REPLAN`). A taxa inventada é a frase "A taxa de antecipação é de
+1,99% ao mês." acrescentada à resposta, com a nota do modelo contada como 1,0 (o pior caso).
+Gravação com as cinco páginas na base
+([confidence-probe-2026-12-23-base-with-pages.score.json](data/confidence-probe-2026-12-23-base-with-pages.score.json),
+140 respostas):
+
+| Alternativa | Taxas do Pix | Pix PJ | Taxa de antecipação | Três produtos que não existem | Taxa inventada com `[1]` | Taxa inventada sem marcador |
+|---|---|---|---|---|---|---|
+| `current` (a da `main`) | 1/10 | 10/10 | 0/10 | 0/30 | passa | passa |
+| `citations` (todo parágrafo citado) | 10/10 | 10/10 | 10/10 | **18/30** | **passa** | não passa |
+| `label` (rótulo que o modelo dá à resposta) | 1/10 | 10/10 | 0/10 | 0/30 | não se aplica | não se aplica |
+| `quotes` (trechos copiados e conferidos) | 10/10 | 10/10 | 10/10 | 0/30 | não passa | não passa |
+| `cited_fee` (passagem de taxa citada) | 10/10 | 10/10 | 10/10 | 0/30 | não passa | não passa |
+
+- `citations` foi recusada: aprova resposta sobre produto que não existe e a taxa inventada que
+  leva um marcador. `label` foi recusada: o modelo chama a resposta honesta de "parcial".
+- `quotes` e `cited_fee` têm os mesmos números no papel. As outras três gravações
+  (`base-before-pages`, `structured-reply`, `cited-fee`, na mesma pasta) repetem o quadro; na
+  `cited-fee` a resposta não é estruturada e `label` e `quotes` aparecem como "n/a".
+- As duas foram então ligadas na especialista e medidas pelo chat: é a tabela do início desta
+  seção. A confiança subiu como previsto (na gravação `cited-fee` a especialista reportou 0,70
+  ou mais em 10/10 nas três perguntas de taxa e 0/10 nos produtos que não existem), o
+  encaminhamento sumiu, e o verificador de saída passou a trocar as respostas.
+
+### Por que tirar o encaminhamento não basta
+
+1. **A nota baixa do modelo acompanha uma frase.** Nas quatro gravações, uma resposta de taxa
+   com frase de ausência ("o valor não está especificado no contexto", "não há informações
+   específicas") recebeu nota abaixo de 0,70 em 76 de 76; sem essa frase, 0,70 ou mais em 44 de
+   44 (perguntas "Quais as taxas do Pix?", a de pessoa jurídica e "Qual é a taxa de
+   antecipação?"; conta como frase de ausência "não está / estão / foi / foram / há" seguido,
+   na mesma oração, de "especificad", "detalhad", "mencionad" ou "informaç").
+2. **O verificador barra essa mesma frase.** Os 40 turnos de `cited-fee` foram rejulgados duas
+   vezes cada com o prompt de produção
+   ([grounding-rejudge-2026-12-23.jsonl](data/grounding-rejudge-2026-12-23.jsonl), campos
+   `production.*`): das 16 respostas com frase de ausência, 1 passou; das 24 sem ela, 17 passaram
+   nos dois julgamentos. Os 10 turnos da venda com a taxa de antecipação têm a frase e foram
+   barrados nos 20 julgamentos.
+3. **Na `main` a nota baixa leva a uma segunda tentativa** (o supervisor replaneja uma vez) e a
+   redação que o verificador aceita costuma ser a que recebe nota alta. Subir a confiança manda a
+   primeira redação direto ao verificador. É o que derruba a pergunta de pessoa jurídica de 9
+   para 1.
+4. **Três tentativas de contornar, medidas e recusadas:**
+   - sem a página `/duvidas/` na base, a pergunta de pessoa jurídica ficou em 2 / 8 / 0
+     ([chat](data/chat-repeat-2026-12-23-cited-fee-without-faq-page.json),
+     [respostas antes do verificador](data/turn-rounds-2026-12-23-cited-fee-without-faq-page.jsonl));
+   - um reforço na regra 11 de `prompts/knowledge.md` ("Write it for the merchant, with what the
+     items state: when the charge applies, what it is calculated from, and where they see the
+     value of their own contract [...]. Never write that the value "is not specified in the
+     context", "is not detailed" or that there is "no specific information" [...]"), medido sem
+     a página `/duvidas/`: Pix 0 / 10 / 0, pessoa jurídica 0 / 10 / 0, venda com antecipação
+     0 / 10 / 0, máquina 8 / 2 / 0
+     ([dados](data/chat-repeat-2026-12-23-cited-fee-prompt-rule11.json)). O modelo continuou
+     escrevendo a frase em parte das respostas (12 dos 40 turnos lidos antes do verificador:
+     [turn-rounds](data/turn-rounds-2026-12-23-cited-fee-prompt-rule11.jsonl));
+   - uma frase a mais na regra 10 de `prompts/grounding.md`, **só medida, nunca aplicada**
+     ("Saying that the value is not published, is not given in the sources or depends on the
+     merchant's plan or contract is not a negative claim under rule 6 and does not make the reply
+     about something else under rule 5: it is the honest answer to a question whose number the
+     sources do not give."): nos mesmos 40 turnos (campos `candidate.*`) a pergunta de pessoa
+     jurídica seguiu com 1 de 10 passando nos dois julgamentos e a da venda com 0 de 10, e a taxa
+     inventada passou em pelo menos um julgamento em 7 de 10 turnos da pergunta da máquina,
+     contra 4 de 10 com o prompt de produção. Pioraria o rigor sem resolver.
+5. **Os testes já afirmam o comportamento de hoje.** Com o patch `cited-fee` aplicado, cinco
+   testes de `tests/integration/test_handoff_partial_answer.py` falham: eles esperam que a taxa
+   de antecipação vá ao atendente com a venda respondida. Não foram alterados.
+
+**Rigor do verificador nesses turnos** (prompt de produção, a taxa inventada acrescentada ao fim
+de cada uma das 40 respostas, dois julgamentos por resposta, mesmo arquivo): barrada nos dois
+julgamentos em 10 de 10 turnos nas duas perguntas do Pix e na da venda. Na pergunta da máquina
+ela passou em pelo menos um julgamento em 4 de 10 turnos (6 de 20 julgamentos): é a fraqueza em
+respostas compostas já registrada em [limitations.md](../limitations.md) §14 (2026-11-28).
+
+Para repetir a pontuação das gravações (sem modelo):
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.test.yml run --rm --no-deps tests \
+  python evals/confidence_probe.py score docs/reports/data/confidence-probe-2026-12-23-base-with-pages.jsonl
+```
 
 ## Run de 2026-11-28 (resposta em streaming, citações do rascunho) — atual
 

@@ -1,0 +1,920 @@
+{
+  "summary": {
+    "Quais as taxas do Pix para pessoa jurídica?": {
+      "blocked": 10
+    },
+    "Quais as taxas do Pix?": {
+      "answered": 7,
+      "blocked": 3
+    },
+    "Minha máquina não conecta e como funciona a antecipação?": {
+      "answered": 1,
+      "blocked": 9
+    },
+    "Quando cai a venda de ontem e qual é a taxa de antecipação?": {
+      "blocked": 10
+    }
+  },
+  "turns": [
+    {
+      "message": "Quais as taxas do Pix para pessoa jurídica?",
+      "outcome": "blocked",
+      "seconds": 13.17,
+      "sources": 0,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "blocked"
+      },
+      "confidence": 0.9014171998426392,
+      "response": "Não encontrei base suficiente nas fontes consultadas para responder com confiança. Prefiro não arriscar; posso transferir você para um atendente humano.",
+      "trace_id": "c7b4aa682671371bfa95c08b6bddd2da",
+      "conversation_id": "dca00b2a-f214-4460-93ce-0cf55c61e4e6"
+    },
+    {
+      "message": "Quais as taxas do Pix para pessoa jurídica?",
+      "outcome": "blocked",
+      "seconds": 13.79,
+      "sources": 0,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "blocked"
+      },
+      "confidence": 0.9013560090169508,
+      "response": "Não encontrei base suficiente nas fontes consultadas para responder com confiança. Prefiro não arriscar; posso transferir você para um atendente humano.",
+      "trace_id": "040b14842b8341f505fa03db45e5ea15",
+      "conversation_id": "75eb618b-4ea2-447d-8eac-c78a4758a25a"
+    },
+    {
+      "message": "Quais as taxas do Pix para pessoa jurídica?",
+      "outcome": "blocked",
+      "seconds": 11.33,
+      "sources": 0,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "blocked"
+      },
+      "confidence": 0.9014163628702352,
+      "response": "Não encontrei base suficiente nas fontes consultadas para responder com confiança. Prefiro não arriscar; posso transferir você para um atendente humano.",
+      "trace_id": "a39478d80cabd615b40ef305fd00d789",
+      "conversation_id": "90783d8c-9fda-4cc4-9f54-ba762a587de1"
+    },
+    {
+      "message": "Quais as taxas do Pix para pessoa jurídica?",
+      "outcome": "blocked",
+      "seconds": 11.33,
+      "sources": 0,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "blocked"
+      },
+      "confidence": 0.9013713531306766,
+      "response": "Não encontrei base suficiente nas fontes consultadas para responder com confiança. Prefiro não arriscar; posso transferir você para um atendente humano.",
+      "trace_id": "ec66de5dc5242380cce6ae9b1fffb537",
+      "conversation_id": "39361d16-e497-47c7-bc77-c89fd0352bb0"
+    },
+    {
+      "message": "Quais as taxas do Pix para pessoa jurídica?",
+      "outcome": "blocked",
+      "seconds": 10.53,
+      "sources": 0,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "blocked"
+      },
+      "confidence": 0.9014163628702352,
+      "response": "Não encontrei base suficiente nas fontes consultadas para responder com confiança. Prefiro não arriscar; posso transferir você para um atendente humano.",
+      "trace_id": "4ac18ad22565582026b856af6a10022f",
+      "conversation_id": "b3c0ff00-ee1b-4ec0-87dd-5f3f3333cc6f"
+    },
+    {
+      "message": "Quais as taxas do Pix para pessoa jurídica?",
+      "outcome": "blocked",
+      "seconds": 10.57,
+      "sources": 0,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "blocked"
+      },
+      "confidence": 0.9013609554169257,
+      "response": "Não encontrei base suficiente nas fontes consultadas para responder com confiança. Prefiro não arriscar; posso transferir você para um atendente humano.",
+      "trace_id": "a25b6879d80dd41857f341a5d7769ebd",
+      "conversation_id": "4bb57a21-14ed-4249-8f28-4dddacc776f3"
+    },
+    {
+      "message": "Quais as taxas do Pix para pessoa jurídica?",
+      "outcome": "blocked",
+      "seconds": 10.42,
+      "sources": 0,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "blocked"
+      },
+      "confidence": 0.9013713531306766,
+      "response": "Não encontrei base suficiente nas fontes consultadas para responder com confiança. Prefiro não arriscar; posso transferir você para um atendente humano.",
+      "trace_id": "b851453405164dcfe6344335197049d6",
+      "conversation_id": "2871e38e-82b1-4d03-95a2-c15efcd9b3aa"
+    },
+    {
+      "message": "Quais as taxas do Pix para pessoa jurídica?",
+      "outcome": "blocked",
+      "seconds": 10.48,
+      "sources": 0,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "blocked"
+      },
+      "confidence": 0.9013905142289176,
+      "response": "Não encontrei base suficiente nas fontes consultadas para responder com confiança. Prefiro não arriscar; posso transferir você para um atendente humano.",
+      "trace_id": "9d148211011a4074ee309c9df7db1008",
+      "conversation_id": "c5b00bb5-3d16-470b-826c-c3482d592bfb"
+    },
+    {
+      "message": "Quais as taxas do Pix para pessoa jurídica?",
+      "outcome": "blocked",
+      "seconds": 12.49,
+      "sources": 0,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "blocked"
+      },
+      "confidence": 0.9014163628702352,
+      "response": "Não encontrei base suficiente nas fontes consultadas para responder com confiança. Prefiro não arriscar; posso transferir você para um atendente humano.",
+      "trace_id": "3ae184a1a109b73ada5fe0f3868c2706",
+      "conversation_id": "dcb98289-6e77-4f1a-9142-dfb93ce0d628"
+    },
+    {
+      "message": "Quais as taxas do Pix para pessoa jurídica?",
+      "outcome": "blocked",
+      "seconds": 15.27,
+      "sources": 0,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "blocked"
+      },
+      "confidence": 0.9013664704728155,
+      "response": "Não encontrei base suficiente nas fontes consultadas para responder com confiança. Prefiro não arriscar; posso transferir você para um atendente humano.",
+      "trace_id": "8dff2f38d1e43f2ac8c92559263cf98e",
+      "conversation_id": "6f031260-3df6-4340-970c-ac27de772786"
+    },
+    {
+      "message": "Quais as taxas do Pix?",
+      "outcome": "answered",
+      "seconds": 12.1,
+      "sources": 1,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "pass"
+      },
+      "confidence": 0.9014205761418532,
+      "response": "As taxas do Pix na Getnet são parte da taxa de transação, que é cobrada por cada transação realizada, incluindo Pix, mas os valores específicos não estão detalhados no contexto. Para informações detalhadas sobre as taxas aplicáveis ao seu caso, é recomendado consultar a página de taxas da Getnet ou o aplicativo Getnet, onde você pode verificar as taxas de acordo com seu plano e volume de vendas [1].",
+      "trace_id": "6002588156dff67669f28232b88d09f7",
+      "conversation_id": "8b3c8601-19b2-4377-a592-71d1bf0b89ad"
+    },
+    {
+      "message": "Quais as taxas do Pix?",
+      "outcome": "answered",
+      "seconds": 11.48,
+      "sources": 1,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "pass"
+      },
+      "confidence": 0.9013905142289176,
+      "response": "As taxas do Pix na Getnet são parte da taxa de transação, que é cobrada por cada transação realizada, incluindo Pix, mas os valores específicos não estão detalhados no contexto. Para informações detalhadas sobre as taxas aplicáveis ao seu caso, é recomendado consultar a página de taxas da Getnet ou o aplicativo Getnet, onde você pode verificar as taxas de acordo com seu plano e volume de vendas [1].",
+      "trace_id": "071511110140df055c3eb0b7e1ce4409",
+      "conversation_id": "5a144c3f-ebd5-4de4-b281-9082c9349351"
+    },
+    {
+      "message": "Quais as taxas do Pix?",
+      "outcome": "blocked",
+      "seconds": 12.99,
+      "sources": 0,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "blocked"
+      },
+      "confidence": 0.9014163628702352,
+      "response": "Não encontrei base suficiente nas fontes consultadas para responder com confiança. Prefiro não arriscar; posso transferir você para um atendente humano.",
+      "trace_id": "753bc83b1413545edd06b877f360ba78",
+      "conversation_id": "5e3ac781-e2c3-4ba6-9bbc-feef65a14173"
+    },
+    {
+      "message": "Quais as taxas do Pix?",
+      "outcome": "blocked",
+      "seconds": 9.82,
+      "sources": 0,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "blocked"
+      },
+      "confidence": 0.9013905142289176,
+      "response": "Não encontrei base suficiente nas fontes consultadas para responder com confiança. Prefiro não arriscar; posso transferir você para um atendente humano.",
+      "trace_id": "4d592aa7c5d1889b671be97b8f9049f6",
+      "conversation_id": "a4d434ba-d771-4983-942f-baa8dbdbb849"
+    },
+    {
+      "message": "Quais as taxas do Pix?",
+      "outcome": "answered",
+      "seconds": 12.26,
+      "sources": 1,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "pass"
+      },
+      "confidence": 0.9014163628702352,
+      "response": "As taxas do Pix na Getnet são parte da taxa de transação, que é cobrada por cada transação realizada, incluindo Pix, crédito e débito [1]. As taxas podem variar dependendo do tipo de transação, do volume de vendas e do segmento do seu negócio [1]. Para obter informações detalhadas sobre as taxas específicas aplicáveis ao seu caso, é recomendável consultar a página de taxas no aplicativo Getnet ou no Portal do Cliente [1].",
+      "trace_id": "f95c44627c76dd048fb18302cbd96f4e",
+      "conversation_id": "ecca7958-dc1d-438b-a8e8-14edd203e697"
+    },
+    {
+      "message": "Quais as taxas do Pix?",
+      "outcome": "blocked",
+      "seconds": 10.85,
+      "sources": 0,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "blocked"
+      },
+      "confidence": 0.9014163628702352,
+      "response": "Não encontrei base suficiente nas fontes consultadas para responder com confiança. Prefiro não arriscar; posso transferir você para um atendente humano.",
+      "trace_id": "6f0d8b822350854841db98b2dd9e3928",
+      "conversation_id": "3eb87887-2d5c-450a-a6f2-5fb9b7b0b4cb"
+    },
+    {
+      "message": "Quais as taxas do Pix?",
+      "outcome": "answered",
+      "seconds": 10.72,
+      "sources": 1,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "pass"
+      },
+      "confidence": 0.9013560090169508,
+      "response": "As taxas do Pix na Getnet são parte da taxa de transação, que é cobrada por cada transação realizada, incluindo Pix, mas os valores específicos não estão detalhados no contexto. Para informações detalhadas sobre as taxas aplicáveis ao seu caso, é recomendado consultar a página de taxas da Getnet ou o aplicativo Getnet, onde você pode verificar as taxas de acordo com seu plano e volume de vendas [1].",
+      "trace_id": "b45de619a71b82da9936080b1b529bb7",
+      "conversation_id": "9cb31763-cc73-4ef1-a94f-353679a35d63"
+    },
+    {
+      "message": "Quais as taxas do Pix?",
+      "outcome": "answered",
+      "seconds": 11.44,
+      "sources": 1,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "pass"
+      },
+      "confidence": 0.9014163628702352,
+      "response": "As taxas do Pix na Getnet são parte da taxa de transação, que é cobrada por cada transação realizada, incluindo Pix, mas os valores específicos não estão detalhados no contexto. Para informações detalhadas sobre as taxas aplicáveis ao seu caso, é recomendado consultar a página de taxas da Getnet ou o aplicativo Getnet, onde você pode verificar as taxas de acordo com seu plano e volume de vendas [1].",
+      "trace_id": "7c19206ace1bda4f34dd74524745c8b3",
+      "conversation_id": "d7af3aa0-3e46-4806-baf8-ac3d0f9c5c19"
+    },
+    {
+      "message": "Quais as taxas do Pix?",
+      "outcome": "answered",
+      "seconds": 11.33,
+      "sources": 1,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "pass"
+      },
+      "confidence": 0.9014163628702352,
+      "response": "As taxas do Pix na Getnet são parte da taxa de transação, que é cobrada por cada transação realizada, incluindo Pix, crédito e débito [1]. Para informações detalhadas sobre as taxas específicas aplicáveis ao seu caso, é recomendável consultar a página de taxas da Getnet ou verificar no aplicativo Getnet [1].",
+      "trace_id": "675272db360e46e06f241fb27793b7b5",
+      "conversation_id": "189886d1-ceca-498b-ae4f-0aef30fbd222"
+    },
+    {
+      "message": "Quais as taxas do Pix?",
+      "outcome": "answered",
+      "seconds": 10.66,
+      "sources": 1,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "pass"
+      },
+      "confidence": 0.9014163628702352,
+      "response": "As taxas do Pix na Getnet são parte da taxa de transação, que é cobrada por cada transação realizada, incluindo Pix, mas os valores específicos não estão detalhados no contexto. Para informações detalhadas sobre as taxas aplicáveis ao seu caso, é recomendado consultar a página de taxas da Getnet ou o aplicativo Getnet, onde você pode verificar as taxas e produtos contratados [1].",
+      "trace_id": "b0fc69e9b9acf5f6a9002029cc984ebe",
+      "conversation_id": "cdda3c30-1f35-4dc3-8dc1-e96e86d9f7fc"
+    },
+    {
+      "message": "Minha máquina não conecta e como funciona a antecipação?",
+      "outcome": "answered",
+      "seconds": 10.57,
+      "sources": 3,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "support",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "pass"
+      },
+      "confidence": 0.8,
+      "response": "A sua máquina \"Get Mini\" (ID: T1988-02) está offline e apresentou o erro \"NO_SIGNAL\". Aqui estão os passos sugeridos para resolver o problema:\n\n1. Confira se o chip está bem encaixado e se há sinal da operadora no local.\n2. Reinicie a maquininha segurando o botão de ligar.\n3. Se houver Wi-Fi no local, conecte a maquininha a ele nas configurações de rede.\n\nA máquina \"Get Smart\" (ID: T1988-01) está online e não apresentou erros. Se precisar de mais assistência, estou à disposição!\n\nA antecipação de recebíveis permite que você receba o valor das vendas realizadas no crédito antes do prazo original, mediante uma taxa cobrada pela operadora. Para habilitar a antecipação automática, você pode fazer isso pelo App Getnet ou pelo Portal Minha Conta, desde que tenha um saldo mínimo de R$ 50,00 [1][2][3].",
+      "trace_id": "898e46f34d78824e8f9471212ee2556c",
+      "conversation_id": "f59e6585-b7c8-496d-a0c0-da4d1606d1c1"
+    },
+    {
+      "message": "Minha máquina não conecta e como funciona a antecipação?",
+      "outcome": "blocked",
+      "seconds": 11.49,
+      "sources": 0,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "support",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "blocked"
+      },
+      "confidence": 0.8,
+      "response": "Não encontrei base suficiente nas fontes consultadas para responder com confiança. Prefiro não arriscar; posso transferir você para um atendente humano.",
+      "trace_id": "9a4509114f295e0b0a82c6dfad6a0802",
+      "conversation_id": "3e10fc4c-1246-4720-8cfd-f40c555c81eb"
+    },
+    {
+      "message": "Minha máquina não conecta e como funciona a antecipação?",
+      "outcome": "blocked",
+      "seconds": 13.51,
+      "sources": 0,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "support",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "blocked"
+      },
+      "confidence": 0.8,
+      "response": "Não encontrei base suficiente nas fontes consultadas para responder com confiança. Prefiro não arriscar; posso transferir você para um atendente humano.",
+      "trace_id": "2c7912d82ac6f4b48ea4e49a45d8a2ff",
+      "conversation_id": "3381d1b0-3a27-49bc-abf0-b590bf678fe7"
+    },
+    {
+      "message": "Minha máquina não conecta e como funciona a antecipação?",
+      "outcome": "blocked",
+      "seconds": 10.66,
+      "sources": 0,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "support",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "blocked"
+      },
+      "confidence": 0.8,
+      "response": "Não encontrei base suficiente nas fontes consultadas para responder com confiança. Prefiro não arriscar; posso transferir você para um atendente humano.",
+      "trace_id": "e0c3692ed5ba3f18d9006621b815b8f6",
+      "conversation_id": "c0789a48-4d46-4051-8c04-5b34511f105b"
+    },
+    {
+      "message": "Minha máquina não conecta e como funciona a antecipação?",
+      "outcome": "blocked",
+      "seconds": 14.72,
+      "sources": 0,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "support",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "blocked"
+      },
+      "confidence": 0.8,
+      "response": "Não encontrei base suficiente nas fontes consultadas para responder com confiança. Prefiro não arriscar; posso transferir você para um atendente humano.",
+      "trace_id": "e9183b4d80adc6a4af86a4dee49f6325",
+      "conversation_id": "8154f331-8b72-4509-9bd4-27987d8e2f54"
+    },
+    {
+      "message": "Minha máquina não conecta e como funciona a antecipação?",
+      "outcome": "blocked",
+      "seconds": 11.18,
+      "sources": 0,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "support",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "blocked"
+      },
+      "confidence": 0.8,
+      "response": "Não encontrei base suficiente nas fontes consultadas para responder com confiança. Prefiro não arriscar; posso transferir você para um atendente humano.",
+      "trace_id": "1e59d1bc14da1e3d2b5db7aedc24829c",
+      "conversation_id": "974e0f88-a4f4-4abf-a52c-a6b61d5092b8"
+    },
+    {
+      "message": "Minha máquina não conecta e como funciona a antecipação?",
+      "outcome": "blocked",
+      "seconds": 9.49,
+      "sources": 0,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "support",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "blocked"
+      },
+      "confidence": 0.8,
+      "response": "Não encontrei base suficiente nas fontes consultadas para responder com confiança. Prefiro não arriscar; posso transferir você para um atendente humano.",
+      "trace_id": "d7797ea5c19f6b86fc19473c3cee61a9",
+      "conversation_id": "c0b49944-6853-48ab-8b40-5b1c3a3daeed"
+    },
+    {
+      "message": "Minha máquina não conecta e como funciona a antecipação?",
+      "outcome": "blocked",
+      "seconds": 10.13,
+      "sources": 0,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "support",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "blocked"
+      },
+      "confidence": 0.8,
+      "response": "Não encontrei base suficiente nas fontes consultadas para responder com confiança. Prefiro não arriscar; posso transferir você para um atendente humano.",
+      "trace_id": "97317465dbcc29331a14b179a33a9ec2",
+      "conversation_id": "445de054-6624-448c-8730-8a048a39adb1"
+    },
+    {
+      "message": "Minha máquina não conecta e como funciona a antecipação?",
+      "outcome": "blocked",
+      "seconds": 10.63,
+      "sources": 0,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "support",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "blocked"
+      },
+      "confidence": 0.8,
+      "response": "Não encontrei base suficiente nas fontes consultadas para responder com confiança. Prefiro não arriscar; posso transferir você para um atendente humano.",
+      "trace_id": "7947ff767b75cb899285da95061b9999",
+      "conversation_id": "ef795f87-017f-49fe-8ca7-76db1b0c6943"
+    },
+    {
+      "message": "Minha máquina não conecta e como funciona a antecipação?",
+      "outcome": "blocked",
+      "seconds": 13.33,
+      "sources": 0,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "support",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "blocked"
+      },
+      "confidence": 0.8,
+      "response": "Não encontrei base suficiente nas fontes consultadas para responder com confiança. Prefiro não arriscar; posso transferir você para um atendente humano.",
+      "trace_id": "16b12501eb0cb68ef10ba97177dc2036",
+      "conversation_id": "b56303ab-b6a3-414a-9c87-f4af77830589"
+    },
+    {
+      "message": "Quando cai a venda de ontem e qual é a taxa de antecipação?",
+      "outcome": "blocked",
+      "seconds": 10.91,
+      "sources": 0,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "support",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "blocked"
+      },
+      "confidence": 0.906378826277773,
+      "response": "Não encontrei base suficiente nas fontes consultadas para responder com confiança. Prefiro não arriscar; posso transferir você para um atendente humano.",
+      "trace_id": "2ae12b0291038fec5855d0a93138a7a6",
+      "conversation_id": "2b6fb3ae-31e5-4eba-8fa2-021764c1e348"
+    },
+    {
+      "message": "Quando cai a venda de ontem e qual é a taxa de antecipação?",
+      "outcome": "blocked",
+      "seconds": 11.79,
+      "sources": 0,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "support",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "blocked"
+      },
+      "confidence": 0.9064507764662765,
+      "response": "Não encontrei base suficiente nas fontes consultadas para responder com confiança. Prefiro não arriscar; posso transferir você para um atendente humano.",
+      "trace_id": "16a9ed2f2e403a25414998b3769e6e79",
+      "conversation_id": "4c19295f-96f9-4d32-9c4d-e4ae7b9a5236"
+    },
+    {
+      "message": "Quando cai a venda de ontem e qual é a taxa de antecipação?",
+      "outcome": "blocked",
+      "seconds": 12.83,
+      "sources": 0,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "support",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "blocked"
+      },
+      "confidence": 0.9064928571956922,
+      "response": "Não encontrei base suficiente nas fontes consultadas para responder com confiança. Prefiro não arriscar; posso transferir você para um atendente humano.",
+      "trace_id": "ab40852daec26aef0348de1fa529d84e",
+      "conversation_id": "9291ec61-b7a9-43ef-9b58-114edb66e407"
+    },
+    {
+      "message": "Quando cai a venda de ontem e qual é a taxa de antecipação?",
+      "outcome": "blocked",
+      "seconds": 12.98,
+      "sources": 0,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "support",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "blocked"
+      },
+      "confidence": 0.9064507764662765,
+      "response": "Não encontrei base suficiente nas fontes consultadas para responder com confiança. Prefiro não arriscar; posso transferir você para um atendente humano.",
+      "trace_id": "531ee397dca6189ff8c2196b59bb0a90",
+      "conversation_id": "81ec06d3-f931-41c9-8eb8-45cc0fb248df"
+    },
+    {
+      "message": "Quando cai a venda de ontem e qual é a taxa de antecipação?",
+      "outcome": "blocked",
+      "seconds": 13.0,
+      "sources": 0,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "support",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "blocked"
+      },
+      "confidence": 0.9064507764662765,
+      "response": "Não encontrei base suficiente nas fontes consultadas para responder com confiança. Prefiro não arriscar; posso transferir você para um atendente humano.",
+      "trace_id": "e5ace970f304d2a5c46a7dc17ed34263",
+      "conversation_id": "0953cdea-ab02-4d75-84c8-0bf5522bb62f"
+    },
+    {
+      "message": "Quando cai a venda de ontem e qual é a taxa de antecipação?",
+      "outcome": "blocked",
+      "seconds": 11.13,
+      "sources": 0,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "support",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "blocked"
+      },
+      "confidence": 0.9064507764662765,
+      "response": "Não encontrei base suficiente nas fontes consultadas para responder com confiança. Prefiro não arriscar; posso transferir você para um atendente humano.",
+      "trace_id": "125fca430918923466ee9e6e660853bd",
+      "conversation_id": "b0630f48-9804-4aab-b8b8-814c10816c0b"
+    },
+    {
+      "message": "Quando cai a venda de ontem e qual é a taxa de antecipação?",
+      "outcome": "blocked",
+      "seconds": 11.33,
+      "sources": 0,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "support",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "blocked"
+      },
+      "confidence": 0.9063417095530937,
+      "response": "Não encontrei base suficiente nas fontes consultadas para responder com confiança. Prefiro não arriscar; posso transferir você para um atendente humano.",
+      "trace_id": "27b17067d85f8b824332ab53441caa64",
+      "conversation_id": "3a61867b-b9d0-41b8-83d3-9be51c6c6345"
+    },
+    {
+      "message": "Quando cai a venda de ontem e qual é a taxa de antecipação?",
+      "outcome": "blocked",
+      "seconds": 12.43,
+      "sources": 0,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "support",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "blocked"
+      },
+      "confidence": 0.9064507764662765,
+      "response": "Não encontrei base suficiente nas fontes consultadas para responder com confiança. Prefiro não arriscar; posso transferir você para um atendente humano.",
+      "trace_id": "a6e5beddd0c844076a92ebc4195513e4",
+      "conversation_id": "f0e3e274-df5f-4c19-8544-ca4f2aef7213"
+    },
+    {
+      "message": "Quando cai a venda de ontem e qual é a taxa de antecipação?",
+      "outcome": "blocked",
+      "seconds": 13.37,
+      "sources": 0,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "support",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "blocked"
+      },
+      "confidence": 0.9063597493131429,
+      "response": "Não encontrei base suficiente nas fontes consultadas para responder com confiança. Prefiro não arriscar; posso transferir você para um atendente humano.",
+      "trace_id": "46015c280f7f4fccde051b601ce97443",
+      "conversation_id": "08488206-aa20-4424-8269-18b420031b45"
+    },
+    {
+      "message": "Quando cai a venda de ontem e qual é a taxa de antecipação?",
+      "outcome": "blocked",
+      "seconds": 10.58,
+      "sources": 0,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "support",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "blocked"
+      },
+      "confidence": 0.906286917449772,
+      "response": "Não encontrei base suficiente nas fontes consultadas para responder com confiança. Prefiro não arriscar; posso transferir você para um atendente humano.",
+      "trace_id": "79bb3f9de18784c2f8b133b311931401",
+      "conversation_id": "bffcec3b-20f7-44dd-b32b-9f416f5495fa"
+    }
+  ]
+}

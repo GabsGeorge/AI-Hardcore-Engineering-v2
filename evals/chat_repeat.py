@@ -37,7 +37,8 @@ NO_BASE = "Não encontrei base"
 
 def outcome(body: dict) -> str:
     text = body.get("response", "")
-    if text.startswith(HANDOFF):
+    # A forwarded turn may open with the part that was answered, then the hand-off notice.
+    if text.startswith(HANDOFF) or (body.get("route") or [""])[-1] == "escalation":
         return "handoff"
     if body["guardrails"]["output"] == "blocked" or text.startswith(NO_BASE):
         return "blocked"
