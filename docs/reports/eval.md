@@ -27,12 +27,14 @@ docker compose --profile eval run --rm eval python evals/run_eval.py --runs 3
 O ingest hidrata a base com `src/app/rag/sources.yaml` (PT + EN) e a fonte curada. Sem
 `OPENAI_API_KEY` as embeddings não são geradas e os cenários de `knowledge` degradam.
 
-## Medição de 2026-12-27: verificador de saída, os dois tipos de erro (nada mudou no agente)
+## Medição de 2026-12-27: verificador de saída, os dois tipos de erro
 
-O verificador de saída (`src/app/guardrails/output.py`, `prompts/grounding.md`) foi medido num
-conjunto rotulado, e um substituto foi construído e medido **fora do agente**. O substituto ficou
-a um veredito da meta no pedaço de teste congelado, então **não foi ligado ao agente**: o
-guardrail, os prompts em uso, o golden set e os limiares são os mesmos da seção anterior.
+O verificador de saída que estava em uso (`src/app/guardrails/output.py`, um veredito para a
+resposta inteira, prompt `prompts/grounding.md`) foi medido num conjunto rotulado, e um substituto
+foi construído e medido **fora do agente**. O substituto ficou a um veredito da meta no pedaço de
+teste congelado. Ele foi ligado ao guardrail depois desta medição, com esse critério registrado
+como não atingido; **a medição dele dentro do chat ainda não foi feita** (ver "O que falta medir").
+O golden set e os limiares são os mesmos da seção anterior.
 
 **Conjunto** ([evals/grounding_labeled.jsonl](../../evals/grounding_labeled.jsonl), gerado sem
 modelo por `evals/grounding_set.py` a partir dos turnos gravados em 2026-12-23,
@@ -91,9 +93,34 @@ trecho da frase.
 - nenhum trio muda de veredito na parte determinística: 0/100 — atingido. No verificador novo inteiro,
   3 dos 100 trios mudaram, todos respostas corretas.
 
-Com o critério não atingido, a medição parou aqui: o verificador novo não foi ligado ao guardrail e os
-passos seguintes (regra da taxa citada, `evals/chat_repeat.py`, golden set, `guard_rates.py`) não
-foram rodados com ele. A latência dele dentro do agente não foi medida.
+A tabela acima foi medida fora do agente, chamando `app.guardrails.grounding.unsupported` sobre
+cada trio. Ela não inclui a regra de negação sem base do guardrail
+(`_has_unsupported_negative`, em código), que roda antes no agente: sozinha, essa regra não
+recusa nenhum dos 337 trios.
+
+**O que falta medir** (nada disto foi rodado com o verificador novo ligado): as quatro perguntas
+de taxa em `evals/chat_repeat.py` (10 turnos cada), a taxa inventada acrescentada às respostas
+gravadas (`evals/turn_probe.py grounding`), as três passagens do golden set, `guard_rates.py` e a
+latência do guardrail de saída, que passou de uma chamada ao modelo por turno para até duas em
+paralelo por resposta de especialista conferida (a segunda só quando uma frase traz taxa, valor
+ou prazo que a evidência também escreve). A regra da taxa citada e as páginas novas da
+medição de 2026-12-23 continuam fora do agente.
+
+**O que mudou no agente com o verificador novo ligado** (`src/app/guardrails/output.py`):
+
+- cada resposta de especialista é conferida contra a evidência dela. Numa resposta composta, só a
+  resposta recusada sai, trocada por um aviso de que não há base para aquela parte, e o turno é
+  marcado `output:rewritten`; se todas forem recusadas, a resposta inteira é trocada, como antes
+  (`tests/unit/test_output_guardrail_context.py`). Uma resposta reescrita pelo modelo de síntese
+  (`SYNTHESIS_MODE=model`) é conferida inteira contra toda a evidência;
+- o modelo não vê mais a pergunta. O veredito "a resposta fala de outra coisa" deixou de existir:
+  uma resposta correta sobre um produto diferente do perguntado passa. O que ficou no lugar é a
+  conferência, em código, de que nomes de produto e códigos da resposta estão na evidência;
+- uma resposta de conhecimento com fontes mas sem texto de evidência é recusada (antes o modelo
+  via título e URL das páginas);
+- no cache de respostas verificadas, cada resposta de conhecimento é guardada ou descartada pelo
+  veredito dela, e a lista de fontes de uma resposta trocada em parte traz só as páginas das
+  respostas que ficaram (`tests/unit/test_build_response_sources.py`).
 
 **O que o verificador novo faz** (`src/app/guardrails/grounding.py`, função `unsupported`, uma chamada
 por resposta de especialista contra a evidência daquela resposta):

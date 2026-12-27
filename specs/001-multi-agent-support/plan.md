@@ -159,7 +159,8 @@ src/app/
     └── resilience.py        # retry (tenacity) + circuit breaker
 
 prompts/                     # supervisor.md, knowledge.md, support.md, escalation.md,
-                             # input_guard.md, grounding.md, synthesize.md, summarize.md
+                             # input_guard.md, grounding_claims.md, grounding_figures.md,
+                             # synthesize.md, summarize.md
 scripts/
 ├── issue_token.py
 └── check_traceability.py

@@ -348,7 +348,7 @@ contrato não documentava os 422 que a API devolve para corpo inválido.
   quando o lojista começa a ler. **Trade-off assumido**: o rascunho aparece antes do guardrail
   de saída. O que o guardrail faz sem modelo vale também no rascunho (máscara de PII com retenção
   dos últimos 32 caracteres; promessa financeira interrompe o texto antes de aparecer); a
-  checagem de grounding é uma chamada ao modelo sobre a resposta pronta, então uma resposta sem
+  checagem de grounding depende de chamadas ao modelo sobre a resposta pronta, então uma resposta sem
   base pode ser lida por alguns segundos antes de o `done` trocá-la por "não encontrei base".
   O rascunho nunca fica como resposta: some no `done`, e some se o fluxo cair.
   `CHAT_STREAM_TOKENS=false` volta ao comportamento anterior.
@@ -452,7 +452,24 @@ contrato não documentava os 422 que a API devolve para corpo inválido.
 
 ## 14. Guardrail de saída: falsos positivos do verificador
 
-- **Onde**: `src/app/guardrails/output.py` (papel `output_guard`, `prompts/grounding.md`).
+- **Onde**: `src/app/guardrails/output.py` e `src/app/guardrails/grounding.py` (papel
+  `output_guard`, `prompts/grounding_claims.md` e `prompts/grounding_figures.md`; até 2026-12-27,
+  um veredito para a resposta inteira com `prompts/grounding.md`, que é o verificador das
+  entradas datadas abaixo).
+- **2026-12-27, verificador por afirmação ligado, ainda sem medição no chat**
+  ([eval.md](reports/eval.md), "Medição de 2026-12-27"): num conjunto rotulado de 337 trios, o
+  verificador anterior barrou 63% das respostas corretas do pedaço de teste (59 de 93 vereditos)
+  e aprovou 12 de 207 erros plantados; o novo barrou **10 de 93 (10,8%)** e aprovou **0 de 207**.
+  A meta era no máximo 10% de corretas barradas: **não atingida, por um veredito**. Os rótulos
+  são propostos e a revisão humana de 40 trios ainda não foi feita. **Trade-offs assumidos**:
+  (1) até duas chamadas ao modelo em paralelo por resposta de especialista conferida, em vez de
+  uma por turno; a latência não foi medida. (2) O modelo não vê a pergunta, então uma resposta
+  correta sobre outro produto que não o perguntado passa; o código confere só que nomes e
+  códigos da resposta estão na evidência. (3) Uma resposta composta pode sair pela metade: a
+  parte recusada é trocada por um aviso e o turno é marcado `output:rewritten`. (4) Erro
+  aprovado igual a zero vale para os seis tipos de erro plantados no conjunto, escritos para a
+  medição, não para qualquer erro. **O que falta**: as perguntas de taxa no chat, o golden set e
+  `guard_rates.py` com ele ligado.
 - **O que**: na revalidação do QA (2026-11-26, 38 turnos com o modelo real) 7 respostas foram
   trocadas por "não encontrei base suficiente". A causa principal do QA (compostas julgadas sem os
   dados da conta) foi corrigida; dos 7 que sobraram, uns são acertos (número ou preço diferente da
