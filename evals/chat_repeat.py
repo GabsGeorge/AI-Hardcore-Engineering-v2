@@ -33,6 +33,7 @@ if os.environ.get("PROBE_ONLY"):
     CASES = [(m, n) for m, n in CASES if os.environ["PROBE_ONLY"] in m]
 HANDOFF = "Encaminhei sua conversa"
 NO_BASE = "Não encontrei base"
+PART_REFUSED = "Sobre o restante da sua pergunta, não encontrei base"
 
 
 def outcome(body: dict) -> str:
@@ -42,6 +43,9 @@ def outcome(body: dict) -> str:
         return "handoff"
     if body["guardrails"]["output"] == "blocked" or text.startswith(NO_BASE):
         return "blocked"
+    # The verifier took one specialist answer out of a composed reply: not a full answer.
+    if PART_REFUSED in text:
+        return "partial"
     return "answered" if body.get("sources") else "answered_no_sources"
 
 

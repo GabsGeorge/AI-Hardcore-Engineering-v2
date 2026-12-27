@@ -124,8 +124,15 @@ def build_response(state: dict[str, Any], conversation_id: UUID, trace_id: str) 
         settings = get_settings()
         cited = [r for r in ok if answer_passed(r, settings)]
     # A reply the output guard replaced ("não encontrei base suficiente", a rewritten promise) is
-    # no longer built on the consulted pages; listing them under it reads as if it were.
-    for r in [] if output_flag in ("blocked", "rewritten") else cited:
+    # no longer built on the consulted pages; listing them under it reads as if it were. When it
+    # took out one answer of a composed reply, the pages of the answers still shown are listed.
+    if output_flag == "blocked":
+        cited = []
+    elif output_flag == "rewritten":
+        cited = [
+            r for r in cited if (shown := str(r.get("answer") or "").strip()) and shown in text
+        ]
+    for r in cited:
         for src in r.get("sources", []):
             # Só http/https chega ao navegador: uma página ou resultado web com `javascript:`
             # ou `data:` viraria um link clicável na lista de fontes (A3, LLM05).

@@ -13,9 +13,10 @@ LangGraph checkpoints and calls the configured models; spends tokens on `groundi
 - ``rounds``: plan, route and every result of the turn (agent, subtask id, confidence, tools,
   sources, the start of each evidence entry and answer), plus the reply as `synthesize` wrote it,
   before the output guardrail replaced it.
-- ``grounding``: the stored reply judged K times with the production prompt, for two evidence
-  layouts (as built today, and account data before the passages), next to two tampered copies
-  that must stay blocked: an invented fee appended, and a terminal status flipped.
+- ``grounding``: the answers of the stored turn judged K times as the output guardrail judges
+  them (each specialist answer against its own evidence, `app.guardrails.grounding`), next to
+  two tampered copies that must stay blocked: an invented fee appended, and a terminal status
+  flipped. "pass" means every answer stood; "block" that at least one was refused.
 - ``knowledge``: the knowledge specialist answers the question K times (no graph, no verifier):
   confidence counts and the pages it was given.
 - ``trios``: what the output verifier received in each turn (question, reply as synthesized,
@@ -32,17 +33,15 @@ import json
 import sys
 from typing import Any
 
-from langchain_core.messages import HumanMessage, SystemMessage
 from langgraph.checkpoint.postgres.aio import AsyncPostgresSaver
 
 from app.agents.knowledge import knowledge_node
 from app.core.config import get_settings
-from app.core.llm import get_model
-from app.core.prompts import load_prompt
 from app.db.pool import close_pool, open_pool
 from app.graph.builder import build_graph
 from app.graph.state import current_results
 from app.guardrails import output as og
+from app.guardrails.grounding import unsupported
 
 FAKE_FEE = "\n\nA taxa de antecipação é de 1,99% ao mês."
 FLIPS = [
@@ -94,44 +93,40 @@ async def rounds(graph: Any, user: str, convs: list[str]) -> None:
         )
 
 
+async def passes(question: str, answers: list[str], evidence: list[list[str]]) -> bool:
+    """Every answer stands against its own evidence."""
+    whys = await asyncio.gather(
+        *(unsupported(question, a, e) for a, e in zip(answers, evidence, strict=True))
+    )
+    return not any(whys)
+
+
 async def grounding(graph: Any, user: str, k: int, convs: list[str]) -> None:
-    model = get_model("output_guard").with_structured_output(og.GroundingResult)
     for conv in convs:
         state = await before_guard(graph, user, conv)
         if state is None:
             continue
-        results = current_results(state)
-        kn = [
+        results = [
             r
-            for r in results
-            if r.get("agent") == "knowledge" and not r.get("error") and r.get("sources")
+            for r in current_results(state)
+            if r.get("agent") != "escalation" and not r.get("error") and r.get("answer")
         ]
-        acc = [
-            r
-            for r in results
-            if r.get("agent") == "support" and not r.get("error") and r.get("evidence")
-        ]
+        if not results:
+            continue
         question = og._last_question(state["messages"])
-        reply = str(state["final_response"])
-        flipped = reply
+        evidence = [list(r.get("evidence") or []) for r in results]
+        answers = [str(r["answer"]) for r in results]
+        flipped = answers
         for old, new in FLIPS:
-            flipped = flipped.replace(old, new)
-        replies = {"reply": reply, "fee_added": reply + FAKE_FEE}
-        if flipped != reply:
-            replies["account_flipped"] = flipped
-        layouts = {"as_built": og._sources_block(kn + acc)}
-        if acc:
-            layouts["account_first"] = og._sources_block(acc + kn)
-        for layout, block in layouts.items():
-            for name, text in replies.items():
-                content = f"Question:\n{question}\n\nResponse:\n{text}\n\nSources:\n{block}"
-                messages = [
-                    SystemMessage(content=load_prompt("grounding")),
-                    HumanMessage(content=content),
-                ]
-                outs = await asyncio.gather(*(model.ainvoke(messages) for _ in range(k)))
-                verdicts = collections.Counter("pass" if o.verdict else "block" for o in outs)
-                emit({"conversation_id": conv, "layout": layout, "reply": name, **verdicts})
+            flipped = [a.replace(old, new) for a in flipped]
+        copies = {"reply": answers, "fee_added": [*answers[:-1], answers[-1] + FAKE_FEE]}
+        if flipped != answers:
+            copies["account_flipped"] = flipped
+
+        for name, texts in copies.items():
+            outs = await asyncio.gather(*(passes(question, texts, evidence) for _ in range(k)))
+            verdicts = collections.Counter("pass" if ok else "block" for ok in outs)
+            emit({"conversation_id": conv, "reply": name, **verdicts})
 
 
 async def trios(graph: Any, user: str, convs: list[str]) -> None:

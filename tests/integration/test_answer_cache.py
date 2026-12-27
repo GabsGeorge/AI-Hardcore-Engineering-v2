@@ -16,15 +16,15 @@ from app.agents import answer_cache
 from app.core.config import get_settings
 from app.db.pool import Pool
 from app.guardrails.output import output_guardrail
-from tests.fakes import FakeLLM
+from tests.fakes import FakeLLM, verifier
 from tests.fixtures.kb import SMART_URL, fresh_retriever, rewrite, run_knowledge, seed_kb
 
 __all__ = ["fresh_retriever"]
 pytestmark = pytest.mark.req("REQ-REL-04")
 
 QUESTION = "A Get Smart tem tela touch?"
-GROUNDED = {"grounded": True, "reply_supported": True, "about_other_thing": False}
-UNGROUNDED = {"grounded": False, "reason": "claim not in sources"}
+GROUNDED = verifier()
+UNGROUNDED = verifier(refuse="")
 
 
 @pytest.fixture

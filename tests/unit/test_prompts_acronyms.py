@@ -20,17 +20,25 @@ def test_agent_and_grounding_forbid_acronym_expansions_that_no_source_gives() ->
     # The corpus never defines MDR's letters; the model used to supply them from memory, and once
     # it supplied a wrong one ("Taxa de Mero Registro").
     assert "Do not spell out or translate an acronym" in load_prompt("knowledge")
-    assert "Acronym expansions need a source" in load_prompt("grounding")
+    assert (
+        "**An acronym spelled out or translated** needs a source that gives that expansion"
+        in load_prompt("grounding_claims")
+    )
 
 
 def test_grounding_judges_the_reply_and_not_the_wrong_premise_of_the_question() -> None:
     # "A taxa do débito é 0,1%, certo?": the sources say 0,85%-0,99%. A reply that corrects the
     # premise with those figures is grounded; the checker used to say the reply "claims 0,1%".
-    prompt = load_prompt("grounding")
-    assert "Judge the reply, not the question" in prompt
-    assert "not one that corrects it" in prompt
+    # The verifier is no longer shown the question at all (tests/unit/test_grounding_checks.py
+    # asserts it on the call), and a figure the question wrote may be repeated to correct it.
+    prompt = load_prompt("grounding_claims")
+    assert "You do not see the merchant's question" in prompt
+    assert (
+        "A\n   statement that corrects a figure with the one the sources state is supported"
+        in prompt
+    )
     # The rules must be numbered in order (a swapped 7 and 8 made the file hard to follow).
-    positions = [prompt.index(f"\n{n}. ") for n in range(1, 10)]
+    positions = [prompt.index(f"\n{n}. ") for n in range(1, 12)]
     assert positions == sorted(positions)
 
 
@@ -61,7 +69,12 @@ def test_grounding_does_not_reject_a_reply_for_lacking_a_number_the_sources_lack
     # Golden sc-02: "Quais as taxas do Pix para PJ?" The sources say the per-transaction fee
     # applies to Pix and varies by plan, with no figure. The checker rejected the honest reply
     # because "no source gives the exact Pix fee"; an invented 0,99% must still be rejected.
-    prompt = load_prompt("grounding")
-    assert "A missing number is not an unsupported claim" in prompt
-    assert "Reject it only if it states a figure, a rule or a capability" in prompt
-    assert prompt.index("\n9. ") < prompt.index("\n10. ")
+    prompt = load_prompt("grounding_claims")
+    assert "you do not judge whether the answer is\ncomplete" in prompt
+    # A sentence that only says the value is not given has nothing to find in the sources...
+    assert "it only says that a value or\n    a piece of information is not given" in prompt
+    # ...and a sentence with a figure is always a fact that needs its source.
+    assert (
+        "**A statement with a figure is a fact, and the figure must be in the copied words**"
+        in prompt
+    )

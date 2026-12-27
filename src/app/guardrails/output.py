@@ -3,24 +3,24 @@
 Three barriers run on the candidate reply, in order: (1) PII re-mask over ``final_response``
 AND the last ``AIMessage`` (replaced with the SAME id so the checkpoint ends clean — block
 review finding 4), (2) regex of financial promises → rewritten into a safe clarification, and
-(3) grounding check (``output_guard`` LLM, structured output) when the turn carries a
-Knowledge result with sources or a Support result that read the knowledge base. Flags are set
-to the contract literals the API consumes:
+(3) grounding check when the turn carries a Knowledge result with sources or a Support result
+that read the knowledge base: each specialist answer of the reply is checked against its own
+evidence (``app.guardrails.grounding``), and only the answers that fail are taken out of the
+reply. Flags are set to the contract literals the API consumes:
 ``output:pass | output:rewritten | output:blocked``. The node runs after ``synthesize`` and
 ``degraded_response``; the ``safe_response`` branch skips it (see graph builder).
 """
 
+import asyncio
 import re
 from typing import Any, Literal
 
-from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
-from pydantic import BaseModel, Field
+from langchain_core.messages import AIMessage, HumanMessage
 
 from app.agents import answer_cache
 from app.agents.common import KB_SEARCH
-from app.core.llm import get_model
-from app.core.prompts import load_prompt
 from app.graph.state import AgentState, current_results
+from app.guardrails import grounding
 from app.guardrails.pii import mask
 from app.observability.logging import get_logger
 from app.observability.metrics import GUARDRAIL_BLOCKS
@@ -39,26 +39,14 @@ _UNGROUNDED: dict[str, str] = {
 }
 
 
-class GroundingResult(BaseModel):
-    """Structured output of the ``output_guard`` role (REQ-GR-04, LLM09).
-
-    The checker answers two narrow questions and the code decides, because one blended
-    ``grounded`` made a small model anchor on the merchant's question and reject a reply that
-    corrects a wrong premise ("the debit fee is 0,1%?" → "no, it is 0,99%"). ``grounded`` stays
-    as the fallback when the two fields are absent."""
-
-    grounded: bool
-    reply_supported: bool | None = None
-    about_other_thing: bool | None = None
-    reason: str = Field(default="", max_length=200)
-
-    @property
-    def verdict(self) -> bool:
-        if self.reply_supported is None or self.about_other_thing is None:
-            return self.grounded
-        if self.about_other_thing:
-            return False
-        return self.reply_supported
+# One answer of a composed reply failed the grounding check and was taken out: the others stay.
+_UNGROUNDED_PART: dict[str, str] = {
+    "pt": "Sobre o restante da sua pergunta, não encontrei base suficiente nas fontes "
+    "consultadas para responder com confiança. Prefiro não arriscar; posso transferir você "
+    "para um atendente humano.",
+    "en": "For the rest of your question, I didn't find enough support in the sources I checked "
+    "to answer confidently. I'd rather not guess; I can transfer you to a human agent.",
+}
 
 
 # Financial-promise patterns (REQ-GR-04, LLM05): a reply that commits the system to a refund,
@@ -120,76 +108,30 @@ def _language(state: AgentState) -> str:
     return lang if lang in ("pt", "en") else "pt"
 
 
-def _sources_block(results: list[Any]) -> str:
-    """Passages the answer model actually saw (``evidence``), with their text. The grounding
-    model needs the real text to judge each claim; title + url alone forces it to guess, which
-    blocked correct answers and let unsupported ones through. Falls back to the bare source list
-    only when a result carries no evidence.
-
-    Each specialist answer numbers its own citations from [1], so the evidence is numbered per
-    answer under a header naming it, and a knowledge result's entry [n] is the page its answer
-    cites as [n] (``evidence_by_source``). With one running count in passage order, a marker
-    pointed at another passage and the verifier rejected supported claims (golden sc-02)."""
-    blocks: list[str] = []
-    for r in results:
-        entries = list(r.get("evidence") or [])
-        if not entries:
-            entries = [
-                f"({s.get('kind', 'kb')}) {s.get('title', '')} — {s.get('url', '')}"
-                for s in r.get("sources") or []
-            ]
-        if not entries:
-            continue
-        numbered = "\n\n".join(f"[{n}] {text}" for n, text in enumerate(entries, 1))
-        blocks.append(f"Sources of the {r.get('agent', 'specialist')} answer:\n{numbered}")
-    return "\n\n".join(blocks)
-
-
 def _last_question(messages: list[Any]) -> str:
     """The merchant's latest message (already PII-masked by the input guardrail)."""
     human = next((m for m in reversed(messages) if isinstance(m, HumanMessage)), None)
     return human.content if human is not None and isinstance(human.content, str) else ""
 
 
-async def _check_grounding(final: str, results: list[Any], question: str = "") -> bool | None:
-    """``True``/``False`` from the model, ``None`` on error → fail-open (keep the reply).
-
-    The question is part of the input: without it the checker can only confirm that each
-    sentence appears in the sources, not that the reply is about what was asked (a named product
-    or figure the sources never mention)."""
+async def _stands(question: str, answer: str, evidence: list[str]) -> bool | None:
+    """``True``/``False`` from the check of one answer against its own evidence, ``None`` when
+    the check itself failed → fail-open (the answer is kept, and not stored as verified)."""
     try:
-        model = get_model("output_guard").with_structured_output(GroundingResult)
-        result = await model.ainvoke(
-            [
-                SystemMessage(content=load_prompt("grounding")),
-                HumanMessage(
-                    content=(
-                        f"Question:\n{question}\n\nResponse:\n{final}\n\n"
-                        f"Sources:\n{_sources_block(results)}"
-                    )
-                ),
-            ]
-        )
+        why = await grounding.unsupported(question, answer, evidence)
     except Exception:
         return None
-    if not isinstance(result, GroundingResult):
-        return None
-    if not result.verdict:
-        entries = [e for r in results for e in r.get("evidence") or []]
-        account_items = sum(e.startswith("(account data") for e in entries)
+    if why:
+        account_items = sum(e.startswith("(account data") for e in evidence)
         get_logger().info(
             "output_grounding_verdict",
-            trigger="model",
-            reply_supported=result.reply_supported,
-            about_other_thing=result.about_other_thing,
-            reason=result.reason,
-            # What the checker had to judge with (counts only, no text): a block with zero
-            # account items on a composed reply means the evidence did not reach it. Counted by
-            # kind of entry, not by specialist: support hands on knowledge-base passages too.
-            passages=len(entries) - account_items,
+            trigger=why,
+            # What the check had to judge with (counts only, no text). Counted by kind of
+            # entry, not by specialist: support hands on knowledge-base passages too.
+            passages=len(evidence) - account_items,
             account_items=account_items,
         )
-    return result.verdict
+    return why is None
 
 
 async def output_guardrail(state: AgentState) -> dict[str, Any]:
@@ -213,53 +155,78 @@ async def output_guardrail(state: AgentState) -> dict[str, Any]:
         masked_final = _SAFE_REWRITE.get(language, _SAFE_REWRITE["pt"])
         rewritten = True
 
-    # Barrier 3: grounding check sempre que a resposta vier do Knowledge COM fontes.
-    # A checagem agora recebe o CONTEÚDO das passagens (não só título+URL), condição para
-    # o modelo de guarda julgar se cada afirmação da resposta está de fato apoiada.
+    # Barrier 3: grounding check whenever the reply carries a Knowledge answer WITH sources.
     knowledge_with_sources = [
         r
         for r in results
         if r.get("agent") == "knowledge" and not r.get("error") and r.get("sources")
     ]
-    # A composed turn (knowledge + support) carries account data in the same reply: the checker
-    # gets what the support tools returned too, otherwise every true statement about the
-    # merchant's own terminals or settlements reads as unsupported and the whole reply is
-    # replaced (QA-005/QA-010). Same strictness, complete evidence.
-    account_data = [
-        r
-        for r in results
-        if r.get("agent") == "support" and not r.get("error") and r.get("evidence")
-    ]
     # The support specialist may read the knowledge base too (REQ-SUP-04). A product claim it
     # writes is held to the same check: before, a turn the planner routed to support alone left
     # with no grounding call (docs/limitations.md §14, 2026-11-30).
-    support_from_kb = [r for r in account_data if read_knowledge_base(r)]
+    support_from_kb = [
+        r
+        for r in results
+        if r.get("agent") == "support"
+        and not r.get("error")
+        and r.get("evidence")
+        and read_knowledge_base(r)
+    ]
     blocked = False
-    grounded: bool | None = None
+    part_refused = False
+    verified: list[Any] = []
+    dropped: list[Any] = []
     if (knowledge_with_sources or support_from_kb) and not rewritten:
+        answers = [
+            r
+            for r in results
+            if r.get("agent") != "escalation" and not r.get("error") and r.get("answer")
+        ]
         if _has_unsupported_negative(masked_final, knowledge_with_sources + support_from_kb):
             get_logger().info("output_grounding_verdict", trigger="negative_claim")
-            grounded = False
-        else:
-            grounded = await _check_grounding(
-                masked_final, knowledge_with_sources + account_data, _last_question(messages)
-            )
-        if grounded is False:
-            masked_final = _UNGROUNDED.get(language, _UNGROUNDED["pt"])
             blocked = True
+            dropped = knowledge_with_sources if len(answers) == 1 else []
+        else:
+            # The reply is the specialists' answers one after the other (`join_answers`): each
+            # one is judged against its own evidence, account data included, so a true
+            # statement about the merchant's terminals is not held against a passage about a
+            # product (QA-005/QA-010) and one refused answer does not take the others with it.
+            # A reply written in other words (`synthesis_mode = "model"`) is judged whole,
+            # against all the evidence.
+            parts = [(r["answer"].strip(), list(r.get("evidence") or [])) for r in answers]
+            by_answer = all(text in masked_final for text, _ in parts)
+            if not by_answer:
+                parts = [(masked_final, [e for _, evidence in parts for e in evidence])]
+            question = _last_question(messages)
+            stands = await asyncio.gather(*(_stands(question, *part) for part in parts))
+            refused = [text for (text, _), ok in zip(parts, stands, strict=True) if ok is False]
+            if by_answer:
+                judged = list(zip(answers, stands, strict=True))
+                verified = [r for r, ok in judged if ok and r in knowledge_with_sources]
+                dropped = [r for r, ok in judged if ok is False and r in knowledge_with_sources]
+            elif stands[0]:
+                verified = knowledge_with_sources
+            elif stands[0] is False and len(answers) == 1:
+                dropped = knowledge_with_sources
+            if refused and len(refused) == len(parts):
+                blocked = True
+            elif refused:
+                for text in refused:
+                    masked_final = masked_final.replace(text, "")
+                notice = _UNGROUNDED_PART.get(language, _UNGROUNDED_PART["pt"])
+                masked_final = re.sub(r"\n{3,}", "\n\n", masked_final).strip() + "\n\n" + notice
+                part_refused = True
+        if blocked:
+            masked_final = _UNGROUNDED.get(language, _UNGROUNDED["pt"])
 
     # Verified-answer cache: a knowledge result is kept only when the grounding check said yes to
-    # the reply built on it. A cached one is dropped when the refused reply is that answer itself;
-    # the refusal of a synthesis of several answers is about the text written in this turn. With
-    # a drop on any refusal, one compound question that the verifier always refuses emptied the
-    # entry the simple turns used (docs/reports/load-test.md, run of 2026-11-28: 68 drops).
-    if blocked:
-        if sum(1 for r in results if not r.get("error") and r.get("answer")) == 1:
-            await answer_cache.settle(knowledge_with_sources, verified=False)
-    elif grounded is True:
+    # its answer, and a cached one is dropped when the check refused it.
+    if dropped:
+        await answer_cache.settle(dropped, verified=False)
+    if verified:
         current = {id(r) for r in results}
         await answer_cache.settle(
-            knowledge_with_sources,
+            verified,
             verified=True,
             superseded=[
                 r
@@ -271,6 +238,9 @@ async def output_guardrail(state: AgentState) -> dict[str, Any]:
     flag: Flag
     if blocked:
         flag = "output:blocked"
+        GUARDRAIL_BLOCKS.labels("output", "grounding").inc()
+    elif part_refused:
+        flag = "output:rewritten"
         GUARDRAIL_BLOCKS.labels("output", "grounding").inc()
     elif rewritten or pii_found:
         flag = "output:rewritten"

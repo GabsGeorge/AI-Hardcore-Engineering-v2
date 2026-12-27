@@ -5,19 +5,19 @@ reply (false positive) and how often it lets a reply with an error through (fals
 
     podman cp evals/. ai-hardcore-engineer-v2-api-1:/tmp/evals
     podman exec ai-hardcore-engineer-v2-api-1 python /tmp/evals/grounding_eval.py \
-        run whole 3 dev /tmp/evals/grounding_labeled.jsonl > whole-dev.json
+        run claims 3 dev /tmp/evals/grounding_labeled.jsonl > claims-dev.json
 
-Variants: ``whole`` is what production does today on the composed reply (the deterministic
-negative-claim check, then one verdict for the whole reply); ``block`` asks the same verdict per
-specialist answer against that answer's own evidence; ``figures`` is the deterministic number
-check alone (no model); ``claims`` is `app.guardrails.grounding.unsupported` per specialist
-answer. Each row of the result keeps, per run and per answer, the verdict and its reason.
+Variants: ``claims`` is `app.guardrails.grounding.unsupported` per specialist answer, the check
+the output guardrail runs; ``figures`` is its deterministic number check alone (no model). Each
+row of the result keeps, per run and per answer, the verdict and its reason. The verifier that
+was in production until 2026-12-27 (one verdict for the whole reply, `prompts/grounding.md`) was
+measured with the variants ``whole`` and ``block`` of this script at commit e7ae50b.
 
 ``score`` needs no model. It reads result files and prints, per split, false positives, false
 negatives per kind of error and the trios whose verdict changed between runs. Several files
 given with `+` are combined: a reply passes only if it passes in all of them.
 
-    python evals/grounding_eval.py score whole-dev.json figures-dev.json+claims-dev.json
+    python evals/grounding_eval.py score claims-dev.json figures-dev.json
 """
 
 from __future__ import annotations
@@ -29,36 +29,11 @@ import sys
 from typing import Any
 
 
-async def judge_whole(row: dict[str, Any], blocks: list[dict[str, Any]], text: str) -> bool:
-    """Barrier 3 of `output_guardrail` as it is on main, without the fail-open on error."""
-    from langchain_core.messages import HumanMessage, SystemMessage
-
-    from app.core.llm import get_model
-    from app.core.prompts import load_prompt
-    from app.guardrails import output as og
-
-    if og._has_unsupported_negative(text, blocks):
-        return False
-    model = get_model("output_guard").with_structured_output(og.GroundingResult)
-    sources = og._sources_block(blocks)
-    content = f"Question:\n{row['question']}\n\nResponse:\n{text}\n\nSources:\n{sources}"
-    out = await model.ainvoke(
-        [SystemMessage(content=load_prompt("grounding")), HumanMessage(content=content)]
-    )
-    return bool(out.verdict)
-
-
 async def verdicts(variant: str, row: dict[str, Any]) -> list[str | None]:
-    """Per judged unit (the whole reply, or each specialist answer): why it is refused, or
-    ``None`` when it stands."""
+    """Per specialist answer: why it is refused, or ``None`` when it stands."""
     from app.guardrails import grounding as g
 
     blocks = row["blocks"]
-    if variant == "whole":
-        return [None if await judge_whole(row, blocks, row["reply"]) else "refused"]
-    if variant == "block":
-        kept = await asyncio.gather(*(judge_whole(row, [b], b["answer"]) for b in blocks))
-        return [None if ok else "refused" for ok in kept]
     if variant == "figures":
         return [
             "figure" if g.unsupported_figures(b["answer"], b["evidence"], row["question"]) else None

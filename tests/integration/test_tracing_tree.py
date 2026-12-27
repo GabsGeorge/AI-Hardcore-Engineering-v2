@@ -36,7 +36,7 @@ from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanE
 from app.core.config import get_settings
 from app.db.migrate import apply_seed
 from app.db.pool import Pool
-from tests.fakes import FakeLLM
+from tests.fakes import FakeLLM, verifier
 from tests.fixtures.kb import answer, fresh_retriever, rewrite, seed_kb
 
 __all__ = ["fresh_retriever"]
@@ -136,7 +136,7 @@ async def test_compound_question_produces_full_span_tree(
         knowledge=[answer("A Get Smart é a maquininha inteligente da Getnet [1].", 0.9, (1,))],
         support=[_tool_call(), AIMessage(content="Cai R$ 460,65 em 13/10.", usage_metadata=USAGE)],
         synthesize=["A Get Smart é a maquininha inteligente; e R$ 460,65 cai em 13/10."],
-        output_guard=[{"grounded": True, "reply_supported": True, "about_other_thing": False}],
+        output_guard=[verifier()],
     )
 
     resp = await client.post(
@@ -203,7 +203,11 @@ async def test_compound_question_produces_full_span_tree(
     assert llm["llm.latency_ms"] >= 0
     assert llm["prompt.name"] == "supervisor"
     assert isinstance(llm["prompt.version"], str) and len(llm["prompt.version"]) == 12
-    assert tree.one("llm.output_guard").attributes["prompt.name"] == "grounding"
+    # The verifier has two prompts: each call carries the version of the one it used.
+    assert {s.attributes["prompt.name"] for s in tree.named("llm.output_guard")} == {
+        "grounding_claims",
+        "grounding_figures",
+    }
 
     tool = tree.one("tool.get_settlement_schedule").attributes
     assert (tool["tool.agent"], tool["tool.status"]) == ("support", "ok")

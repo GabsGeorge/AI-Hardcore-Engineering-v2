@@ -5,10 +5,12 @@ while the verifier numbered the passages in search order ([1] = the Pix page). T
 checked the fee claim against the wrong passage and replaced correct Pix fee answers."""
 
 import pytest
+from langchain_core.messages import AIMessage, HumanMessage
 
 from app.agents.knowledge import evidence_by_source, renumber_citations
 from app.graph.state import Source
-from app.guardrails.output import _sources_block
+from app.guardrails.output import output_guardrail
+from tests.fakes import FakeLLM, verifier
 
 pytestmark = pytest.mark.req("REQ-GR-04")
 
@@ -37,23 +39,35 @@ def test_evidence_follows_the_renumbered_citations() -> None:
     assert [e.split("\n")[0] for e in evidence[1:]] == [ITEMS[0][0], ITEMS[1][0]]
 
 
-def test_verifier_numbers_each_answer_from_one() -> None:
+async def test_verifier_numbers_each_answer_from_one(fake_llm: FakeLLM) -> None:
     kb = {
         "agent": "knowledge",
+        "answer": "O Pix paga a taxa de transação [1].",
+        "error": None,
         "evidence": evidence_by_source(ITEMS, ITEM_SOURCES, [_src("mdr")]),
         "sources": [_src("mdr")],
     }
     support = {
         "agent": "support",
+        "answer": "Seu terminal está offline.",
+        "error": None,
         "evidence": ['(account data from tool diagnose_terminal)\n[{"status": "offline"}]'],
         "sources": [],
     }
-    block = _sources_block([support, kb])
-    support_part, kb_part = block.split("Sources of the knowledge answer:")
-    assert support_part.startswith("Sources of the support answer:\n[1] (account data")
-    assert kb_part.lstrip().startswith("[1] Taxas MDR (mdr)")
-
-
-def test_sources_without_evidence_are_numbered_per_answer() -> None:
-    block = _sources_block([{"agent": "knowledge", "evidence": [], "sources": [_src("a")]}])
-    assert block == "Sources of the knowledge answer:\n[1] (kb) a — a"
+    reply = f"{support['answer']}\n\n{kb['answer']}"
+    fake_llm.script(output_guard=[verifier()])
+    out = await output_guardrail(
+        {
+            "messages": [HumanMessage(content="?", id="h-1"), AIMessage(content=reply, id="a-1")],
+            "final_response": reply,
+            "language": "pt",
+            "results": [support, kb],
+            "guardrail_flags": [],
+            "route_trace": [],
+        }  # type: ignore[arg-type]
+    )
+    assert out["guardrail_flags"] == ["output:pass"]
+    # Each answer is judged alone: its own evidence, numbered from [1] as its citations are.
+    support_sources, kb_sources = [text.rsplit("Sources:\n", 1)[1] for _, text in fake_llm.calls]
+    assert support_sources.startswith("[1] (account data") and "Taxas MDR" not in support_sources
+    assert kb_sources.startswith("[1] Taxas MDR (mdr)") and "account data" not in kb_sources

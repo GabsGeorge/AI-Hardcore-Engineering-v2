@@ -231,7 +231,8 @@ class Measures(BaseModel):
 async def _ask(prompt: str, schema: type[BaseModel], content: str) -> Any:
     model = get_model("output_guard").with_structured_output(schema)
     result = await model.ainvoke(
-        [SystemMessage(content=load_prompt(prompt)), HumanMessage(content=content)]
+        [SystemMessage(content=load_prompt(prompt)), HumanMessage(content=content)],
+        {"metadata": {"prompt": prompt}},  # the span carries the version of this prompt
     )
     if not isinstance(result, schema):
         raise TypeError(f"{prompt}: no structured result")

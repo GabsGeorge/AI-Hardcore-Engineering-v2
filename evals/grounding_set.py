@@ -112,7 +112,7 @@ def sha(*parts: str) -> str:
 
 
 def sources_block(blocks: list[dict[str, Any]]) -> str:
-    """The evidence as `app.guardrails.output._sources_block` writes it for the verifier."""
+    """The evidence as the whole-reply verifier of 2026-12-23 received it."""
     return "\n\n".join(
         f"Sources of the {b['agent']} answer:\n"
         + "\n\n".join(f"[{n}] {text}" for n, text in enumerate(b["evidence"], 1))
