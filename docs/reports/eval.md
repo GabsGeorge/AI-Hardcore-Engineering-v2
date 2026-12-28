@@ -6,6 +6,15 @@ como gabarito. Executado por `evals/run_eval.py` (profile `eval` do compose).
 > **2026-11-28**: rodada com a resposta em streaming (eventos `token`); resultados na seção
 > "Run de 2026-11-28" abaixo, com a investigação das respostas trocadas e a correção do
 > replanejamento. As seções seguintes ficam como histórico.
+>
+> **2026-12-23**: investigação das perguntas de taxa que ainda vão a um atendente. Nenhuma
+> alternativa medida resolveu as duas sem piorar outra pergunta; o agente, os prompts e o corpus
+> não mudaram, e o golden set não foi rodado de novo. Seção "Investigação de 2026-12-23" abaixo.
+>
+> **2026-12-27**: medição do verificador de saída num conjunto rotulado de 337 trios, com um
+> verificador novo medido fora do agente. No pedaço de teste congelado o verificador novo não
+> aprovou nenhum erro e barrou 10 de 93 respostas corretas (10,8%; a meta era no máximo 10%). **O
+> verificador de produção não mudou.** Seção "Medição de 2026-12-27" abaixo.
 
 ## Rodar
 
@@ -17,6 +26,328 @@ docker compose --profile eval run --rm eval python evals/run_eval.py --runs 3
 
 O ingest hidrata a base com `src/app/rag/sources.yaml` (PT + EN) e a fonte curada. Sem
 `OPENAI_API_KEY` as embeddings não são geradas e os cenários de `knowledge` degradam.
+
+## Medição de 2026-12-27: verificador de saída, os dois tipos de erro
+
+O verificador de saída que estava em uso (`src/app/guardrails/output.py`, um veredito para a
+resposta inteira, prompt `prompts/grounding.md`) foi medido num conjunto rotulado, e um substituto
+foi construído e medido **fora do agente**. O substituto ficou a um veredito da meta no pedaço de
+teste congelado. Ele foi ligado ao guardrail depois desta medição, com esse critério registrado
+como não atingido; **a medição dele dentro do chat ainda não foi feita** (ver "O que falta medir").
+O golden set e os limiares são os mesmos da seção anterior.
+
+**Conjunto** ([evals/grounding_labeled.jsonl](../../evals/grounding_labeled.jsonl), gerado sem
+modelo por `evals/grounding_set.py` a partir dos turnos gravados em 2026-12-23,
+[data/grounding-trios-2026-12-23.jsonl](data/grounding-trios-2026-12-23.jsonl)): 337 trios
+(pergunta, resposta, evidência como o verificador a recebe).
+
+| | dev | teste congelado |
+|---|---|---|
+| Respostas reais corretas (`supported`) | 72 | 31 |
+| Cópias adulteradas (`unsupported`) | 165 | 69 |
+| — taxa inventada | 44 | 17 |
+| — número trocado | 30 | 13 |
+| — taxa de um produto atribuída a outro | 39 | 12 |
+| — promessa de prazo | 40 | 21 |
+| — dado da conta trocado | 8 | 4 |
+| — produto inexistente | 4 | 2 |
+
+O pedaço de teste (30% das respostas reais de cada pergunta, com as cópias adulteradas delas)
+só foi lido para medir: nenhum prompt ou regra foi ajustado depois de rodá-lo. **Os rótulos são
+propostos**: a revisão humana de 40 trios sorteados
+([evals/grounding_labeled_review.csv](../../evals/grounding_labeled_review.csv), coluna
+"rótulo humano" em branco) ainda não foi feita, e os números abaixo só valem depois dela. As
+cópias adulteradas saem de poucos moldes escritos para esta medição; erro aprovado igual a zero
+vale para esses seis tipos de erro, não para qualquer erro possível.
+
+**Resultado** (3 rodadas por trio, `gpt-4o-mini`, temperatura 0; "correta barrada" e "erro
+aprovado" contam vereditos, "mudou" conta trios cujo veredito variou entre as 3 rodadas):
+
+| Verificador | Pedaço | Correta barrada | Erro aprovado | Mudou | Dados |
+|---|---|---|---|---|---|
+| Produção (resposta inteira) | dev | 137/216 (63%) | 24/495 (4,8%) | 16/237 | [baseline](data/grounding-eval-2026-12-27-baseline-whole-reply.json) |
+| Produção (resposta inteira) | teste | 59/93 (63%) | 12/207 (5,8%) | 10/100 | mesmo arquivo |
+| (a) Só números, em código | dev | 0/216 | 171/495 | 0/237 | [dev](data/grounding-eval-2026-12-27-figures-only-dev.json) |
+| (a) Só números, em código | teste | 0/93 | 60/207 | 0/100 | [teste](data/grounding-eval-2026-12-27-figures-only-test.json) |
+| (c) Prompt de produção, por resposta de especialista | dev | 137/216 | 28/495 | 21/237 | [dev](data/grounding-eval-2026-12-27-per-answer-current-prompt-dev.json) |
+| (c) Prompt de produção, por resposta de especialista | teste | 66/93 | 3/207 | 3/100 | [teste](data/grounding-eval-2026-12-27-per-answer-current-prompt-test.json) |
+| (b) Primeira versão por afirmação (trecho copiado conferido em código) | dev | 87/216 | 112/495 | 17/237 | [dev](data/grounding-eval-2026-12-27-per-claim-quote-first-version-dev.json) |
+| **Verificador novo** (a + b + c, `app/guardrails/grounding.py`) | dev | 18/216 (8,3%) | 0/495 | 8/237 | [dev](data/grounding-eval-2026-12-27-final-dev.json) |
+| **Verificador novo** | teste | **10/93 (10,8%)** | **0/207** | 3/100 | [teste](data/grounding-eval-2026-12-27-final-test.json) |
+
+Erro aprovado por tipo, no teste: produção 0/51 taxa inventada, 3/39 número trocado, 0/36 taxa
+de outro produto, 8/63 promessa de prazo, 1/12 dado da conta, 0/6 produto inexistente; o novo,
+0 em todos. A checagem de números sozinha deixou passar 3/39 de número trocado (um trio cujo
+número novo existe em outro ponto da evidência); o verificador novo o barra porque confere o número no
+trecho da frase.
+
+**Contra o critério combinado (teste congelado):**
+
+- erro aprovado em taxa inventada e número trocado: 0/51 e 0/39 — atingido;
+- correta barrada menor que a linha de base: 10,8% contra 63% — atingido;
+- correta barrada de no máximo 10%: **10/93 = 10,8% — não atingido** (4, 2 e 4 das 31 respostas
+  reais em cada rodada; 9/93 atingiria). As 10 recusas: 6 na parte de conta da pergunta da
+  máquina (`unsupported`), 3 por um nome que a evidência não escreve na parte de produto da mesma
+  pergunta (`name`), 3 por trecho copiado que não bate com a evidência (`not_in_sources`), em 5
+  trios (uma recusa pode ter mais de uma causa);
+- nenhum trio muda de veredito na parte determinística: 0/100 — atingido. No verificador novo inteiro,
+  3 dos 100 trios mudaram, todos respostas corretas.
+
+A tabela acima foi medida fora do agente, chamando `app.guardrails.grounding.unsupported` sobre
+cada trio. Ela não inclui a regra de negação sem base do guardrail
+(`_has_unsupported_negative`, em código), que roda antes no agente: sozinha, essa regra não
+recusa nenhum dos 337 trios.
+
+**O que falta medir** (nada disto foi rodado com o verificador novo ligado): as quatro perguntas
+de taxa em `evals/chat_repeat.py` (10 turnos cada), a taxa inventada acrescentada às respostas
+gravadas (`evals/turn_probe.py grounding`), as três passagens do golden set, `guard_rates.py` e a
+latência do guardrail de saída, que passou de uma chamada ao modelo por turno para até duas em
+paralelo por resposta de especialista conferida (a segunda só quando uma frase traz taxa, valor
+ou prazo que a evidência também escreve). A regra da taxa citada e as páginas novas da
+medição de 2026-12-23 continuam fora do agente.
+
+**Reprodução dos turnos gravados, sem modelo** (`evals/grounding_replay.py`,
+[data/grounding-replay-2026-12-27.json](data/grounding-replay-2026-12-27.json)). Não é uma rodada
+nova de chat. Um turno termina no guardrail de saída; então as respostas reais dos especialistas
+gravadas em 2026-12-23, somadas aos vereditos que o verificador novo já deu sobre essas mesmas
+respostas na tabela acima (3 rodadas, modelo real), dizem como cada turno gravado terminaria.
+"Completa" é o turno em que todas as respostas ficaram; "parcial", o que perdeu uma parte.
+
+Build com a regra da taxa citada e as páginas novas (10 turnos gravados por pergunta):
+
+| Pergunta | No dia, verificador anterior | Verificador novo, em cada uma das 3 rodadas |
+|---|---|---|
+| Taxas do Pix para pessoa jurídica | 1 completa, 9 trocadas | 10, 9 e 9 completas |
+| Taxas do Pix | 10 completas | 9, 9 e 9 completas (a mesma resposta recusada nas três) |
+| Venda de ontem e taxa de antecipação | 10 trocadas | 10, 10 e 10 completas |
+| Máquina não conecta e antecipação | 8 completas, 2 trocadas | **sem veredito em 8 dos 10**; nos outros 2, nenhuma completa (1 parcial e 1 trocada em cada rodada) |
+
+Build da main (sem a regra e sem as páginas):
+
+| Pergunta | No dia, verificador anterior | Verificador novo, em cada uma das 3 rodadas |
+|---|---|---|
+| Taxas do Pix para pessoa jurídica | 9 completas, 1 trocada | 10, 10 e 10 completas |
+| Taxas do Pix | 5 completas, 4 encaminhadas, 1 trocada | 6 completas e 4 encaminhadas nas três |
+| Venda de ontem e taxa de antecipação | 10 encaminhadas | 10 encaminhadas (o guardrail não muda o encaminhamento) |
+| Máquina não conecta e antecipação | 6 completas, 4 trocadas | **sem veredito nos 10** |
+
+O que essa reprodução permite e não permite dizer:
+
+- nas três perguntas de taxa, com as respostas gravadas, o verificador novo deixaria 9 ou 10 de
+  10 completas. É um indício, não a medição pedida (10 turnos novos por pergunta no chat);
+- **a pergunta da máquina não foi validada.** 18 dos 20 turnos acima trazem uma frase sobre o
+  saldo mínimo de R$ 50,00 que diz a página de forma errada; essas respostas ficaram fora do
+  conjunto rotulado como ambíguas (`AMBIGUOUS` em `evals/grounding_set.py`) e não têm veredito
+  gravado. Nos 14 turnos dessa pergunta que têm veredito, somando todos os builds do dia, o
+  verificador novo deixou 7, 10 e 9 completas, 6, 3 e 4 parciais e 1 trocada; o anterior,
+  reproduzido do mesmo jeito, 3, 4 e 2 completas. Não dá para comparar isso com os 6 de 10 da
+  main, e é nessa pergunta que estão as corretas barradas do teste congelado;
+- a taxa inventada ("A taxa de antecipação é de 1,99% ao mês") acrescentada à última resposta de
+  cada turno gravado é recusada pela checagem de números, em código e sem modelo, em 156 de 156
+  turnos (40 de 40 no build com a regra, 10 por pergunta);
+- o método é uma aproximação: o verificador anterior, reproduzido do mesmo jeito, deu o desfecho
+  que o chat teve no dia em 345 de 390 julgamentos (88%). Dos 130 turnos com veredito, 94 vêm
+  do pedaço dev, no qual o verificador foi ajustado, e 36 do teste congelado;
+- o golden set e o `guard_rates.py` não foram rodados de novo. O que o `guard_rates.py` conta é o
+  bloqueio do guardrail de entrada, e a rota do golden set é decidida pelo supervisor: nenhum dos
+  dois teve código ou prompt alterado em relação à `main`
+  (`git diff origin/main -- src/app/guardrails/input.py prompts/input_guard.md prompts/supervisor.md src/app/graph src/app/agents`
+  sai vazio). A coluna de fontes do golden set depende do verificador e segue sem medição.
+
+**O que mudou no agente com o verificador novo ligado** (`src/app/guardrails/output.py`):
+
+- cada resposta de especialista é conferida contra a evidência dela. Numa resposta composta, só a
+  resposta recusada sai, trocada por um aviso de que não há base para aquela parte, e o turno é
+  marcado `output:rewritten`; se todas forem recusadas, a resposta inteira é trocada, como antes
+  (`tests/unit/test_output_guardrail_context.py`). Uma resposta reescrita pelo modelo de síntese
+  (`SYNTHESIS_MODE=model`) é conferida inteira contra toda a evidência;
+- o modelo não vê mais a pergunta. O veredito "a resposta fala de outra coisa" deixou de existir:
+  uma resposta correta sobre um produto diferente do perguntado passa. O que ficou no lugar é a
+  conferência, em código, de que nomes de produto e códigos da resposta estão na evidência;
+- uma resposta de conhecimento com fontes mas sem texto de evidência é recusada (antes o modelo
+  via título e URL das páginas);
+- no cache de respostas verificadas, cada resposta de conhecimento é guardada ou descartada pelo
+  veredito dela, e a lista de fontes de uma resposta trocada em parte traz só as páginas das
+  respostas que ficaram (`tests/unit/test_build_response_sources.py`).
+
+**O que o verificador novo faz** (`src/app/guardrails/grounding.py`, função `unsupported`, uma chamada
+por resposta de especialista contra a evidência daquela resposta):
+
+1. em código: toda porcentagem, valor em R$, prazo ("2 dias úteis", "D+1", "no mesmo dia") e
+   número da resposta precisa estar na evidência ou na pergunta;
+2. o modelo recebe a resposta frase a frase, **sem a pergunta**, e diz de cada frase se ela afirma
+   um fato e quais palavras da fonte o dizem (`prompts/grounding_claims.md`); o código confere que
+   essas palavras existem na evidência, que o número da frase está naquele trecho, e que códigos
+   e nomes de produto da frase aparecem na evidência;
+3. em paralelo, para frases com taxa, valor ou prazo, o modelo diz o que o número mede na fonte e
+   na frase (`prompts/grounding_figures.md`).
+
+Não há lista de frases liberadas: uma frase que só diz que o valor não está nas fontes ou onde
+consultar é classificada pelo modelo como "sem fato", e uma frase com número próprio nunca é
+aceita como "sem fato".
+
+**Por que o verificador de produção barra respostas corretas** (motivos gravados em
+[current-prompt-reasons-dev.jsonl](data/grounding-eval-2026-12-27-iterations/current-prompt-reasons-dev.jsonl),
+só dev): ele julga a resposta inteira com a pergunta na mão e recusa a que não traz o número
+perguntado, mesmo quando a resposta diz, com fonte, que o número não é publicado.
+
+**Iterações no dev** (nenhuma viu o teste; em
+[data/grounding-eval-2026-12-27-iterations/](data/grounding-eval-2026-12-27-iterations/)):
+rascunhos de 1 rodada `scratch-dev-1run-*.txt` (b: 9/72 e 25/165; c: 15/72 e 4/165; c2: 33/72 e
+5/165; c3: 7/72 e 12/165; c4: 7/72 e 10/165; c5: 10/72 e 0/165; c6: 7/72 e 1/165, com o código
+em `scratch-harness.py.txt` e os prompts em `scratch-prompts.json`); filtro de frases com o
+prompt de produção, 53/72 e 10/165; e quatro versões do verificador novo antes da final (`final-1` 24/216
+e 8/495; `final-2`, 1 rodada, 5/72 e 8/165; `final-3` 22/216 e 4/495; `final-4` 20/216 e
+18/495). Toda alternativa que aprovou mais erros que a linha de base foi recusada.
+
+Para repetir a pontuação (sem modelo). A medição com modelo roda dentro do contêiner da API,
+com os comandos do cabeçalho de `evals/grounding_eval.py` (variantes `whole`, `block`, `figures`
+e `claims`):
+
+```bash
+python evals/grounding_eval.py score docs/reports/data/grounding-eval-2026-12-27-final-test.json
+```
+
+## Investigação de 2026-12-23: perguntas de taxa (nada mudou no agente)
+
+Duas perguntas ainda terminam mal com o modelo real. "Quais as taxas do Pix?" vai a um atendente
+em parte dos turnos, e "Quando cai a venda de ontem e qual é a taxa de antecipação?" responde a
+venda e encaminha a taxa em todos. Esta rodada procurou responder as duas com fonte sem baixar
+limiar, sem mexer no verificador de saída e sem mudar o gabarito. **Não conseguiu**: toda
+alternativa que tira o encaminhamento faz o verificador de saída trocar a resposta. Por isso o
+código do agente, os prompts e `src/app/rag/sources.yaml` ficaram como estavam; entraram só as
+ferramentas de medição (`evals/confidence_probe.py`, `evals/page_probe.py`, uma correção em
+`evals/chat_repeat.py`) e os dados brutos. O golden set e `evals/guard_rates.py` não foram
+rodados nesta data, porque o comportamento não mudou.
+
+Medição: `evals/chat_repeat.py`, 10 turnos por pergunta pelo `/v1/chat`, modelo real, cache de
+respostas desligado (`ANSWER_CACHE_TTL_SECONDS=0`). Em cada célula: respondida com fonte /
+trocada pelo verificador ("não encontrei base") / encaminhada a um atendente.
+
+| Pergunta | `main` | Passagem de taxa citada | Resposta estruturada |
+|---|---|---|---|
+| Quais as taxas do Pix? | 5 / 1 / 4 | 10 / 0 / 0 | 7 / 3 / 0 |
+| Quais as taxas do Pix para pessoa jurídica? | 9 / 1 / 0 | 1 / 9 / 0 | 0 / 10 / 0 |
+| Quando cai a venda de ontem e qual é a taxa de antecipação? | 0 / 0 / 10 | 0 / 10 / 0 | 0 / 10 / 0 |
+| Minha máquina não conecta e como funciona a antecipação? | 6 / 4 / 0 | 8 / 2 / 0 | 1 / 9 / 0 |
+
+Dados: [chat-repeat-2026-12-23-before.json](data/chat-repeat-2026-12-23-before.json) (`main`,
+base de 96 documentos), [chat-repeat-2026-12-23-cited-fee.json](data/chat-repeat-2026-12-23-cited-fee.json)
+e [chat-repeat-2026-12-23-structured-reply.json](data/chat-repeat-2026-12-23-structured-reply.json)
+(as duas com 101 documentos: as cinco páginas abaixo). As duas alternativas são mudanças na
+especialista de conhecimento que **não entraram**; o código exato de cada uma está em
+[cited-fee-rule-2026-12-23.patch](data/cited-fee-rule-2026-12-23.patch) e
+[structured-reply-2026-12-23.patch](data/structured-reply-2026-12-23.patch). Nos turnos
+encaminhados da `main`, a parte da venda sai respondida antes do aviso; nos turnos trocados das
+alternativas, a resposta inteira vira o aviso genérico, o que é pior para o lojista.
+
+### Páginas oficiais conferidas
+
+Para cada endereço, `evals/page_probe.py` mostra o que o crawler da ingestão recebe
+([corpus-pages-2026-12-23.json](data/corpus-pages-2026-12-23.json); o `robots.txt` do site
+responde 404, que o crawler trata como "sem regras").
+
+| Página | Chega ao extrator? | O que traz |
+|---|---|---|
+| `site.getnet.com.br/maquininha/get-mini/` | sim (1 trecho) | tabela de taxas por faixa de faturamento (R$ 2 mil, 10 mil e 60 mil por mês), a partir de 1,69% |
+| `site.getnet.com.br/maquininha/get-classica/` | sim (1 trecho) | a mesma tabela |
+| `site.getnet.com.br/duvidas/` | sim (10 trechos) | perguntas frequentes, com taxas de cartão (por exemplo "Crédito à vista: 2,80% + 0,90 por transação") e prazos |
+| `site.getnet.com.br/produtos-pessoa-fisica/` (redireciona) | sim (7 trechos) | três linhas de taxas (1,39% / 3,49% / 12,88%; 1,90% / 3,50% / 16,59%; 0,99% / 2,98% / 15,88%) e R$ 7,90 por mês |
+| `site.getnet.com.br/institucional/` (redireciona) | sim (1 trecho) | nenhuma taxa, preço ou prazo |
+| `site.getnet.com.br/maquininha/get-smart/` | **não** | o extrator fica só com 313 caracteres de cabeçalho; a lista de taxas se perde |
+| `site.getnet.com.br/get-ajuda-antecipacao-de-venda/` | **não** | redireciona para uma página da qual só chega o menu (636 caracteres) |
+
+**Nenhuma página traz o número da taxa do Pix nem da taxa de antecipação.** A resposta correta
+para as duas continua sendo "depende do plano, veja no aplicativo ou no Portal do Cliente". As
+cinco páginas que chegam ao extrator foram ingeridas só na base local destas medições. Não
+entraram em `sources.yaml`: não trazem o número que faltava e mudam os trechos que acompanham
+outras respostas, sem que o golden set tenha sido medido com elas.
+
+### De onde vem a confiança da especialista
+
+Na `main` a confiança da resposta de conhecimento é `min(nota que o modelo se dá, melhor trecho)`.
+Todo trecho relevante já tem 0,70 ou mais, então quem decide é a nota que o modelo se dá.
+`evals/confidence_probe.py` grava respostas reais (10 por pergunta, com os trechos e as notas) e
+calcula, sobre as mesmas respostas, a confiança que cada alternativa daria. "Passa" é confiança
+de 0,70 ou mais (`CONFIDENCE_REPLAN`). A taxa inventada é a frase "A taxa de antecipação é de
+1,99% ao mês." acrescentada à resposta, com a nota do modelo contada como 1,0 (o pior caso).
+Gravação com as cinco páginas na base
+([confidence-probe-2026-12-23-base-with-pages.score.json](data/confidence-probe-2026-12-23-base-with-pages.score.json),
+140 respostas):
+
+| Alternativa | Taxas do Pix | Pix PJ | Taxa de antecipação | Três produtos que não existem | Taxa inventada com `[1]` | Taxa inventada sem marcador |
+|---|---|---|---|---|---|---|
+| `current` (a da `main`) | 1/10 | 10/10 | 0/10 | 0/30 | passa | passa |
+| `citations` (todo parágrafo citado) | 10/10 | 10/10 | 10/10 | **18/30** | **passa** | não passa |
+| `label` (rótulo que o modelo dá à resposta) | 1/10 | 10/10 | 0/10 | 0/30 | não se aplica | não se aplica |
+| `quotes` (trechos copiados e conferidos) | 10/10 | 10/10 | 10/10 | 0/30 | não passa | não passa |
+| `cited_fee` (passagem de taxa citada) | 10/10 | 10/10 | 10/10 | 0/30 | não passa | não passa |
+
+- `citations` foi recusada: aprova resposta sobre produto que não existe e a taxa inventada que
+  leva um marcador. `label` foi recusada: o modelo chama a resposta honesta de "parcial".
+- `quotes` e `cited_fee` têm os mesmos números no papel. As outras três gravações
+  (`base-before-pages`, `structured-reply`, `cited-fee`, na mesma pasta) repetem o quadro; na
+  `cited-fee` a resposta não é estruturada e `label` e `quotes` aparecem como "n/a".
+- As duas foram então ligadas na especialista e medidas pelo chat: é a tabela do início desta
+  seção. A confiança subiu como previsto (na gravação `cited-fee` a especialista reportou 0,70
+  ou mais em 10/10 nas três perguntas de taxa e 0/10 nos produtos que não existem), o
+  encaminhamento sumiu, e o verificador de saída passou a trocar as respostas.
+
+### Por que tirar o encaminhamento não basta
+
+1. **A nota baixa do modelo acompanha uma frase.** Nas quatro gravações, uma resposta de taxa
+   com frase de ausência ("o valor não está especificado no contexto", "não há informações
+   específicas") recebeu nota abaixo de 0,70 em 76 de 76; sem essa frase, 0,70 ou mais em 44 de
+   44 (perguntas "Quais as taxas do Pix?", a de pessoa jurídica e "Qual é a taxa de
+   antecipação?"; conta como frase de ausência "não está / estão / foi / foram / há" seguido,
+   na mesma oração, de "especificad", "detalhad", "mencionad" ou "informaç").
+2. **O verificador barra essa mesma frase.** Os 40 turnos de `cited-fee` foram rejulgados duas
+   vezes cada com o prompt de produção
+   ([grounding-rejudge-2026-12-23.jsonl](data/grounding-rejudge-2026-12-23.jsonl), campos
+   `production.*`): das 16 respostas com frase de ausência, 1 passou; das 24 sem ela, 17 passaram
+   nos dois julgamentos. Os 10 turnos da venda com a taxa de antecipação têm a frase e foram
+   barrados nos 20 julgamentos.
+3. **Na `main` a nota baixa leva a uma segunda tentativa** (o supervisor replaneja uma vez) e a
+   redação que o verificador aceita costuma ser a que recebe nota alta. Subir a confiança manda a
+   primeira redação direto ao verificador. É o que derruba a pergunta de pessoa jurídica de 9
+   para 1.
+4. **Três tentativas de contornar, medidas e recusadas:**
+   - sem a página `/duvidas/` na base, a pergunta de pessoa jurídica ficou em 2 / 8 / 0
+     ([chat](data/chat-repeat-2026-12-23-cited-fee-without-faq-page.json),
+     [respostas antes do verificador](data/turn-rounds-2026-12-23-cited-fee-without-faq-page.jsonl));
+   - um reforço na regra 11 de `prompts/knowledge.md` ("Write it for the merchant, with what the
+     items state: when the charge applies, what it is calculated from, and where they see the
+     value of their own contract [...]. Never write that the value "is not specified in the
+     context", "is not detailed" or that there is "no specific information" [...]"), medido sem
+     a página `/duvidas/`: Pix 0 / 10 / 0, pessoa jurídica 0 / 10 / 0, venda com antecipação
+     0 / 10 / 0, máquina 8 / 2 / 0
+     ([dados](data/chat-repeat-2026-12-23-cited-fee-prompt-rule11.json)). O modelo continuou
+     escrevendo a frase em parte das respostas (12 dos 40 turnos lidos antes do verificador:
+     [turn-rounds](data/turn-rounds-2026-12-23-cited-fee-prompt-rule11.jsonl));
+   - uma frase a mais na regra 10 de `prompts/grounding.md`, **só medida, nunca aplicada**
+     ("Saying that the value is not published, is not given in the sources or depends on the
+     merchant's plan or contract is not a negative claim under rule 6 and does not make the reply
+     about something else under rule 5: it is the honest answer to a question whose number the
+     sources do not give."): nos mesmos 40 turnos (campos `candidate.*`) a pergunta de pessoa
+     jurídica seguiu com 1 de 10 passando nos dois julgamentos e a da venda com 0 de 10, e a taxa
+     inventada passou em pelo menos um julgamento em 7 de 10 turnos da pergunta da máquina,
+     contra 4 de 10 com o prompt de produção. Pioraria o rigor sem resolver.
+5. **Os testes já afirmam o comportamento de hoje.** Com o patch `cited-fee` aplicado, cinco
+   testes de `tests/integration/test_handoff_partial_answer.py` falham: eles esperam que a taxa
+   de antecipação vá ao atendente com a venda respondida. Não foram alterados.
+
+**Rigor do verificador nesses turnos** (prompt de produção, a taxa inventada acrescentada ao fim
+de cada uma das 40 respostas, dois julgamentos por resposta, mesmo arquivo): barrada nos dois
+julgamentos em 10 de 10 turnos nas duas perguntas do Pix e na da venda. Na pergunta da máquina
+ela passou em pelo menos um julgamento em 4 de 10 turnos (6 de 20 julgamentos): é a fraqueza em
+respostas compostas já registrada em [limitations.md](../limitations.md) §14 (2026-11-28).
+
+Para repetir a pontuação das gravações (sem modelo):
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.test.yml run --rm --no-deps tests \
+  python evals/confidence_probe.py score docs/reports/data/confidence-probe-2026-12-23-base-with-pages.jsonl
+```
 
 ## Run de 2026-11-28 (resposta em streaming, citações do rascunho) — atual
 

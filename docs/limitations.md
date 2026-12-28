@@ -182,6 +182,15 @@ contrato não documentava os 422 que a API devolve para corpo inválido.
   do verificador sem replanejamento (duas bloqueiam sempre: ele aplica a regra 5 ao "para pessoa
   jurídica" da frase de abertura; uma passa em 6 de 6 rejulgada). No dia, 4 trocas em 33 turnos
   do sc-02. "Quais as taxas do Pix?" passou de 2 para 6 respondidas em 10.
+- **2026-12-23, perguntas de taxa fora do golden set** ([eval.md](reports/eval.md),
+  "Investigação de 2026-12-23"): com o modelo real, 10 turnos cada, "Quais as taxas do Pix?" foi
+  respondida com fonte em 5, trocada pelo verificador em 1 e encaminhada em 4; "Quando cai a
+  venda de ontem e qual é a taxa de antecipação?" respondeu a venda e encaminhou a taxa nos 10.
+  Nenhuma página oficial conferida traz o número dessas duas taxas. Duas formas de tirar a
+  confiança da autoavaliação do modelo foram medidas e **não entraram**: acabam com o
+  encaminhamento, mas o verificador de saída passa a trocar a resposta (pessoa jurídica cai de 9
+  para 1 respondida em 10; a pergunta da venda vai de 10 encaminhadas para 10 trocadas). O
+  agente, os prompts e o corpus ficaram como estavam.
 - **Juiz em lote**: relevância 0,70 no conhecimento, com `sc-13`, `sc-17` e `sc-20` em 0 (ver
   eval.md); não investigado nesta rodada.
 - **Não feito de propósito**: baixar `CONFIDENCE_REPLAN`/`CONFIDENCE_ESCALATE_HARD` ou mudar o
@@ -339,7 +348,7 @@ contrato não documentava os 422 que a API devolve para corpo inválido.
   quando o lojista começa a ler. **Trade-off assumido**: o rascunho aparece antes do guardrail
   de saída. O que o guardrail faz sem modelo vale também no rascunho (máscara de PII com retenção
   dos últimos 32 caracteres; promessa financeira interrompe o texto antes de aparecer); a
-  checagem de grounding é uma chamada ao modelo sobre a resposta pronta, então uma resposta sem
+  checagem de grounding depende de chamadas ao modelo sobre a resposta pronta, então uma resposta sem
   base pode ser lida por alguns segundos antes de o `done` trocá-la por "não encontrei base".
   O rascunho nunca fica como resposta: some no `done`, e some se o fluxo cair.
   `CHAT_STREAM_TOKENS=false` volta ao comportamento anterior.
@@ -443,7 +452,26 @@ contrato não documentava os 422 que a API devolve para corpo inválido.
 
 ## 14. Guardrail de saída: falsos positivos do verificador
 
-- **Onde**: `src/app/guardrails/output.py` (papel `output_guard`, `prompts/grounding.md`).
+- **Onde**: `src/app/guardrails/output.py` e `src/app/guardrails/grounding.py` (papel
+  `output_guard`, `prompts/grounding_claims.md` e `prompts/grounding_figures.md`; até 2026-12-27,
+  um veredito para a resposta inteira com `prompts/grounding.md`, que é o verificador das
+  entradas datadas abaixo).
+- **2026-12-27, verificador por afirmação ligado, ainda sem medição no chat**
+  ([eval.md](reports/eval.md), "Medição de 2026-12-27"): num conjunto rotulado de 337 trios, o
+  verificador anterior barrou 63% das respostas corretas do pedaço de teste (59 de 93 vereditos)
+  e aprovou 12 de 207 erros plantados; o novo barrou **10 de 93 (10,8%)** e aprovou **0 de 207**.
+  A meta era no máximo 10% de corretas barradas: **não atingida, por um veredito**. Os rótulos
+  são propostos e a revisão humana de 40 trios ainda não foi feita. **Trade-offs assumidos**:
+  (1) até duas chamadas ao modelo em paralelo por resposta de especialista conferida, em vez de
+  uma por turno; a latência não foi medida. (2) O modelo não vê a pergunta, então uma resposta
+  correta sobre outro produto que não o perguntado passa; o código confere só que nomes e
+  códigos da resposta estão na evidência. (3) Uma resposta composta pode sair pela metade: a
+  parte recusada é trocada por um aviso e o turno é marcado `output:rewritten`. (4) Erro
+  aprovado igual a zero vale para os seis tipos de erro plantados no conjunto, escritos para a
+  medição, não para qualquer erro. **O que falta**: as perguntas de taxa no chat, o golden set e
+  `guard_rates.py` com ele ligado. Uma reprodução sem modelo dos turnos gravados em 2026-12-23
+  dá 9 ou 10 de 10 nas três perguntas de taxa e **não valida a pergunta composta da máquina**
+  (sem veredito gravado em 18 de 20 turnos; nos 2 que têm, nenhuma resposta completa).
 - **O que**: na revalidação do QA (2026-11-26, 38 turnos com o modelo real) 7 respostas foram
   trocadas por "não encontrei base suficiente". A causa principal do QA (compostas julgadas sem os
   dados da conta) foi corrigida; dos 7 que sobraram, uns são acertos (número ou preço diferente da
@@ -513,6 +541,21 @@ contrato não documentava os 422 que a API devolve para corpo inválido.
   (6 de 6 sem busca) a mesma frase inventada acrescentada passou nas 6. Checar toda resposta
   de conta custaria uma chamada a mais por turno e traria os falsos positivos do verificador
   sobre dados da conta medidos em 2026-11-28; não foi feito.
+- **2026-12-23, a resposta honesta "sem número" e o verificador**
+  ([grounding-rejudge-2026-12-23.jsonl](reports/data/grounding-rejudge-2026-12-23.jsonl),
+  [eval.md](reports/eval.md), "Investigação de 2026-12-23"): 40 respostas reais de quatro
+  perguntas de taxa, rejulgadas duas vezes cada com o prompt de produção. Das 16 que dizem que o
+  valor "não está especificado" (ou frase parecida), 1 passou; das 24 que não dizem, 17 passaram
+  nos dois julgamentos. A regra 10 do prompt ("número ausente não é afirmação sem base") não
+  basta para essa redação, e é a redação que o modelo usa quando se dá nota baixa (76 de 76
+  respostas gravadas). Hoje isso fica encoberto: a nota baixa leva a uma segunda tentativa ou ao
+  atendente, e a resposta não chega ao verificador. Uma frase a mais na regra 10 foi só medida e
+  recusada (não aceitou mais respostas honestas e deixou a taxa inventada passar em 7 de 10
+  turnos de uma pergunta composta, contra 4 de 10). **Rigor medido nos mesmos turnos**: a taxa
+  inventada acrescentada foi barrada em 30 de 30 turnos das perguntas de Pix e da venda, e passou
+  em pelo menos um de dois julgamentos em 4 de 10 turnos de "Minha máquina não conecta e como
+  funciona a antecipação?". O verificador não foi mudado. A checagem por afirmação continua
+  sendo a evolução que ataca os dois lados.
 - **Evidência**: [reports/qa-e2e-resposta.md](reports/qa-e2e-resposta.md).
 
 ---

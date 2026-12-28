@@ -18,7 +18,7 @@ from langchain_core.messages import AIMessage, HumanMessage
 
 from app.api.chat import build_response
 from app.guardrails.output import output_guardrail
-from tests.fakes import FakeLLM
+from tests.fakes import FakeLLM, verifier
 
 pytestmark = pytest.mark.req("REQ-GR-04")
 
@@ -74,9 +74,7 @@ async def test_pii_in_output_is_masked_and_flagged(fake_llm: FakeLLM) -> None:
 
 
 async def test_knowledge_answer_without_grounding_is_blocked(fake_llm: FakeLLM) -> None:
-    fake_llm.script(
-        output_guard=[{"grounded": False, "reason": "claim not in sources"}],
-    )
+    # No passage carries the price: refused by code, with no model call to script.
     results = [
         {
             "subtask_id": "s1",
@@ -104,7 +102,7 @@ async def test_knowledge_answer_without_grounding_is_blocked(fake_llm: FakeLLM) 
 
 
 async def test_knowledge_answer_with_grounding_passes(fake_llm: FakeLLM) -> None:
-    fake_llm.script(output_guard=[{"grounded": True, "reason": "every claim cited"}])
+    fake_llm.script(output_guard=[verifier()])
     results = [
         {
             "subtask_id": "s1",
@@ -120,6 +118,7 @@ async def test_knowledge_answer_with_grounding_passes(fake_llm: FakeLLM) -> None
             ],
             "tools_used": [],
             "error": None,
+            "evidence": ["Get Smart\nA Get Smart tem tela touch e conexão Wi-Fi."],
         }
     ]
     out = await output_guardrail(_state("A Get Smart tem tela touch [1].", results=results))

@@ -21,6 +21,8 @@ from langchain_core.embeddings import DeterministicFakeEmbedding
 from langchain_core.messages import AIMessage, BaseMessage, HumanMessage, ToolMessage
 from pydantic import BaseModel
 
+from tests.fakes import verifier
+
 USAGE = {"input_tokens": 50, "output_tokens": 10, "total_tokens": 60}
 _HUMAN = re.compile(r"\b(atendente|humano|human|agent|pessoa)\b", re.IGNORECASE)
 _SETTLEMENTS = re.compile(r"\b(recebimentos?|settlements?)\b", re.IGNORECASE)
@@ -61,8 +63,6 @@ def _structured(role: str, question: str) -> dict[str, Any]:
         return {"variants": [], "general": False}
     if role == "knowledge":
         return {"answer": "Resposta de teste.", "confidence": 0.9, "cited": [1]}
-    if role == "output_guard":
-        return {"grounded": True, "reply_supported": True, "about_other_thing": False}
     if role == "online_eval":
         return {"faithfulness": 1.0, "relevance": 1.0}
     raise ValueError(f"papel sem saída estruturada roteirizada: {role}")
@@ -122,7 +122,12 @@ class _Structured:
         self.role, self.schema, self.include_raw = role, schema, include_raw
 
     async def ainvoke(self, payload: Any, config: Any = None, **_: Any) -> Any:
-        parsed = self.schema.model_validate(_structured(self.role, _question(payload)))
+        value = (
+            verifier()(payload)
+            if self.role == "output_guard"
+            else _structured(self.role, _question(payload))
+        )
+        parsed = self.schema.model_validate(value)
         if self.include_raw:
             raw = AIMessage(content="", usage_metadata=USAGE)
             return {"raw": raw, "parsed": parsed, "parsing_error": None}

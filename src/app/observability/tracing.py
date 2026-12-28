@@ -50,7 +50,7 @@ ROLE_PROMPTS: dict[str, str] = {
     "synthesize": "synthesize",
     "summarize": "summarize",
     "input_guard": "input_guard",
-    "output_guard": "grounding",
+    "output_guard": "grounding_claims",
     "online_eval": "online_eval",
 }
 
@@ -196,7 +196,9 @@ class TracedModel:
             current.set_attribute("gen_ai.system", "openai")
             if self._model:
                 current.set_attribute("gen_ai.request.model", self._model)
-            prompt = ROLE_PROMPTS.get(self._role)
+            # A role with more than one prompt names the prompt of the call in its metadata.
+            named = ((config or {}).get("metadata") or {}).get("prompt")
+            prompt = named or ROLE_PROMPTS.get(self._role)
             if prompt:
                 # A role whose prompt file is missing still gets its span.
                 with contextlib.suppress(OSError):

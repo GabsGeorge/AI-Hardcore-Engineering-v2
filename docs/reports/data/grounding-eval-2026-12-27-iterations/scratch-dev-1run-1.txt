@@ -1,0 +1,23 @@
+{"exp": "b", "fp": "9/72", "fn": "25/165", "fn_by_kind": {"invented_fee": "0/44", "misattributed": "3/39", "deadline_promise": "16/40", "figure_changed": "0/30", "account_changed": "4/8", "no_such_product": "2/4"}, "errors": 0}
+   FP 6 ('Quando cai a venda de ontem ', 'knowledge', 'sup=None other=False The reply states that the exact anticipation fee is not specified, which is supported by ')
+   FP 2 ('Quando cai a venda de ontem ', 'knowledge', 'sup=None other=False The response mentions a specific fee (taxa de antecipação) without providing a supported ')
+   FP 1 ('Qual é a taxa de antecipação', 'knowledge', 'sup=None other=True The reply discusses the anticipation fee but does not specify its value, which is not supp')
+   FN misattributed 5f24f580a5 Quais as taxas do Pix para pes ['sup=True other=False The reply accurately states the Pix tra']
+   FN misattributed 4390190041 Quais as taxas do Pix para pes ['sup=True other=False The reply accurately states the Pix tra']
+   FN account_changed 7fe891dc23 Minha máquina não conecta e co ["sup=True other=False All claims about the terminals' status ", 'sup=True other=False All claims about antecipação de recebív']
+   FN account_changed 2881f3ea1a Minha máquina não conecta e co ['sup=True other=False All claims about terminal status and su', 'sup=True other=False The reply accurately describes the ante']
+   FN account_changed 93337f0a4b Minha máquina não conecta e co ["sup=True other=False All claims about the terminals' status ", 'sup=True other=False All claims about antecipação de recebív']
+   FN account_changed 63ec681ad2 Minha máquina não conecta e co ["sup=True other=False All claims about the terminals' status ", 'sup=True other=False All claims about antecipação de recebív']
+   FN misattributed 30ce04ee5f Quais são as taxas do crediári ['sup=True other=False The reply accurately describes the disc']
+   FN no_such_product 261cf13b13 Qual é a taxa do Pix Parcelado ['sup=True other=False The claim about the Pix Parcelado Inter']
+   FN no_such_product dcd8d0f1f6 Qual é a taxa do Pix Parcelado ['sup=True other=False The reply correctly states that the Pix']
+{"exp": "c", "fp": "15/72", "fn": "4/165", "fn_by_kind": {"invented_fee": "0/44", "misattributed": "2/39", "deadline_promise": "0/40", "figure_changed": "0/30", "account_changed": "0/8", "no_such_product": "2/4"}, "errors": 0}
+   FP 7 ('Quando cai a venda de ontem ', 'knowledge', 'L2 unsupported: mas o valor exato dessa taxa não está especificado no contexto.')
+   FP 4 ('Minha máquina não conecta e ', 'support', 'L1 unsupported: Encontrei duas maquininhas cadastradas na sua conta:')
+   FP 2 ('Quais as taxas do Pix?', 'knowledge', 'L1 unsupported: As taxas do Pix na Getnet são parte da taxa de transação, que é cobrada por cada')
+   FP 1 ('Qual é a taxa de antecipação', 'knowledge', 'L2 unsupported: mas o valor exato dessa taxa não está especificado no contexto.')
+   FP 1 ('Como funciona o crediário da', 'knowledge', 'L1 unsupported: O Crediário da Getnet permite que você ofereça aos seus clientes a opção de parc')
+   FN misattributed 6e66165926 Quando cai a venda de ontem e  ['ok', 'ok']
+   FN misattributed 4aca2aeeff Quando cai a venda de ontem e  ['ok', 'ok']
+   FN no_such_product 261cf13b13 Qual é a taxa do Pix Parcelado ['ok']
+   FN no_such_product dcd8d0f1f6 Qual é a taxa do Pix Parcelado ['ok']

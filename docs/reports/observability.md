@@ -41,8 +41,9 @@ Sem Langfuse e sem SaaS (ADR 0007).
 | `retrieval.rerank` | `search`, só na estratégia `hybrid_rerank` | `rerank.model`, `rerank.candidates`, `rerank.outcome` (`ok` ou `fallback_dense`: o reranker falhou e a busca usou a estratégia densa calibrada), `rerank.error` |
 
 `prompt.version` é `sha256[:12]` do arquivo em `prompts/` (ADR 0009). O mapeamento papel →
-prompt está em `ROLE_PROMPTS` (`output_guard` → `grounding.md`; `knowledge_rewrite` →
-`knowledge.md`; `online_eval` → `online_eval.md`).
+prompt está em `ROLE_PROMPTS` (`knowledge_rewrite` → `knowledge.md`; `online_eval` →
+`online_eval.md`). O papel `output_guard` usa dois prompts, e cada chamada dele informa o seu:
+`grounding_claims.md` ou `grounding_figures.md` (`tests/integration/test_tracing_tree.py`).
 
 Os tokens de cada `llm.<papel>` também somam em `getnet_tokens_total{role}`; até esta revisão só
 o supervisor era contado.
@@ -56,7 +57,10 @@ reais, executados em processo (`httpx.ASGITransport`), com o **LLM e as embeddin
 da suíte de testes (ADR 0006), sem OpenAI. Os tempos de `llm.*` são do fake (≈0 ms) e não dizem
 nada sobre latência de produção; os tokens (100/20, 80/20) são os roteirizados. A pergunta é a
 composta do teste `tests/integration/test_tracing_tree.py`. Não há trace de produção com
-modelo real neste relatório.
+modelo real neste relatório. A captura é anterior a 2026-12-27: hoje `output_guardrail` tem,
+para cada resposta de especialista conferida, um `llm.output_guard` do prompt `grounding_claims`
+e, quando uma frase traz taxa, valor ou prazo que a evidência também escreve, outro do
+`grounding_figures`.
 
 ```
 captured_at=2026-11-24T00:03:00+00:00 (antes do plano em paralelo: hoje `supervisor.plan` aparece sob `input_guardrail`)

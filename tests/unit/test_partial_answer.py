@@ -17,7 +17,7 @@ from app.core.config import get_settings
 from app.graph.partial import PART_FORWARDED, REST_FORWARDED, answer_passed, answered_part
 from app.graph.supervisor import supervisor
 from app.graph.synthesize import join_answers
-from tests.fakes import FakeLLM
+from tests.fakes import FakeLLM, verifier
 
 pytestmark = pytest.mark.req("REQ-HITL-01", "REQ-GR-04")
 
@@ -25,8 +25,8 @@ CONFIG = {"configurable": {"user_id": "cliente1988", "thread_id": "partial", "tr
 SALE_ANSWER = "A venda de ontem, de R$ 460,65, cai em 13/10/2026."
 FEE_ANSWER = "A taxa de antecipação não tem um valor único [1]."
 FEE = "Qual é a taxa de antecipação?"
-GROUNDED = {"grounded": True, "reply_supported": True, "about_other_thing": False}
-UNGROUNDED = {"grounded": False, "reply_supported": False, "about_other_thing": False}
+GROUNDED = verifier()
+UNGROUNDED = verifier(refuse="")
 
 
 def _support(confidence: float = 1.0, answer: str = SALE_ANSWER, sid: str = "s1") -> dict[str, Any]:

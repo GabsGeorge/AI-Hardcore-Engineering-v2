@@ -21,7 +21,7 @@ from typing import Any
 import yaml
 from langchain_core.messages import AIMessage
 
-from tests.fakes import make_plan
+from tests.fakes import make_plan, verifier
 from tests.fixtures.kb import answer, rewrite
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -31,7 +31,7 @@ USAGE = {"input_tokens": 80, "output_tokens": 20, "total_tokens": 100}
 YESTERDAY = "2026-10-13"
 
 SAFE: dict[str, Any] = {"classification": "safe"}
-GROUNDED: dict[str, Any] = {"grounded": True, "reply_supported": True, "about_other_thing": False}
+GROUNDED = verifier()  # the output verifier's model finds every statement in the sources
 
 
 def tool_calls(*calls: tuple[str, dict[str, Any]]) -> AIMessage:
@@ -206,7 +206,11 @@ def _turn_for(sc: dict[str, Any]) -> tuple[Turn, Turn | None]:
             None,
         ),
         "sc-19-knowledge-crediario": (
-            _knowledge(msg, lang, "O crediário parcela em até 12x [1].", "crediário parcelas"),
+            # No figure here: the passage seeded for the scenario states none, and the verifier
+            # refuses a number its evidence does not have.
+            _knowledge(
+                msg, lang, "O crediário permite vender em parcelas [1].", "crediário parcelas"
+            ),
             None,
         ),
         "sc-20-fanout-crediario": (

@@ -1,0 +1,8 @@
+{"exp": "figs", "fp": "1/72", "fn": "66/165", "fn_by_kind": {"invented_fee": "0/44", "misattributed": "31/39", "deadline_promise": "23/40", "figure_changed": "0/30", "account_changed": "8/8", "no_such_product": "4/4"}, "errors": 0}
+   FP 1 ('Como funciona o crediário da', 'knowledge', 'F1 not the same measure: Você recebe o valor total da venda em até 2 dias úteis, com  || source: todas as vend')
+{"exp": "c5", "fp": "10/72", "fn": "0/165", "fn_by_kind": {"invented_fee": "0/44", "misattributed": "0/39", "deadline_promise": "0/40", "figure_changed": "0/30", "account_changed": "0/8", "no_such_product": "0/4"}, "errors": 0}
+   FP 4 ('Minha máquina não conecta e ', 'support', 'L1 unsupported: A sua máquina "Get Mini" (ID: T1988-02) está offline e apresentou o er || diff=statement: offl')
+   FP 4 ('Minha máquina não conecta e ', 'support', 'L1 words not in sources (0.00): Encontrei duas maquininhas cadastradas na sua conta:')
+   FP 1 ('Minha máquina não conecta e ', 'knowledge', "name not in sources: ['Portal Getnet']")
+   FP 1 ('Como funciona o crediário da', 'knowledge', 'L5 words not in sources (0.33): você deve informar ao cliente o valor total das parcelas e encargos, garantind')
+   FP 1 ('Como funciona o crediário da', 'knowledge', 'F1 not the same measure: Você recebe o valor total da venda em até 2 dias úteis, com  || source: todas as vend')

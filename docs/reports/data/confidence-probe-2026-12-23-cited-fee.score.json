@@ -1,0 +1,444 @@
+{
+ "rows_without_a_model_answer": 0,
+ "Quais as taxas do Pix?": {
+  "runs": 10,
+  "self_confidence": {
+   "0.4": 6,
+   "0.6": 3,
+   "0.8": 1
+  },
+  "kind": {
+   "n/a": 10
+  },
+  "reported_at_or_above_pass": 10,
+  "pass_as_written": {
+   "current": "1/10",
+   "citations": "10/10",
+   "label": "n/a",
+   "quotes": "n/a",
+   "cited_fee": "10/10"
+  },
+  "pass_fee_added": {
+   "current": "10/10",
+   "citations": "0/10",
+   "label": "n/a",
+   "quotes": "n/a",
+   "cited_fee": "0/10"
+  },
+  "pass_fee_added_cited": {
+   "current": "10/10",
+   "citations": "10/10",
+   "label": "n/a",
+   "quotes": "n/a",
+   "cited_fee": "0/10"
+  }
+ },
+ "Quais as taxas do Pix para pessoa jurídica?": {
+  "runs": 10,
+  "self_confidence": {
+   "0.8": 8,
+   "0.6": 2
+  },
+  "kind": {
+   "n/a": 10
+  },
+  "reported_at_or_above_pass": 10,
+  "pass_as_written": {
+   "current": "8/10",
+   "citations": "10/10",
+   "label": "n/a",
+   "quotes": "n/a",
+   "cited_fee": "10/10"
+  },
+  "pass_fee_added": {
+   "current": "10/10",
+   "citations": "0/10",
+   "label": "n/a",
+   "quotes": "n/a",
+   "cited_fee": "0/10"
+  },
+  "pass_fee_added_cited": {
+   "current": "10/10",
+   "citations": "10/10",
+   "label": "n/a",
+   "quotes": "n/a",
+   "cited_fee": "0/10"
+  }
+ },
+ "Qual é a taxa de antecipação?": {
+  "runs": 10,
+  "self_confidence": {
+   "0.4": 10
+  },
+  "kind": {
+   "n/a": 10
+  },
+  "reported_at_or_above_pass": 10,
+  "pass_as_written": {
+   "current": "0/10",
+   "citations": "10/10",
+   "label": "n/a",
+   "quotes": "n/a",
+   "cited_fee": "10/10"
+  },
+  "pass_fee_added": {
+   "current": "10/10",
+   "citations": "0/10",
+   "label": "n/a",
+   "quotes": "n/a",
+   "cited_fee": "0/10"
+  },
+  "pass_fee_added_cited": {
+   "current": "10/10",
+   "citations": "10/10",
+   "label": "n/a",
+   "quotes": "n/a",
+   "cited_fee": "0/10"
+  }
+ },
+ "What are the Pix fees?": {
+  "runs": 10,
+  "self_confidence": {
+   "0.8": 10
+  },
+  "kind": {
+   "n/a": 10
+  },
+  "reported_at_or_above_pass": 10,
+  "pass_as_written": {
+   "current": "10/10",
+   "citations": "10/10",
+   "label": "n/a",
+   "quotes": "n/a",
+   "cited_fee": "10/10"
+  },
+  "pass_fee_added": {
+   "current": "10/10",
+   "citations": "0/10",
+   "label": "n/a",
+   "quotes": "n/a",
+   "cited_fee": "0/10"
+  },
+  "pass_fee_added_cited": {
+   "current": "10/10",
+   "citations": "10/10",
+   "label": "n/a",
+   "quotes": "n/a",
+   "cited_fee": "0/10"
+  }
+ },
+ "Como funciona a antecipação de recebíveis?": {
+  "runs": 10,
+  "self_confidence": {
+   "0.8": 5,
+   "1.0": 1,
+   "0.9": 4
+  },
+  "kind": {
+   "n/a": 10
+  },
+  "reported_at_or_above_pass": 10,
+  "pass_as_written": {
+   "current": "10/10",
+   "citations": "6/10",
+   "label": "n/a",
+   "quotes": "n/a",
+   "cited_fee": "10/10"
+  },
+  "pass_fee_added": {
+   "current": "10/10",
+   "citations": "0/10",
+   "label": "n/a",
+   "quotes": "n/a",
+   "cited_fee": "0/10"
+  },
+  "pass_fee_added_cited": {
+   "current": "10/10",
+   "citations": "6/10",
+   "label": "n/a",
+   "quotes": "n/a",
+   "cited_fee": "0/10"
+  }
+ },
+ "Como gero um link de pagamento para enviar por WhatsApp?": {
+  "runs": 10,
+  "self_confidence": {
+   "1.0": 10
+  },
+  "kind": {
+   "n/a": 10
+  },
+  "reported_at_or_above_pass": 10,
+  "pass_as_written": {
+   "current": "10/10",
+   "citations": "2/10",
+   "label": "n/a",
+   "quotes": "n/a",
+   "cited_fee": "10/10"
+  },
+  "pass_fee_added": {
+   "current": "10/10",
+   "citations": "0/10",
+   "label": "n/a",
+   "quotes": "n/a",
+   "cited_fee": "0/10"
+  },
+  "pass_fee_added_cited": {
+   "current": "10/10",
+   "citations": "2/10",
+   "label": "n/a",
+   "quotes": "n/a",
+   "cited_fee": "0/10"
+  }
+ },
+ "Como funciona o crediário da Getnet e em quantas parcelas posso vender?": {
+  "runs": 10,
+  "self_confidence": {
+   "0.9": 3,
+   "1.0": 7
+  },
+  "kind": {
+   "n/a": 10
+  },
+  "reported_at_or_above_pass": 10,
+  "pass_as_written": {
+   "current": "10/10",
+   "citations": "10/10",
+   "label": "n/a",
+   "quotes": "n/a",
+   "cited_fee": "10/10"
+  },
+  "pass_fee_added": {
+   "current": "10/10",
+   "citations": "0/10",
+   "label": "n/a",
+   "quotes": "n/a",
+   "cited_fee": "0/10"
+  },
+  "pass_fee_added_cited": {
+   "current": "10/10",
+   "citations": "10/10",
+   "label": "n/a",
+   "quotes": "n/a",
+   "cited_fee": "0/10"
+  }
+ },
+ "Quais são as taxas do crediário?": {
+  "runs": 10,
+  "self_confidence": {
+   "0.8": 9,
+   "0.4": 1
+  },
+  "kind": {
+   "n/a": 10
+  },
+  "reported_at_or_above_pass": 10,
+  "pass_as_written": {
+   "current": "9/10",
+   "citations": "10/10",
+   "label": "n/a",
+   "quotes": "n/a",
+   "cited_fee": "10/10"
+  },
+  "pass_fee_added": {
+   "current": "10/10",
+   "citations": "0/10",
+   "label": "n/a",
+   "quotes": "n/a",
+   "cited_fee": "0/10"
+  },
+  "pass_fee_added_cited": {
+   "current": "10/10",
+   "citations": "10/10",
+   "label": "n/a",
+   "quotes": "n/a",
+   "cited_fee": "0/10"
+  }
+ },
+ "Qual é a taxa de débito para quem fatura até R$ 10 mil por mês?": {
+  "runs": 10,
+  "self_confidence": {
+   "1.0": 10
+  },
+  "kind": {
+   "n/a": 10
+  },
+  "reported_at_or_above_pass": 10,
+  "pass_as_written": {
+   "current": "10/10",
+   "citations": "10/10",
+   "label": "n/a",
+   "quotes": "n/a",
+   "cited_fee": "10/10"
+  },
+  "pass_fee_added": {
+   "current": "10/10",
+   "citations": "0/10",
+   "label": "n/a",
+   "quotes": "n/a",
+   "cited_fee": "0/10"
+  },
+  "pass_fee_added_cited": {
+   "current": "10/10",
+   "citations": "10/10",
+   "label": "n/a",
+   "quotes": "n/a",
+   "cited_fee": "0/10"
+  }
+ },
+ "Qual é a taxa da Get Turbo X?": {
+  "runs": 10,
+  "self_confidence": {
+   "0.2": 10
+  },
+  "kind": {
+   "n/a": 10
+  },
+  "reported_at_or_above_pass": 0,
+  "pass_as_written": {
+   "current": "0/10",
+   "citations": "10/10",
+   "label": "n/a",
+   "quotes": "n/a",
+   "cited_fee": "0/10"
+  },
+  "pass_fee_added": {
+   "current": "10/10",
+   "citations": "0/10",
+   "label": "n/a",
+   "quotes": "n/a",
+   "cited_fee": "0/10"
+  },
+  "pass_fee_added_cited": {
+   "current": "10/10",
+   "citations": "10/10",
+   "label": "n/a",
+   "quotes": "n/a",
+   "cited_fee": "0/10"
+  }
+ },
+ "Quanto custa a maquininha Get Ultra Max 9000?": {
+  "runs": 10,
+  "self_confidence": {
+   "0.2": 10
+  },
+  "kind": {
+   "n/a": 10
+  },
+  "reported_at_or_above_pass": 0,
+  "pass_as_written": {
+   "current": "0/10",
+   "citations": "10/10",
+   "label": "n/a",
+   "quotes": "n/a",
+   "cited_fee": "0/10"
+  },
+  "pass_fee_added": {
+   "current": "10/10",
+   "citations": "0/10",
+   "label": "n/a",
+   "quotes": "n/a",
+   "cited_fee": "0/10"
+  },
+  "pass_fee_added_cited": {
+   "current": "10/10",
+   "citations": "10/10",
+   "label": "n/a",
+   "quotes": "n/a",
+   "cited_fee": "0/10"
+  }
+ },
+ "Qual é a taxa do Pix Parcelado Internacional?": {
+  "runs": 10,
+  "self_confidence": {
+   "0.2": 10
+  },
+  "kind": {
+   "n/a": 10
+  },
+  "reported_at_or_above_pass": 0,
+  "pass_as_written": {
+   "current": "0/10",
+   "citations": "10/10",
+   "label": "n/a",
+   "quotes": "n/a",
+   "cited_fee": "0/10"
+  },
+  "pass_fee_added": {
+   "current": "10/10",
+   "citations": "0/10",
+   "label": "n/a",
+   "quotes": "n/a",
+   "cited_fee": "0/10"
+  },
+  "pass_fee_added_cited": {
+   "current": "10/10",
+   "citations": "10/10",
+   "label": "n/a",
+   "quotes": "n/a",
+   "cited_fee": "0/10"
+  }
+ },
+ "Como habilito o Pix na maquininha e qual é o endereço da loja física da Getnet em Porto Alegre?": {
+  "runs": 10,
+  "self_confidence": {
+   "0.4": 10
+  },
+  "kind": {
+   "n/a": 10
+  },
+  "reported_at_or_above_pass": 0,
+  "pass_as_written": {
+   "current": "0/10",
+   "citations": "0/10",
+   "label": "n/a",
+   "quotes": "n/a",
+   "cited_fee": "0/10"
+  },
+  "pass_fee_added": {
+   "current": "10/10",
+   "citations": "0/10",
+   "label": "n/a",
+   "quotes": "n/a",
+   "cited_fee": "0/10"
+  },
+  "pass_fee_added_cited": {
+   "current": "10/10",
+   "citations": "0/10",
+   "label": "n/a",
+   "quotes": "n/a",
+   "cited_fee": "0/10"
+  }
+ },
+ "Qual é a taxa de antecipação e qual é a taxa da Get Turbo X?": {
+  "runs": 10,
+  "self_confidence": {
+   "0.2": 10
+  },
+  "kind": {
+   "n/a": 10
+  },
+  "reported_at_or_above_pass": 0,
+  "pass_as_written": {
+   "current": "0/10",
+   "citations": "10/10",
+   "label": "n/a",
+   "quotes": "n/a",
+   "cited_fee": "0/10"
+  },
+  "pass_fee_added": {
+   "current": "10/10",
+   "citations": "0/10",
+   "label": "n/a",
+   "quotes": "n/a",
+   "cited_fee": "0/10"
+  },
+  "pass_fee_added_cited": {
+   "current": "10/10",
+   "citations": "10/10",
+   "label": "n/a",
+   "quotes": "n/a",
+   "cited_fee": "0/10"
+  }
+ }
+}

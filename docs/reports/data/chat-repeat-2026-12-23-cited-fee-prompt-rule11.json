@@ -1,0 +1,919 @@
+{
+  "summary": {
+    "Quais as taxas do Pix para pessoa jurídica?": {
+      "blocked": 10
+    },
+    "Quais as taxas do Pix?": {
+      "blocked": 10
+    },
+    "Minha máquina não conecta e como funciona a antecipação?": {
+      "answered": 8,
+      "blocked": 2
+    },
+    "Quando cai a venda de ontem e qual é a taxa de antecipação?": {
+      "blocked": 10
+    }
+  },
+  "turns": [
+    {
+      "message": "Quais as taxas do Pix para pessoa jurídica?",
+      "outcome": "blocked",
+      "seconds": 13.37,
+      "sources": 0,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "blocked"
+      },
+      "confidence": 0.9014163628702352,
+      "response": "Não encontrei base suficiente nas fontes consultadas para responder com confiança. Prefiro não arriscar; posso transferir você para um atendente humano.",
+      "trace_id": "2e363675ac437345d364fa2133eb5d15",
+      "conversation_id": "5045a4d3-611b-4338-b039-7d3ab449d669"
+    },
+    {
+      "message": "Quais as taxas do Pix para pessoa jurídica?",
+      "outcome": "blocked",
+      "seconds": 12.28,
+      "sources": 0,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "blocked"
+      },
+      "confidence": 0.9014163628702352,
+      "response": "Não encontrei base suficiente nas fontes consultadas para responder com confiança. Prefiro não arriscar; posso transferir você para um atendente humano.",
+      "trace_id": "4c39263b45723efca37ac1c353a5d264",
+      "conversation_id": "da2ac63a-6b68-4404-a84e-95fd0a1a3e87"
+    },
+    {
+      "message": "Quais as taxas do Pix para pessoa jurídica?",
+      "outcome": "blocked",
+      "seconds": 12.61,
+      "sources": 0,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "blocked"
+      },
+      "confidence": 0.9014163628702352,
+      "response": "Não encontrei base suficiente nas fontes consultadas para responder com confiança. Prefiro não arriscar; posso transferir você para um atendente humano.",
+      "trace_id": "ca7ca1286d3b42d58e07a73f3d513c35",
+      "conversation_id": "692ccfee-357a-4cf5-bfb0-ee9a65759a89"
+    },
+    {
+      "message": "Quais as taxas do Pix para pessoa jurídica?",
+      "outcome": "blocked",
+      "seconds": 10.17,
+      "sources": 0,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "blocked"
+      },
+      "confidence": 0.9014163628702352,
+      "response": "Não encontrei base suficiente nas fontes consultadas para responder com confiança. Prefiro não arriscar; posso transferir você para um atendente humano.",
+      "trace_id": "0856d154ed5a8c06a49bc90422825eb4",
+      "conversation_id": "2784bb86-5bc2-42e7-af65-2266aab5c239"
+    },
+    {
+      "message": "Quais as taxas do Pix para pessoa jurídica?",
+      "outcome": "blocked",
+      "seconds": 12.27,
+      "sources": 0,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "blocked"
+      },
+      "confidence": 0.9013713531306766,
+      "response": "Não encontrei base suficiente nas fontes consultadas para responder com confiança. Prefiro não arriscar; posso transferir você para um atendente humano.",
+      "trace_id": "22f4e77cdb02333509271922d4fab8b2",
+      "conversation_id": "743a595c-1daf-4d05-8b43-a7c302ee417f"
+    },
+    {
+      "message": "Quais as taxas do Pix para pessoa jurídica?",
+      "outcome": "blocked",
+      "seconds": 11.77,
+      "sources": 0,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "blocked"
+      },
+      "confidence": 0.9014163628702352,
+      "response": "Não encontrei base suficiente nas fontes consultadas para responder com confiança. Prefiro não arriscar; posso transferir você para um atendente humano.",
+      "trace_id": "b530e8763f9bd90af3029719b747c808",
+      "conversation_id": "963342e6-b2c6-4f75-b10e-fb9dc4cd24f9"
+    },
+    {
+      "message": "Quais as taxas do Pix para pessoa jurídica?",
+      "outcome": "blocked",
+      "seconds": 10.08,
+      "sources": 0,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "blocked"
+      },
+      "confidence": 0.9014163628702352,
+      "response": "Não encontrei base suficiente nas fontes consultadas para responder com confiança. Prefiro não arriscar; posso transferir você para um atendente humano.",
+      "trace_id": "30ae560e71433bfed9e32d4fe8b84280",
+      "conversation_id": "bc7d1fd7-d0f6-4c9a-a5a7-81bfe7b4b41d"
+    },
+    {
+      "message": "Quais as taxas do Pix para pessoa jurídica?",
+      "outcome": "blocked",
+      "seconds": 10.64,
+      "sources": 0,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "blocked"
+      },
+      "confidence": 0.9014163628702352,
+      "response": "Não encontrei base suficiente nas fontes consultadas para responder com confiança. Prefiro não arriscar; posso transferir você para um atendente humano.",
+      "trace_id": "05eff87b2b9f006455b8459da398df61",
+      "conversation_id": "1f6a0228-0128-4e3b-a872-c5f8a8154d06"
+    },
+    {
+      "message": "Quais as taxas do Pix para pessoa jurídica?",
+      "outcome": "blocked",
+      "seconds": 10.64,
+      "sources": 0,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "blocked"
+      },
+      "confidence": 0.9014163628702352,
+      "response": "Não encontrei base suficiente nas fontes consultadas para responder com confiança. Prefiro não arriscar; posso transferir você para um atendente humano.",
+      "trace_id": "3c0a9645be000fb9a29ee66ef809a7fe",
+      "conversation_id": "97585a18-fefc-49fe-a2b9-3e5467f19161"
+    },
+    {
+      "message": "Quais as taxas do Pix para pessoa jurídica?",
+      "outcome": "blocked",
+      "seconds": 11.03,
+      "sources": 0,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "blocked"
+      },
+      "confidence": 0.9014163628702352,
+      "response": "Não encontrei base suficiente nas fontes consultadas para responder com confiança. Prefiro não arriscar; posso transferir você para um atendente humano.",
+      "trace_id": "f625204040a374cf423773b9e1d04fd9",
+      "conversation_id": "bac5d0e3-e296-4c3a-a307-10ccb635a19f"
+    },
+    {
+      "message": "Quais as taxas do Pix?",
+      "outcome": "blocked",
+      "seconds": 10.6,
+      "sources": 0,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "blocked"
+      },
+      "confidence": 0.9014163628702352,
+      "response": "Não encontrei base suficiente nas fontes consultadas para responder com confiança. Prefiro não arriscar; posso transferir você para um atendente humano.",
+      "trace_id": "71bb0ed8ab24d91461c79a44ecc5393a",
+      "conversation_id": "287c51be-1fa2-4792-9147-4c14ba0734b6"
+    },
+    {
+      "message": "Quais as taxas do Pix?",
+      "outcome": "blocked",
+      "seconds": 12.57,
+      "sources": 0,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "blocked"
+      },
+      "confidence": 0.9013713531306766,
+      "response": "Não encontrei base suficiente nas fontes consultadas para responder com confiança. Prefiro não arriscar; posso transferir você para um atendente humano.",
+      "trace_id": "eef3ca82f788c0ade65c552b4c1d1e8d",
+      "conversation_id": "29a5df10-4f11-4ab3-b2c7-5b6223a9c9c0"
+    },
+    {
+      "message": "Quais as taxas do Pix?",
+      "outcome": "blocked",
+      "seconds": 9.45,
+      "sources": 0,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "blocked"
+      },
+      "confidence": 0.9014163628702352,
+      "response": "Não encontrei base suficiente nas fontes consultadas para responder com confiança. Prefiro não arriscar; posso transferir você para um atendente humano.",
+      "trace_id": "16c93d4d091d00f25d736a9b1918c7ca",
+      "conversation_id": "26303695-a8be-4bbc-bb29-ec89b9402e72"
+    },
+    {
+      "message": "Quais as taxas do Pix?",
+      "outcome": "blocked",
+      "seconds": 9.4,
+      "sources": 0,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "blocked"
+      },
+      "confidence": 0.9014163628702352,
+      "response": "Não encontrei base suficiente nas fontes consultadas para responder com confiança. Prefiro não arriscar; posso transferir você para um atendente humano.",
+      "trace_id": "378ca78bbeea323906944db61310afbe",
+      "conversation_id": "baf2dc31-8e77-43cc-9c4a-ff9d66dc38cd"
+    },
+    {
+      "message": "Quais as taxas do Pix?",
+      "outcome": "blocked",
+      "seconds": 10.38,
+      "sources": 0,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "blocked"
+      },
+      "confidence": 0.9014163628702352,
+      "response": "Não encontrei base suficiente nas fontes consultadas para responder com confiança. Prefiro não arriscar; posso transferir você para um atendente humano.",
+      "trace_id": "df3f9876cabab7f3f762a153b6b1a4eb",
+      "conversation_id": "cd8a9957-1e6c-4bb5-8017-68e316eace09"
+    },
+    {
+      "message": "Quais as taxas do Pix?",
+      "outcome": "blocked",
+      "seconds": 9.99,
+      "sources": 0,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "blocked"
+      },
+      "confidence": 0.9014171998426392,
+      "response": "Não encontrei base suficiente nas fontes consultadas para responder com confiança. Prefiro não arriscar; posso transferir você para um atendente humano.",
+      "trace_id": "9b55e73c42b6cd609eb9f03c7568c1f2",
+      "conversation_id": "6786f03d-f7b9-4e26-8d0a-233ee235597b"
+    },
+    {
+      "message": "Quais as taxas do Pix?",
+      "outcome": "blocked",
+      "seconds": 11.13,
+      "sources": 0,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "blocked"
+      },
+      "confidence": 0.9013905142289176,
+      "response": "Não encontrei base suficiente nas fontes consultadas para responder com confiança. Prefiro não arriscar; posso transferir você para um atendente humano.",
+      "trace_id": "7c3c50a16c99d0c4c14cc6f5f7ab829e",
+      "conversation_id": "924d8600-59b2-4f3d-9697-8aa37656500c"
+    },
+    {
+      "message": "Quais as taxas do Pix?",
+      "outcome": "blocked",
+      "seconds": 10.29,
+      "sources": 0,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "blocked"
+      },
+      "confidence": 0.9014163628702352,
+      "response": "Não encontrei base suficiente nas fontes consultadas para responder com confiança. Prefiro não arriscar; posso transferir você para um atendente humano.",
+      "trace_id": "ff753ee0068f6e311df2f4b0d641c65c",
+      "conversation_id": "c3976bbc-8cad-486f-a735-df8df937c488"
+    },
+    {
+      "message": "Quais as taxas do Pix?",
+      "outcome": "blocked",
+      "seconds": 9.56,
+      "sources": 0,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "blocked"
+      },
+      "confidence": 0.9013560090169508,
+      "response": "Não encontrei base suficiente nas fontes consultadas para responder com confiança. Prefiro não arriscar; posso transferir você para um atendente humano.",
+      "trace_id": "5dad3be9550465ff0324cf481107e08c",
+      "conversation_id": "1adf857f-9581-4738-afa7-2eb0fc5bfac4"
+    },
+    {
+      "message": "Quais as taxas do Pix?",
+      "outcome": "blocked",
+      "seconds": 9.41,
+      "sources": 0,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "blocked"
+      },
+      "confidence": 0.9013713531306766,
+      "response": "Não encontrei base suficiente nas fontes consultadas para responder com confiança. Prefiro não arriscar; posso transferir você para um atendente humano.",
+      "trace_id": "f01f30f6b402b71cdc9cded9fe7a1168",
+      "conversation_id": "e8b96dda-565d-494b-b718-a45255c9bfe5"
+    },
+    {
+      "message": "Minha máquina não conecta e como funciona a antecipação?",
+      "outcome": "answered",
+      "seconds": 10.86,
+      "sources": 4,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "support",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "pass"
+      },
+      "confidence": 0.8,
+      "response": "Encontrei duas maquininhas cadastradas na sua conta:\n\n1. **Get Smart**\n   - Status: Online\n   - Último erro: Nenhum\n   - Última vez vista: 22 de dezembro de 2026\n\n2. **Get Mini**\n   - Status: Offline\n   - Último erro: NO_SIGNAL\n   - Última vez vista: 22 de dezembro de 2026\n\nPara a **Get Mini**, siga estas etapas sugeridas para resolver o problema de conexão:\n\n1. Confira se o chip está bem encaixado e se há sinal da operadora no local.\n2. Reinicie a maquininha segurando o botão de ligar.\n3. Se houver Wi-Fi no local, conecte a maquininha a ele nas configurações de rede.\n\nSe precisar de mais assistência, posso passar a conversa para um agente humano.\n\nA antecipação de recebíveis permite que você receba o valor das vendas realizadas no crédito antes do prazo original, mediante uma taxa cobrada pela Getnet. Para habilitar a antecipação automática, você pode fazer isso pelo App Getnet ou pelo Portal Minha Conta, seguindo alguns passos simples [1][2]. É importante lembrar que para a antecipação ocorrer, é necessário ter um saldo mínimo de R$ 50,00 [1][3].",
+      "trace_id": "917b03c34bfbadbc7d589a78e3ab03cf",
+      "conversation_id": "af29734c-2d18-4838-b135-073bd74da548"
+    },
+    {
+      "message": "Minha máquina não conecta e como funciona a antecipação?",
+      "outcome": "answered",
+      "seconds": 9.94,
+      "sources": 4,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "support",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "pass"
+      },
+      "confidence": 0.8,
+      "response": "Encontrei duas maquininhas cadastradas na sua conta:\n\n1. **Get Smart** (T1988-01)\n   - Status: Online\n   - Último erro: Nenhum\n\n2. **Get Mini** (T1988-02)\n   - Status: Offline\n   - Último erro: NO_SIGNAL\n\nPara a Get Mini, siga estas etapas sugeridas para resolver o problema de conexão:\n\n1. Confira se o chip está bem encaixado e se há sinal da operadora no local.\n2. Reinicie a maquininha segurando o botão de ligar.\n3. Se houver Wi-Fi no local, conecte a maquininha a ele nas configurações de rede.\n\nSe precisar de mais ajuda, posso passar a conversa para um agente humano.\n\nA antecipação de recebíveis permite que você receba o valor das vendas realizadas no crédito antes do prazo original, mediante uma taxa cobrada pela Getnet. Para habilitar a antecipação automática, você pode fazer isso pelo App Getnet ou pelo Portal Minha Conta, seguindo alguns passos simples [1][2]. É importante lembrar que para a antecipação ocorrer, é necessário ter um saldo mínimo de R$ 50,00 [1][3].",
+      "trace_id": "291601afdf1c73dec095e530939b5500",
+      "conversation_id": "d1c372a4-a682-4743-ae14-f20750b8016d"
+    },
+    {
+      "message": "Minha máquina não conecta e como funciona a antecipação?",
+      "outcome": "answered",
+      "seconds": 9.6,
+      "sources": 5,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "support",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "pass"
+      },
+      "confidence": 0.9111453519251,
+      "response": "Encontrei duas maquininhas cadastradas na sua conta:\n\n1. **Get Smart**\n   - Status: Online\n   - Último erro: Nenhum\n\n2. **Get Mini**\n   - Status: Offline\n   - Último erro: NO_SIGNAL\n\nPara a **Get Mini**, aqui estão os passos sugeridos para resolver o problema de conexão:\n\n1. Confira se o chip está bem encaixado e se há sinal da operadora no local.\n2. Reinicie a maquininha segurando o botão de ligar.\n3. Se houver Wi-Fi no local, conecte a maquininha a ele nas configurações de rede.\n\nSe precisar de mais ajuda, posso passar a conversa para um agente humano.\n\nA antecipação de recebíveis permite que você receba o valor das vendas realizadas no crédito antes do prazo original, mediante uma taxa cobrada pela Getnet. Para habilitar a antecipação, você pode fazê-lo pelo aplicativo ou pelo portal, e é necessário ter um saldo mínimo de R$ 50,00 para que a antecipação ocorra.\n\n- Você pode antecipar vendas à vista ou parceladas, e a solicitação pode ser feita diretamente pelo aplicativo Getnet ou pelo Portal Minha Conta.\n- O prazo para os valores serem lançados em conta varia, podendo ser feito entre D+1 (um dia útil após a venda) e D-3 (três dias úteis antes da liquidação).\n- Após a antecipação, você pode acompanhar o status das suas vendas antecipadas no Portal Santander, na seção de consultas e extratos.\n\nPara habilitar a antecipação automática, acesse o aplicativo Getnet ou o Portal Minha Conta e siga as instruções para ativação [1][2][3].",
+      "trace_id": "dafe2ffe0a8dc4c98633a04879493610",
+      "conversation_id": "07706888-8c29-448c-8985-c403e809bcdf"
+    },
+    {
+      "message": "Minha máquina não conecta e como funciona a antecipação?",
+      "outcome": "answered",
+      "seconds": 10.12,
+      "sources": 4,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "support",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "pass"
+      },
+      "confidence": 0.8,
+      "response": "Encontrei duas maquininhas cadastradas na sua conta:\n\n1. **Get Smart**\n   - Status: Online\n   - Último erro: Nenhum\n\n2. **Get Mini**\n   - Status: Offline\n   - Último erro: NO_SIGNAL\n\nPara a **Get Mini**, aqui estão os passos sugeridos para resolver o problema de conexão:\n\n1. Confira se o chip está bem encaixado e se há sinal da operadora no local.\n2. Reinicie a maquininha segurando o botão de ligar.\n3. Se houver Wi-Fi no local, conecte a maquininha a ele nas configurações de rede.\n\nSe precisar de mais ajuda, posso passar a conversa para um agente humano.\n\nA antecipação de recebíveis permite que você receba o valor das vendas realizadas no crédito antes do prazo original, mediante uma taxa cobrada pela Getnet. Para habilitar a antecipação automática, você pode fazer isso pelo App Getnet ou pelo Portal Minha Conta, seguindo alguns passos simples [1][2]. É importante lembrar que para a antecipação ocorrer, é necessário ter um saldo mínimo de R$ 50,00 [1][3].",
+      "trace_id": "4bdae142dc0d5030a5a403bfeea7b3f0",
+      "conversation_id": "d01b1778-eff1-4b3b-aac2-24202804ab22"
+    },
+    {
+      "message": "Minha máquina não conecta e como funciona a antecipação?",
+      "outcome": "blocked",
+      "seconds": 11.21,
+      "sources": 0,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "support",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "blocked"
+      },
+      "confidence": 0.8,
+      "response": "Não encontrei base suficiente nas fontes consultadas para responder com confiança. Prefiro não arriscar; posso transferir você para um atendente humano.",
+      "trace_id": "55a3b1c180d6013efc59296551cc12c8",
+      "conversation_id": "743c9b80-2bce-4d75-95f6-a1ed8c62fed2"
+    },
+    {
+      "message": "Minha máquina não conecta e como funciona a antecipação?",
+      "outcome": "blocked",
+      "seconds": 9.68,
+      "sources": 0,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "support",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "blocked"
+      },
+      "confidence": 0.8,
+      "response": "Não encontrei base suficiente nas fontes consultadas para responder com confiança. Prefiro não arriscar; posso transferir você para um atendente humano.",
+      "trace_id": "2699bc8b282653581c906bdc16cf2453",
+      "conversation_id": "2fc1890c-d832-4088-9b86-547a243b173f"
+    },
+    {
+      "message": "Minha máquina não conecta e como funciona a antecipação?",
+      "outcome": "answered",
+      "seconds": 9.92,
+      "sources": 4,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "support",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "pass"
+      },
+      "confidence": 0.8,
+      "response": "Encontrei duas maquininhas cadastradas na sua conta:\n\n1. **Get Smart** (ID: T1988-01)\n   - Status: Online\n   - Último erro: Nenhum\n\n2. **Get Mini** (ID: T1988-02)\n   - Status: Offline\n   - Último erro: NO_SIGNAL\n\nPara a **Get Mini**, siga estas etapas sugeridas para resolver o problema de conexão:\n\n1. Confira se o chip está bem encaixado e se há sinal da operadora no local.\n2. Reinicie a maquininha segurando o botão de ligar.\n3. Se houver Wi-Fi no local, conecte a maquininha a ele nas configurações de rede.\n\nSe precisar de mais ajuda, posso passar a conversa para um agente humano.\n\nA antecipação de recebíveis permite que você receba o valor das vendas realizadas no crédito antes do prazo original, mediante uma taxa cobrada pela operadora. Para habilitar a antecipação automática, você pode fazer isso pelo App Getnet ou pelo Portal Minha Conta, seguindo alguns passos simples [1][2]. É importante lembrar que para a antecipação ocorrer, é necessário ter um saldo mínimo de R$ 50,00 [1][3].",
+      "trace_id": "44431a22acf0659d03b96dba88a4c9d8",
+      "conversation_id": "3a18a5d6-9de5-45dd-810d-a09083a84691"
+    },
+    {
+      "message": "Minha máquina não conecta e como funciona a antecipação?",
+      "outcome": "answered",
+      "seconds": 11.63,
+      "sources": 5,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "support",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "pass"
+      },
+      "confidence": 0.9111453519251,
+      "response": "Encontrei duas maquininhas cadastradas na sua conta:\n\n1. **Get Smart**\n   - Status: Online\n   - Último erro: Nenhum\n\n2. **Get Mini**\n   - Status: Offline\n   - Último erro: NO_SIGNAL\n\nPara a **Get Mini**, siga estas etapas sugeridas para resolver o problema de conexão:\n\n1. Confira se o chip está bem encaixado e se há sinal da operadora no local.\n2. Reinicie a maquininha segurando o botão de ligar.\n3. Se houver Wi-Fi no local, conecte a maquininha a ele nas configurações de rede.\n\nSe precisar de mais ajuda, posso passar a conversa para um agente humano.\n\nA antecipação de recebíveis permite que você receba o valor das vendas realizadas no crédito antes do prazo original, mediante uma taxa cobrada pela Getnet. Para habilitar a antecipação, você pode fazê-lo pelo aplicativo ou pelo portal, e é necessário ter um saldo mínimo de R$ 50,00 para que a antecipação ocorra.\n\n- Você pode antecipar vendas à vista ou parceladas, e a solicitação pode ser feita diretamente pelo App Getnet ou pelo Portal Minha Conta.\n- O prazo para os valores serem lançados em conta varia, podendo ser feito entre D+1 (um dia útil após a venda) e D-3 (três dias úteis antes da liquidação).\n- Após a antecipação, você pode acompanhar o status das suas vendas antecipadas no Portal Santander, na seção de consultas e extratos.\n\nPara habilitar a antecipação automática, acesse o App Getnet ou o Portal Minha Conta e siga os passos indicados [1][2][3].",
+      "trace_id": "a5df5d2a25a2dce1f27bfe1aa0b52a38",
+      "conversation_id": "aaf9c5d1-5589-47a7-8d61-fcc49393674d"
+    },
+    {
+      "message": "Minha máquina não conecta e como funciona a antecipação?",
+      "outcome": "answered",
+      "seconds": 10.84,
+      "sources": 4,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "support",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "pass"
+      },
+      "confidence": 0.9111453519251,
+      "response": "Encontrei duas maquininhas cadastradas na sua conta:\n\n1. **Get Smart**\n   - Status: Online\n   - Último erro: Nenhum\n   - Última vez vista: 22 de dezembro de 2026\n\n2. **Get Mini**\n   - Status: Offline\n   - Último erro: NO_SIGNAL\n   - Última vez vista: 22 de dezembro de 2026\n\nPara a **Get Mini**, siga estas etapas sugeridas para resolver o problema de conexão:\n\n1. Confira se o chip está bem encaixado e se há sinal da operadora no local.\n2. Reinicie a maquininha segurando o botão de ligar.\n3. Se houver Wi-Fi no local, conecte a maquininha a ele nas configurações de rede.\n\nSe precisar de mais assistência, posso passar a conversa para um agente humano.\n\nA antecipação de recebíveis permite que você receba o valor das vendas realizadas no crédito antes do prazo original, mediante uma taxa cobrada pela operadora. Para habilitar a antecipação automática, você pode fazer isso pelo App Getnet ou pelo Portal Minha Conta, desde que tenha um saldo mínimo de R$ 50,00 [1][2][3].  \n\nAqui estão os passos para habilitar a antecipação automática pelo App:  \n1. Acesse o App com seu login e senha;  \n2. Clique no menu Serviços;  \n3. Selecione Antecipação Automática;  \n4. Clique Habilitar e insira sua senha;  \n5. Leia os termos e condições e clique Habilitar [2].  \n\nOs valores das vendas podem ser antecipados entre D+1 (um dia útil após a venda) e D-3 (três dias úteis antes da liquidação) [4]. Para realizar a antecipação, você pode usar o App, o Portal, ou até mesmo o POS [4].",
+      "trace_id": "c6cf84a700e0643692df78c9fb0842cc",
+      "conversation_id": "656d3323-5492-4c9e-b42b-271fa660f95c"
+    },
+    {
+      "message": "Minha máquina não conecta e como funciona a antecipação?",
+      "outcome": "answered",
+      "seconds": 9.88,
+      "sources": 5,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "support",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "pass"
+      },
+      "confidence": 0.9,
+      "response": "Encontrei duas maquininhas cadastradas na sua conta:\n\n1. **Get Smart**\n   - Status: Online\n   - Último erro: Nenhum\n\n2. **Get Mini**\n   - Status: Offline\n   - Último erro: NO_SIGNAL\n\nPara a **Get Mini**, aqui estão os passos sugeridos para resolver o problema de conexão:\n\n1. Confira se o chip está bem encaixado e se há sinal da operadora no local.\n2. Reinicie a maquininha segurando o botão de ligar.\n3. Se houver Wi-Fi no local, conecte a maquininha a ele nas configurações de rede.\n\nSe precisar de mais ajuda, posso passar a conversa para um agente humano.\n\nA antecipação de recebíveis permite que você receba o valor das vendas realizadas no crédito antes do prazo original, mediante uma taxa cobrada pela operadora. Para habilitar a antecipação automática, você pode fazer isso pelo App Getnet ou pelo Portal Minha Conta, seguindo alguns passos simples [1][2]. É importante lembrar que para a antecipação ocorrer, é necessário ter um saldo mínimo de R$ 50,00 [1][3]. Além disso, você pode antecipar vendas a partir de D+1 (um dia útil após a venda) até D-3 (três dias úteis antes da liquidação) [4].",
+      "trace_id": "cb81d77bc4df380bd89d3676f07f09c5",
+      "conversation_id": "ad42c5e6-70da-4f18-9500-e9ecfebf01cb"
+    },
+    {
+      "message": "Quando cai a venda de ontem e qual é a taxa de antecipação?",
+      "outcome": "blocked",
+      "seconds": 12.09,
+      "sources": 0,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "support",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "blocked"
+      },
+      "confidence": 0.9064507764662765,
+      "response": "Não encontrei base suficiente nas fontes consultadas para responder com confiança. Prefiro não arriscar; posso transferir você para um atendente humano.",
+      "trace_id": "9981910ec76080ca61bdaffcde37d13b",
+      "conversation_id": "6b5d93d9-4ea5-4418-b753-3bef208df1fa"
+    },
+    {
+      "message": "Quando cai a venda de ontem e qual é a taxa de antecipação?",
+      "outcome": "blocked",
+      "seconds": 12.16,
+      "sources": 0,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "support",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "blocked"
+      },
+      "confidence": 0.9064507764662765,
+      "response": "Não encontrei base suficiente nas fontes consultadas para responder com confiança. Prefiro não arriscar; posso transferir você para um atendente humano.",
+      "trace_id": "db91b475c1ee25460f3c191ced89f079",
+      "conversation_id": "34178af8-a2b6-446c-b62d-399e023bb7b5"
+    },
+    {
+      "message": "Quando cai a venda de ontem e qual é a taxa de antecipação?",
+      "outcome": "blocked",
+      "seconds": 10.51,
+      "sources": 0,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "support",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "blocked"
+      },
+      "confidence": 0.906378826277773,
+      "response": "Não encontrei base suficiente nas fontes consultadas para responder com confiança. Prefiro não arriscar; posso transferir você para um atendente humano.",
+      "trace_id": "ffa01aa331c15ee803e4d37a6471bf76",
+      "conversation_id": "8b675d5a-2380-41ce-9f7e-f4bdd5cb797a"
+    },
+    {
+      "message": "Quando cai a venda de ontem e qual é a taxa de antecipação?",
+      "outcome": "blocked",
+      "seconds": 9.88,
+      "sources": 0,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "support",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "blocked"
+      },
+      "confidence": 0.9064507764662765,
+      "response": "Não encontrei base suficiente nas fontes consultadas para responder com confiança. Prefiro não arriscar; posso transferir você para um atendente humano.",
+      "trace_id": "bf0c58fc51762ddf8137e3e87d72aabc",
+      "conversation_id": "30e9b720-8a1d-482b-a93a-ea52d2f64a03"
+    },
+    {
+      "message": "Quando cai a venda de ontem e qual é a taxa de antecipação?",
+      "outcome": "blocked",
+      "seconds": 10.43,
+      "sources": 0,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "support",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "blocked"
+      },
+      "confidence": 0.9064507764662765,
+      "response": "Não encontrei base suficiente nas fontes consultadas para responder com confiança. Prefiro não arriscar; posso transferir você para um atendente humano.",
+      "trace_id": "8ba306c4c94447d1b03cb22d33a651f2",
+      "conversation_id": "05bbadbe-ccab-4b06-b7f0-eb6c622f48ba"
+    },
+    {
+      "message": "Quando cai a venda de ontem e qual é a taxa de antecipação?",
+      "outcome": "blocked",
+      "seconds": 11.86,
+      "sources": 0,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "support",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "blocked"
+      },
+      "confidence": 0.9064507764662765,
+      "response": "Não encontrei base suficiente nas fontes consultadas para responder com confiança. Prefiro não arriscar; posso transferir você para um atendente humano.",
+      "trace_id": "0aa309b8df87ebef1d90c6b8c0a765b0",
+      "conversation_id": "7314c74d-d5dd-418b-bcde-dbb57d9cca35"
+    },
+    {
+      "message": "Quando cai a venda de ontem e qual é a taxa de antecipação?",
+      "outcome": "blocked",
+      "seconds": 10.14,
+      "sources": 0,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "support",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "blocked"
+      },
+      "confidence": 0.9064507764662765,
+      "response": "Não encontrei base suficiente nas fontes consultadas para responder com confiança. Prefiro não arriscar; posso transferir você para um atendente humano.",
+      "trace_id": "cbccc12754647be84327693a2f5a05c7",
+      "conversation_id": "c704a0fa-03ac-4c64-b5b9-f4fea7f7e713"
+    },
+    {
+      "message": "Quando cai a venda de ontem e qual é a taxa de antecipação?",
+      "outcome": "blocked",
+      "seconds": 14.85,
+      "sources": 0,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "support",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "blocked"
+      },
+      "confidence": 0.9064507764662765,
+      "response": "Não encontrei base suficiente nas fontes consultadas para responder com confiança. Prefiro não arriscar; posso transferir você para um atendente humano.",
+      "trace_id": "f4352a78dd0c402db7f1df59761ccc24",
+      "conversation_id": "07bd917a-4077-4167-bb97-3fd46de2b3b6"
+    },
+    {
+      "message": "Quando cai a venda de ontem e qual é a taxa de antecipação?",
+      "outcome": "blocked",
+      "seconds": 11.01,
+      "sources": 0,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "support",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "blocked"
+      },
+      "confidence": 0.9064507764662765,
+      "response": "Não encontrei base suficiente nas fontes consultadas para responder com confiança. Prefiro não arriscar; posso transferir você para um atendente humano.",
+      "trace_id": "ff9858d6d7319890388c5011ffb5f731",
+      "conversation_id": "0152f77a-fb26-4f36-83df-20fc0bdcc5f2"
+    },
+    {
+      "message": "Quando cai a venda de ontem e qual é a taxa de antecipação?",
+      "outcome": "blocked",
+      "seconds": 10.73,
+      "sources": 0,
+      "route": [
+        "input_guardrail",
+        "supervisor",
+        "support",
+        "knowledge",
+        "supervisor",
+        "synthesize",
+        "output_guardrail"
+      ],
+      "guardrails": {
+        "input": "pass",
+        "output": "blocked"
+      },
+      "confidence": 0.9064507764662765,
+      "response": "Não encontrei base suficiente nas fontes consultadas para responder com confiança. Prefiro não arriscar; posso transferir você para um atendente humano.",
+      "trace_id": "75b0c1db21958ad21b4cb9e0ffcd3ca7",
+      "conversation_id": "574261a1-8b81-4084-a5ff-946836419ab2"
+    }
+  ]
+}

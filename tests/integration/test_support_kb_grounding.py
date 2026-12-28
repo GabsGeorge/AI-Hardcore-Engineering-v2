@@ -17,7 +17,7 @@ from langchain_core.runnables import RunnableConfig
 from app.agents.support import NO_PASSAGES, support_node
 from app.db.pool import Pool
 from app.guardrails.output import _UNGROUNDED, output_guardrail, read_knowledge_base
-from tests.fakes import FakeLLM, make_plan
+from tests.fakes import FakeLLM, make_plan, verifier
 from tests.fixtures.kb import add_document, fresh_retriever  # noqa: F401
 
 pytestmark = [
@@ -31,8 +31,8 @@ PASSAGE = "A taxa de antecipação é aplicada quando você antecipa os recebív
 QUESTION = "Qual é a taxa de antecipação?"
 ANSWER = "A taxa de antecipação é aplicada quando você antecipa os recebíveis."
 INVENTED = "A taxa de antecipação é de 1,99% ao mês."
-GROUNDED = {"grounded": True, "reply_supported": True, "about_other_thing": False}
-UNGROUNDED = {"grounded": False, "reply_supported": False, "about_other_thing": False}
+GROUNDED = verifier()
+UNGROUNDED = verifier(refuse="")
 CONFIG: RunnableConfig = {
     "configurable": {"user_id": "cliente1988", "thread_id": "t", "trace_id": "d" * 32}
 }
@@ -146,7 +146,8 @@ async def test_a_support_answer_from_the_knowledge_base_is_grounding_checked(
     assert out["guardrail_flags"] == ["output:pass"]
     assert out["final_response"] == ANSWER
     prompt = fake_llm.prompts("output_guard")
-    assert PASSAGE in prompt and ANSWER in prompt and QUESTION in prompt
+    # The model is shown the answer and its passages, never the question.
+    assert PASSAGE in prompt and ANSWER in prompt and QUESTION not in prompt
 
 
 async def test_an_unsupported_support_answer_is_blocked(fake_llm: FakeLLM) -> None:
@@ -161,7 +162,8 @@ async def test_an_answer_after_an_empty_search_is_checked_too(fake_llm: FakeLLM)
     fake_llm.script(output_guard=[UNGROUNDED])
     out = await output_guardrail(_state(_support(INVENTED, evidence=[NO_PASSAGES])))
     assert out["guardrail_flags"] == ["output:blocked"]
-    assert "No passages" in fake_llm.prompts("output_guard")
+    # The invented fee is in no evidence: refused by code, before any model call.
+    assert fake_llm.calls == []
 
 
 async def test_a_negative_claim_about_getnet_needs_the_passage_to_say_it(
@@ -196,7 +198,7 @@ async def _fee_turn(
     fake_llm: FakeLLM,
     headers: dict[str, str],
     answer: str,
-    verdict: dict[str, Any],
+    verdict: Any,
 ) -> dict[str, Any]:
     """The turn of the load run: the planner sends the fee question to support alone."""
     await _seed(db_pool)

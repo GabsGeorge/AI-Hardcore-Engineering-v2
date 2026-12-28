@@ -20,7 +20,7 @@ from app.core import llm
 from app.core.config import get_settings
 from app.db.migrate import apply_seed
 from app.db.pool import Pool
-from tests.fakes import StreamingFakeLLM, fake_embeddings, make_plan
+from tests.fakes import StreamingFakeLLM, fake_embeddings, make_plan, verifier
 from tests.fixtures.kb import add_document, answer, fresh_retriever, rewrite  # noqa: F401
 from tests.integration.scenarios import GROUNDED, SAFE, reply, tool_calls
 
@@ -79,7 +79,7 @@ def _tokens(events: list[tuple[str, Any]]) -> str:
 
 
 def _knowledge_scripts(
-    text: str, grounded: dict[str, Any] = GROUNDED, cited: tuple[int, ...] = (1,)
+    text: str, grounded: Any = GROUNDED, cited: tuple[int, ...] = (1,)
 ) -> dict[str, list[Any]]:
     return {
         "input_guard": [SAFE],
@@ -112,7 +112,7 @@ async def test_knowledge_answer_streams_as_text_before_done(
     assert final == text
     assert draft and final.startswith(draft), draft[-60:]
     # Only the answer: nothing of the JSON envelope, the plan, the classifier or the verifier.
-    for leaked in ("confidence", "cited", "subtasks", "classification", "reply_supported", "{"):
+    for leaked in ("confidence", "cited", "subtasks", "classification", "source_words", "{"):
         assert leaked not in draft
 
 
@@ -178,7 +178,7 @@ async def test_answer_blocked_by_the_verifier_is_replaced_by_done(
     auth_headers: dict[str, dict[str, str]],
 ) -> None:
     text = LONG * 3 + "A taxa é de 0,10% [1]."
-    blocked = {"grounded": False, "reply_supported": False, "about_other_thing": False}
+    blocked = verifier(refuse="")
     stream_llm.script(**_knowledge_scripts(text, blocked))
     events = await _ask(stream_client, auth_headers["cliente1988"])
     draft = _tokens(events)
@@ -224,7 +224,8 @@ async def test_fanout_joined_without_a_model_streams_no_draft(
     text to show while it is generated. What each specialist generates still never leaves
     as a draft; `done` brings both answers, already verified."""
     await apply_seed(db_pool, date(2026, 10, 13))
-    specialist = "TEXTO-DO-ESPECIALISTA " * 12
+    # Lower case: the verifier reads an ALL-CAPS-WITH-HYPHENS token as a code of the evidence.
+    specialist = "texto do especialista " * 12
     stream_llm.script(
         input_guard=[SAFE],
         supervisor=[make_plan("knowledge", "support", query=QUESTION)],
@@ -237,7 +238,7 @@ async def test_fanout_joined_without_a_model_streams_no_draft(
     assert not [name for name, _ in events if name in ("token", "token_reset")]
     done = events[-1][1]
     assert done["guardrails"]["output"] == "pass"
-    assert done["response"].count("TEXTO-DO-ESPECIALISTA") == 24
+    assert done["response"].count("texto do especialista") == 24
     assert "synthesize" not in [role for role, _ in stream_llm.calls]
 
 

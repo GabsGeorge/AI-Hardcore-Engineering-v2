@@ -10,8 +10,8 @@ na própria máquina — não há dependência de Python ou `make` no host.**
 > **Status**: spec **001** (multi-agent) com as 180 tasks fechadas e spec **002-web-ui** com
 > as 105 fechadas (a última, T056, reenvio do fluxo sem duplicar, em 2026-11-28:
 > [docs/limitations.md](docs/limitations.md) §6).
-> Testes: **907** no backend (pytest: 460 de unidade, 60 de contrato, 260 de integração, 107 de
-> segurança, 20 de repositório/infra; 904 passam e 3 são pulados),
+> Testes: **916** no backend (pytest: 469 de unidade, 60 de contrato, 260 de integração, 107 de
+> segurança, 20 de repositório/infra; 913 passam e 3 são pulados),
 > **164** no frontend (Vitest) e **30** E2E (Playwright: 20 contra a stack real e 10 com a api
 > simulada no navegador; mais 6 visuais
 > pulados por padrão). Os 21 cenários do golden set também rodam no CI, com o modelo roteirizado.
@@ -100,9 +100,9 @@ teste consegue chamar a OpenAI ou o site da Getnet por acidente.
 
 | Camada | O que prova | Quantidade | Onde |
 |---|---|---|---|
-| Unidade | regras puras: `decide` do supervisor, máscara de PII, heurísticas do guardrail, chunking, RRF, checagem do eval, canal de eventos | 430 | `tests/unit/` |
-| Contrato | formato de `/v1/chat` e `/v1/chat/stream`, idempotência, validação, fuzz de payload | 59 | `tests/contract/` |
-| Integração do grafo | grafo, Postgres e Redis reais, com **LLM fake determinístico** | 230 | `tests/integration/` |
+| Unidade | regras puras: `decide` do supervisor, máscara de PII, heurísticas do guardrail, chunking, RRF, checagem do eval, canal de eventos | 469 | `tests/unit/` |
+| Contrato | formato de `/v1/chat` e `/v1/chat/stream`, idempotência, validação, fuzz de payload | 60 | `tests/contract/` |
+| Integração do grafo | grafo, Postgres e Redis reais, com **LLM fake determinístico** | 260 | `tests/integration/` |
 | Segurança | IDOR, CSRF, RBAC, injeção direta/indireta/identidade, PII em logs e spans, limites | 107 | `tests/security/` |
 | Repositório/infra | Dockerfile, compose, observabilidade, coerência docs ↔ código, sem stubs, nginx | 20 | `tests/*.py` |
 | Frontend | componentes e hooks da SPA (Vitest + Testing Library) | 164 | `apps/web/src/**/*.test.ts(x)` |

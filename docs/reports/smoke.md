@@ -57,7 +57,8 @@ barrar), nunca inventar.
 - **Clima em inglês escalava** (3 de 8): a resposta trazia os números, mas o modelo se autoavaliava com
   confiança 0,2. A descrição do campo `confidence` agora diz o que cada faixa significa (1 de 20 depois).
 - **C2 (taxa 0,1%) barrado pelo grounding**: o verificador ancorava na premissa errada da pergunta. Ele
-  passou a responder duas perguntas estreitas (`reply_supported`, `about_other_thing`) e o código decide. Ainda barra
+  passou a responder duas perguntas estreitas (`reply_supported`, `about_other_thing`) e o código decide
+  (esse verificador foi substituído em 2026-12-27, ver [eval.md](eval.md)). Ainda barra
   1 de 5 execuções (lado seguro); antes da mudança eram 5 de 5.
 
 ### Crediário em PT barrado pelo guardrail de saída (investigação)

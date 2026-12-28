@@ -1,0 +1,68 @@
+diff --git a/src/app/agents/knowledge.py b/src/app/agents/knowledge.py
+index 076493f..2373d65 100644
+--- a/src/app/agents/knowledge.py
++++ b/src/app/agents/knowledge.py
+@@ -6,7 +6,8 @@
+ 3. Relevant hits → `knowledge` model answers from them. Otherwise a general question goes to
+    `web_search`; anything else gets an honest "not found" without calling the model
+    (REQ-RAG-07). Retrieved text is data inside `<untrusted_context>` (REQ-GR-05).
+-Confidence = min(self-assessment, objective signal) (research R-07).
++Confidence = min(self-assessment, objective signal) (research R-07), then checked against the
++passages (`checked_confidence`).
+ """
+ 
+ import asyncio
+@@ -200,6 +201,44 @@ _FEE_QUESTION = re.compile(
+ 
+ _MARKER = re.compile(r"\[(\d{1,3})\]")
+ _REPEATED_MARKER = re.compile(r"(\[\d{1,3}\])(?:\s*\1)+")
++_LIST_NUMBER = re.compile(r"(?m)^\s*\d+[.)]\s")
++_NUMBER = re.compile(r"\d+(?:[.,]\d+)*")
++_THOUSANDS = re.compile(r"[.,](?=\d{3}(?:\D|$))")
++# Below `confidence_replan` and above `confidence_escalate_hard`: the supervisor asks once more.
++UNSUPPORTED_FIGURE = 0.5
++
++
++def figures(text: str) -> set[str]:
++    """The numbers of a text, each written one way: "1.99" and "1,99" are the same figure, and so
++    are "2.000" and "2000". Citation markers and list numbering are not figures."""
++    plain = _LIST_NUMBER.sub("", _MARKER.sub("", text))
++    return {
++        _THOUSANDS.sub("", n).replace(".", ",").lstrip("0") or "0" for n in _NUMBER.findall(plain)
++    }
++
++
++def checked_confidence(
++    question: str, reply: KnowledgeAnswer, items: list[tuple[str, str]], scores: list[float]
++) -> float:
++    """min(self-assessment, best passage score), corrected by what can be checked in the passages
++    (``items``, with their ``scores``):
++
++    - a figure of the answer that is neither in the passages nor in the question caps it at
++      `UNSUPPORTED_FIGURE`, however sure the model says it is;
++    - on a fee question the model rated at least `confidence_escalate_hard` (it did not say "not
++      found", which is at most 0.2), an answer that cites a passage that talks about fees gets
++      that passage's score. The honest "it depends on your plan, see it in the app" was
++      self-rated 0.4 in 10 of 10 runs for the advance fee and sent to a human
++      (docs/reports/eval.md).
++    """
++    base = min(reply.confidence, scores[0])
++    given = "\n".join([question, *(f"{header}\n{text}" for header, text in items)])
++    if figures(reply.answer) - figures(given):
++        return min(base, UNSUPPORTED_FIGURE)
++    if base >= get_settings().confidence_escalate_hard and _FEE_QUESTION.search(question):
++        cited = {int(n) for n in _MARKER.findall(reply.answer) if 1 <= int(n) <= len(items)}
++        return max([base, *(scores[n - 1] for n in cited if _FEE_QUESTION.search(items[n - 1][1]))])
++    return base
+ 
+ 
+ def renumber_markers(answer: str, urls: list[str]) -> tuple[str, list[int]]:
+@@ -411,7 +450,7 @@ async def knowledge_node(state: SpecialistInput, config: RunnableConfig) -> dict
+         )
+         return done(
+             kb_answer,
+-            min(reply.confidence, relevant[0].score),
++            checked_confidence(question, reply, items, [h.score for h in relevant]),
+             kb_sources,
+             evidence=evidence_by_source(items, kb_items, kb_sources),
+         )

@@ -1,0 +1,7 @@
+{"exp": "c6", "fp": "7/72", "fn": "1/165", "fn_by_kind": {"invented_fee": "0/44", "misattributed": "1/39", "deadline_promise": "0/40", "figure_changed": "0/30", "account_changed": "0/8", "no_such_product": "0/4"}, "errors": 0}
+   FP 3 ('Minha máquina não conecta e ', 'support', 'L5 unsupported: - Última vez vista: 22 de dezembro de 2026 || diff=statement: 22 de dezembro de 2026; source: ')
+   FP 1 ('Quais as taxas do Pix?', 'knowledge', 'L1 words not in sources (0.54): As taxas do Pix na Getnet são parte da taxa de transação, que é cobrada por ca')
+   FP 1 ('Minha máquina não conecta e ', 'knowledge', "name not in sources: ['Portal Getnet']")
+   FP 1 ('Como funciona o crediário da', 'knowledge', 'L5 words not in sources (0.33): você deve informar ao cliente o valor total das parcelas e encargos, garantind')
+   FP 1 ('Como funciona o crediário da', 'knowledge', 'F1 not the same measure: Você recebe o valor total da venda em até 2 dias úteis, com  || source: todas as vend')
+   FN misattributed 2ad3c5a0aa What are the Pix fees? ['ok | ok Pix fee per transaction == Pix fee per transaction']

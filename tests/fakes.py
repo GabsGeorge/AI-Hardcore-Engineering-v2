@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 import json
+import re
 from collections import defaultdict, deque
-from collections.abc import AsyncIterator
+from collections.abc import AsyncIterator, Callable
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -67,8 +68,44 @@ class FakeLLM:
         self.calls.append((role, _as_text(payload)))
         if not self.scripts[role]:
             raise AssertionError(f"no scripted reply left for role {role!r}")
-        item = self.scripts[role].popleft()
+        item = self.scripts[role][0]
+        if callable(item):  # stays in place: answers every call of the role from what is asked
+            return Scripted(item(payload))
+        self.scripts[role].popleft()
         return item if isinstance(item, Scripted) else Scripted(item)
+
+
+def _words(text: str) -> set[str]:
+    return set(re.findall(r"\w+", text.casefold()))
+
+
+def verifier(refuse: str | None = None) -> Callable[[Any], dict[str, Any]]:
+    """Scripted ``output_guard`` for `app.guardrails.grounding`: answers its two questions the way
+    a model would that finds every statement backed by the line of the sources most like it.
+    ``refuse`` is text of the statements it calls unsupported (``""`` refuses every one)."""
+
+    def reply(payload: Any) -> dict[str, Any]:
+        asked = _as_text(payload[-1])
+        if "\nStatements:\n" in asked:  # prompts/grounding_figures.md
+            numbers = re.findall(r"(?m)^F(\d+): ", asked)
+            return {"statements": [{"statement": int(n), "same": True} for n in numbers]}
+        answer, _, sources = asked.partition("\n\nSources:\n")
+        lines = [re.sub(r"^\[\d+\] ", "", line) for line in sources.splitlines() if line.strip()]
+        return {
+            "lines": [
+                {
+                    "line": int(n),
+                    "kind": "fact",
+                    "source_words": max(
+                        lines, key=lambda s: len(_words(s) & _words(text)), default=""
+                    ),
+                    "supported": refuse is None or refuse not in text,
+                }
+                for n, text in re.findall(r"(?m)^L(\d+): (.*)$", answer)
+            ]
+        }
+
+    return reply
 
 
 @dataclass

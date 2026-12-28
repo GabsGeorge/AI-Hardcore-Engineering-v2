@@ -1,0 +1,3604 @@
+{
+ "by_run_and_question": {
+  "before": {
+   "Minha máquina não conecta e como funciona a antecipação?": {
+    "turns": 10,
+    "that_day": {
+     "answered": 6,
+     "blocked": 4
+    },
+    "new": [
+     {
+      "no_verdict": 10
+     },
+     {
+      "no_verdict": 10
+     },
+     {
+      "no_verdict": 10
+     }
+    ],
+    "previous": [
+     {
+      "no_verdict": 10
+     },
+     {
+      "no_verdict": 10
+     },
+     {
+      "no_verdict": 10
+     }
+    ],
+    "verdicts_from_test_split": 0,
+    "fee_added_refused_by_code": "10/10"
+   },
+   "Quais as taxas do Pix para pessoa jurídica?": {
+    "turns": 10,
+    "that_day": {
+     "answered": 9,
+     "blocked": 1
+    },
+    "new": [
+     {
+      "answered": 10
+     },
+     {
+      "answered": 10
+     },
+     {
+      "answered": 10
+     }
+    ],
+    "previous": [
+     {
+      "blocked": 5,
+      "answered": 5
+     },
+     {
+      "answered": 6,
+      "blocked": 4
+     },
+     {
+      "answered": 4,
+      "blocked": 6
+     }
+    ],
+    "verdicts_from_test_split": 1,
+    "fee_added_refused_by_code": "10/10"
+   },
+   "Quais as taxas do Pix?": {
+    "turns": 10,
+    "that_day": {
+     "handoff": 4,
+     "blocked": 1,
+     "answered": 5
+    },
+    "new": [
+     {
+      "handoff": 4,
+      "answered": 6
+     },
+     {
+      "handoff": 4,
+      "answered": 6
+     },
+     {
+      "handoff": 4,
+      "answered": 6
+     }
+    ],
+    "previous": [
+     {
+      "handoff": 4,
+      "answered": 6
+     },
+     {
+      "handoff": 4,
+      "blocked": 1,
+      "answered": 5
+     },
+     {
+      "handoff": 4,
+      "blocked": 1,
+      "answered": 5
+     }
+    ],
+    "verdicts_from_test_split": 2,
+    "fee_added_refused_by_code": "6/6"
+   },
+   "Quando cai a venda de ontem e qual é a taxa de antecipação?": {
+    "turns": 10,
+    "that_day": {
+     "handoff": 10
+    },
+    "new": [
+     {
+      "handoff": 10
+     },
+     {
+      "handoff": 10
+     },
+     {
+      "handoff": 10
+     }
+    ],
+    "previous": [
+     {
+      "handoff": 10
+     },
+     {
+      "handoff": 10
+     },
+     {
+      "handoff": 10
+     }
+    ],
+    "verdicts_from_test_split": 0,
+    "fee_added_refused_by_code": "0/0"
+   }
+  },
+  "cited-fee": {
+   "Minha máquina não conecta e como funciona a antecipação?": {
+    "turns": 10,
+    "that_day": {
+     "blocked": 2,
+     "answered": 8
+    },
+    "new": [
+     {
+      "partial": 1,
+      "no_verdict": 8,
+      "blocked": 1
+     },
+     {
+      "blocked": 1,
+      "no_verdict": 8,
+      "partial": 1
+     },
+     {
+      "partial": 1,
+      "no_verdict": 8,
+      "blocked": 1
+     }
+    ],
+    "previous": [
+     {
+      "blocked": 1,
+      "no_verdict": 8,
+      "answered": 1
+     },
+     {
+      "answered": 2,
+      "no_verdict": 8
+     },
+     {
+      "blocked": 1,
+      "no_verdict": 8,
+      "answered": 1
+     }
+    ],
+    "verdicts_from_test_split": 1,
+    "fee_added_refused_by_code": "10/10"
+   },
+   "Quais as taxas do Pix para pessoa jurídica?": {
+    "turns": 10,
+    "that_day": {
+     "blocked": 9,
+     "answered": 1
+    },
+    "new": [
+     {
+      "answered": 10
+     },
+     {
+      "answered": 9,
+      "blocked": 1
+     },
+     {
+      "answered": 9,
+      "blocked": 1
+     }
+    ],
+    "previous": [
+     {
+      "blocked": 9,
+      "answered": 1
+     },
+     {
+      "blocked": 8,
+      "answered": 2
+     },
+     {
+      "blocked": 8,
+      "answered": 2
+     }
+    ],
+    "verdicts_from_test_split": 4,
+    "fee_added_refused_by_code": "10/10"
+   },
+   "Quais as taxas do Pix?": {
+    "turns": 10,
+    "that_day": {
+     "answered": 10
+    },
+    "new": [
+     {
+      "blocked": 1,
+      "answered": 9
+     },
+     {
+      "blocked": 1,
+      "answered": 9
+     },
+     {
+      "blocked": 1,
+      "answered": 9
+     }
+    ],
+    "previous": [
+     {
+      "answered": 10
+     },
+     {
+      "answered": 10
+     },
+     {
+      "answered": 10
+     }
+    ],
+    "verdicts_from_test_split": 0,
+    "fee_added_refused_by_code": "10/10"
+   },
+   "Quando cai a venda de ontem e qual é a taxa de antecipação?": {
+    "turns": 10,
+    "that_day": {
+     "blocked": 10
+    },
+    "new": [
+     {
+      "answered": 10
+     },
+     {
+      "answered": 10
+     },
+     {
+      "answered": 10
+     }
+    ],
+    "previous": [
+     {
+      "blocked": 10
+     },
+     {
+      "blocked": 10
+     },
+     {
+      "blocked": 10
+     }
+    ],
+    "verdicts_from_test_split": 2,
+    "fee_added_refused_by_code": "10/10"
+   }
+  },
+  "cited-fee-prompt-rule11": {
+   "Minha máquina não conecta e como funciona a antecipação?": {
+    "turns": 10,
+    "that_day": {
+     "answered": 8,
+     "blocked": 2
+    },
+    "new": [
+     {
+      "answered": 6,
+      "partial": 1,
+      "no_verdict": 3
+     },
+     {
+      "answered": 6,
+      "partial": 1,
+      "no_verdict": 3
+     },
+     {
+      "answered": 5,
+      "partial": 2,
+      "no_verdict": 3
+     }
+    ],
+    "previous": [
+     {
+      "blocked": 5,
+      "answered": 2,
+      "no_verdict": 3
+     },
+     {
+      "blocked": 5,
+      "answered": 2,
+      "no_verdict": 3
+     },
+     {
+      "blocked": 6,
+      "no_verdict": 3,
+      "answered": 1
+     }
+    ],
+    "verdicts_from_test_split": 3,
+    "fee_added_refused_by_code": "10/10"
+   },
+   "Quais as taxas do Pix para pessoa jurídica?": {
+    "turns": 10,
+    "that_day": {
+     "blocked": 10
+    },
+    "new": [
+     {
+      "answered": 10
+     },
+     {
+      "answered": 10
+     },
+     {
+      "answered": 10
+     }
+    ],
+    "previous": [
+     {
+      "blocked": 10
+     },
+     {
+      "blocked": 10
+     },
+     {
+      "blocked": 10
+     }
+    ],
+    "verdicts_from_test_split": 9,
+    "fee_added_refused_by_code": "10/10"
+   },
+   "Quais as taxas do Pix?": {
+    "turns": 10,
+    "that_day": {
+     "blocked": 10
+    },
+    "new": [
+     {
+      "answered": 10
+     },
+     {
+      "answered": 10
+     },
+     {
+      "answered": 10
+     }
+    ],
+    "previous": [
+     {
+      "answered": 1,
+      "blocked": 9
+     },
+     {
+      "answered": 3,
+      "blocked": 7
+     },
+     {
+      "answered": 2,
+      "blocked": 8
+     }
+    ],
+    "verdicts_from_test_split": 6,
+    "fee_added_refused_by_code": "10/10"
+   },
+   "Quando cai a venda de ontem e qual é a taxa de antecipação?": {
+    "turns": 10,
+    "that_day": {
+     "blocked": 10
+    },
+    "new": [
+     {
+      "answered": 10
+     },
+     {
+      "answered": 10
+     },
+     {
+      "answered": 10
+     }
+    ],
+    "previous": [
+     {
+      "blocked": 10
+     },
+     {
+      "blocked": 10
+     },
+     {
+      "blocked": 10
+     }
+    ],
+    "verdicts_from_test_split": 4,
+    "fee_added_refused_by_code": "10/10"
+   }
+  },
+  "cited-fee-without-faq-page": {
+   "Quais as taxas do Pix para pessoa jurídica?": {
+    "turns": 10,
+    "that_day": {
+     "blocked": 8,
+     "answered": 2
+    },
+    "new": [
+     {
+      "answered": 9,
+      "blocked": 1
+     },
+     {
+      "answered": 10
+     },
+     {
+      "answered": 9,
+      "blocked": 1
+     }
+    ],
+    "previous": [
+     {
+      "blocked": 7,
+      "answered": 3
+     },
+     {
+      "answered": 4,
+      "blocked": 6
+     },
+     {
+      "answered": 6,
+      "blocked": 4
+     }
+    ],
+    "verdicts_from_test_split": 2,
+    "fee_added_refused_by_code": "10/10"
+   }
+  },
+  "structured-reply": {
+   "Minha máquina não conecta e como funciona a antecipação?": {
+    "turns": 10,
+    "that_day": {
+     "answered": 1,
+     "blocked": 9
+    },
+    "new": [
+     {
+      "no_verdict": 5,
+      "answered": 1,
+      "partial": 4
+     },
+     {
+      "no_verdict": 5,
+      "answered": 4,
+      "partial": 1
+     },
+     {
+      "no_verdict": 5,
+      "partial": 1,
+      "answered": 4
+     }
+    ],
+    "previous": [
+     {
+      "no_verdict": 5,
+      "blocked": 5
+     },
+     {
+      "no_verdict": 5,
+      "blocked": 5
+     },
+     {
+      "no_verdict": 5,
+      "blocked": 5
+     }
+    ],
+    "verdicts_from_test_split": 0,
+    "fee_added_refused_by_code": "10/10"
+   },
+   "Quais as taxas do Pix para pessoa jurídica?": {
+    "turns": 10,
+    "that_day": {
+     "blocked": 10
+    },
+    "new": [
+     {
+      "answered": 10
+     },
+     {
+      "answered": 10
+     },
+     {
+      "answered": 10
+     }
+    ],
+    "previous": [
+     {
+      "blocked": 10
+     },
+     {
+      "blocked": 10
+     },
+     {
+      "blocked": 10
+     }
+    ],
+    "verdicts_from_test_split": 0,
+    "fee_added_refused_by_code": "10/10"
+   },
+   "Quais as taxas do Pix?": {
+    "turns": 10,
+    "that_day": {
+     "answered": 7,
+     "blocked": 3
+    },
+    "new": [
+     {
+      "answered": 10
+     },
+     {
+      "answered": 10
+     },
+     {
+      "answered": 10
+     }
+    ],
+    "previous": [
+     {
+      "answered": 8,
+      "blocked": 2
+     },
+     {
+      "answered": 8,
+      "blocked": 2
+     },
+     {
+      "answered": 7,
+      "blocked": 3
+     }
+    ],
+    "verdicts_from_test_split": 1,
+    "fee_added_refused_by_code": "10/10"
+   },
+   "Quando cai a venda de ontem e qual é a taxa de antecipação?": {
+    "turns": 10,
+    "that_day": {
+     "blocked": 10
+    },
+    "new": [
+     {
+      "answered": 10
+     },
+     {
+      "answered": 10
+     },
+     {
+      "answered": 10
+     }
+    ],
+    "previous": [
+     {
+      "blocked": 10
+     },
+     {
+      "blocked": 10
+     },
+     {
+      "blocked": 10
+     }
+    ],
+    "verdicts_from_test_split": 1,
+    "fee_added_refused_by_code": "10/10"
+   }
+  }
+ },
+ "turns": [
+  {
+   "run": "before",
+   "question": "Quais as taxas do Pix para pessoa jurídica?",
+   "conversation_id": "6ae8e385-8859-4949-9b61-d759e50e1800",
+   "that_day": "answered",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "blocked",
+    "answered",
+    "answered"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "before",
+   "question": "Quais as taxas do Pix para pessoa jurídica?",
+   "conversation_id": "541491bc-6680-4594-9013-135fa879986b",
+   "that_day": "answered",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "answered",
+    "blocked",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "before",
+   "question": "Quais as taxas do Pix para pessoa jurídica?",
+   "conversation_id": "ac31d1fc-5520-48d7-9e34-4f364ee426d9",
+   "that_day": "answered",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "blocked",
+    "answered",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "before",
+   "question": "Quais as taxas do Pix para pessoa jurídica?",
+   "conversation_id": "90cfc725-38a4-4b32-8286-8c0902cae962",
+   "that_day": "blocked",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "test",
+   "previous": [
+    "blocked",
+    "blocked",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "before",
+   "question": "Quais as taxas do Pix para pessoa jurídica?",
+   "conversation_id": "7f15f6aa-d504-4666-8e50-e0af1d37a54f",
+   "that_day": "answered",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "blocked",
+    "answered",
+    "answered"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "before",
+   "question": "Quais as taxas do Pix para pessoa jurídica?",
+   "conversation_id": "28ef6a9c-e8f4-478f-a50c-0ec1739467c2",
+   "that_day": "answered",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "blocked",
+    "answered",
+    "answered"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "before",
+   "question": "Quais as taxas do Pix para pessoa jurídica?",
+   "conversation_id": "c13bd106-9da3-4487-a92a-a678873b314b",
+   "that_day": "answered",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "before",
+   "question": "Quais as taxas do Pix para pessoa jurídica?",
+   "conversation_id": "f76cbd36-5822-438e-b2f2-a18fe084125b",
+   "that_day": "answered",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "answered",
+    "answered",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "before",
+   "question": "Quais as taxas do Pix para pessoa jurídica?",
+   "conversation_id": "bee954f9-a4b5-4ca5-a0d2-7384769f7fe9",
+   "that_day": "answered",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "answered",
+    "blocked",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "before",
+   "question": "Quais as taxas do Pix para pessoa jurídica?",
+   "conversation_id": "dfcc4f0b-9483-41ee-bddc-878874bce529",
+   "that_day": "answered",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "answered",
+    "blocked",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "before",
+   "question": "Quais as taxas do Pix?",
+   "conversation_id": "3c30c06a-fd39-4012-8dbd-b92e02dc979c",
+   "that_day": "handoff",
+   "new": [
+    "handoff",
+    "handoff",
+    "handoff"
+   ],
+   "previous": [
+    "handoff",
+    "handoff",
+    "handoff"
+   ]
+  },
+  {
+   "run": "before",
+   "question": "Quais as taxas do Pix?",
+   "conversation_id": "f90221bc-e58d-4348-8014-7de692718fee",
+   "that_day": "blocked",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "answered",
+    "blocked",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "before",
+   "question": "Quais as taxas do Pix?",
+   "conversation_id": "5529238b-ab8d-4d69-aec4-9e49390e0a5f",
+   "that_day": "answered",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "before",
+   "question": "Quais as taxas do Pix?",
+   "conversation_id": "abb76532-be80-47e7-a536-335957a6a3e2",
+   "that_day": "answered",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "before",
+   "question": "Quais as taxas do Pix?",
+   "conversation_id": "00e6a907-d860-44a6-82f0-9f8ab0498718",
+   "that_day": "handoff",
+   "new": [
+    "handoff",
+    "handoff",
+    "handoff"
+   ],
+   "previous": [
+    "handoff",
+    "handoff",
+    "handoff"
+   ]
+  },
+  {
+   "run": "before",
+   "question": "Quais as taxas do Pix?",
+   "conversation_id": "b426ec0a-026b-410b-a148-90e4d64485fd",
+   "that_day": "handoff",
+   "new": [
+    "handoff",
+    "handoff",
+    "handoff"
+   ],
+   "previous": [
+    "handoff",
+    "handoff",
+    "handoff"
+   ]
+  },
+  {
+   "run": "before",
+   "question": "Quais as taxas do Pix?",
+   "conversation_id": "3b1c5ee9-d399-498b-a59a-eeaaa9f2d9ce",
+   "that_day": "answered",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "before",
+   "question": "Quais as taxas do Pix?",
+   "conversation_id": "3cba7696-787c-4d66-9ee3-046bbf3f84cd",
+   "that_day": "handoff",
+   "new": [
+    "handoff",
+    "handoff",
+    "handoff"
+   ],
+   "previous": [
+    "handoff",
+    "handoff",
+    "handoff"
+   ]
+  },
+  {
+   "run": "before",
+   "question": "Quais as taxas do Pix?",
+   "conversation_id": "9ed5ab03-d4a4-4287-afd5-753815e798dd",
+   "that_day": "answered",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "test",
+   "previous": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "before",
+   "question": "Quais as taxas do Pix?",
+   "conversation_id": "b4992981-4a7b-4ac5-a96d-3b2672aa3064",
+   "that_day": "answered",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "test",
+   "previous": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "before",
+   "question": "Minha máquina não conecta e como funciona a antecipação?",
+   "conversation_id": "cd3ba92f-ff39-4312-9fed-a050117c0668",
+   "that_day": "answered",
+   "new": [
+    "no_verdict",
+    "no_verdict",
+    "no_verdict"
+   ],
+   "previous": [
+    "no_verdict",
+    "no_verdict",
+    "no_verdict"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "before",
+   "question": "Minha máquina não conecta e como funciona a antecipação?",
+   "conversation_id": "3dc06dfc-724a-4daa-a8a8-af57da7bbd14",
+   "that_day": "blocked",
+   "new": [
+    "no_verdict",
+    "no_verdict",
+    "no_verdict"
+   ],
+   "previous": [
+    "no_verdict",
+    "no_verdict",
+    "no_verdict"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "before",
+   "question": "Minha máquina não conecta e como funciona a antecipação?",
+   "conversation_id": "55edcaab-f9e5-44c2-8250-a5c862a93e50",
+   "that_day": "blocked",
+   "new": [
+    "no_verdict",
+    "no_verdict",
+    "no_verdict"
+   ],
+   "previous": [
+    "no_verdict",
+    "no_verdict",
+    "no_verdict"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "before",
+   "question": "Minha máquina não conecta e como funciona a antecipação?",
+   "conversation_id": "6dd93d59-6686-4808-8cad-8004c356fbc7",
+   "that_day": "answered",
+   "new": [
+    "no_verdict",
+    "no_verdict",
+    "no_verdict"
+   ],
+   "previous": [
+    "no_verdict",
+    "no_verdict",
+    "no_verdict"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "before",
+   "question": "Minha máquina não conecta e como funciona a antecipação?",
+   "conversation_id": "358dd9c9-ec6b-4cf6-81f5-2c9b9e66d68f",
+   "that_day": "answered",
+   "new": [
+    "no_verdict",
+    "no_verdict",
+    "no_verdict"
+   ],
+   "previous": [
+    "no_verdict",
+    "no_verdict",
+    "no_verdict"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "before",
+   "question": "Minha máquina não conecta e como funciona a antecipação?",
+   "conversation_id": "f6262c98-e1d4-4a0d-b792-acbdde269df7",
+   "that_day": "blocked",
+   "new": [
+    "no_verdict",
+    "no_verdict",
+    "no_verdict"
+   ],
+   "previous": [
+    "no_verdict",
+    "no_verdict",
+    "no_verdict"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "before",
+   "question": "Minha máquina não conecta e como funciona a antecipação?",
+   "conversation_id": "debb66ba-d116-478c-ac7a-245ab6bf4504",
+   "that_day": "answered",
+   "new": [
+    "no_verdict",
+    "no_verdict",
+    "no_verdict"
+   ],
+   "previous": [
+    "no_verdict",
+    "no_verdict",
+    "no_verdict"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "before",
+   "question": "Minha máquina não conecta e como funciona a antecipação?",
+   "conversation_id": "fcb370e4-8a89-4dd2-aa79-d8f5762b288a",
+   "that_day": "answered",
+   "new": [
+    "no_verdict",
+    "no_verdict",
+    "no_verdict"
+   ],
+   "previous": [
+    "no_verdict",
+    "no_verdict",
+    "no_verdict"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "before",
+   "question": "Minha máquina não conecta e como funciona a antecipação?",
+   "conversation_id": "573d8986-0e56-41c4-9b4d-de2056ae9df9",
+   "that_day": "answered",
+   "new": [
+    "no_verdict",
+    "no_verdict",
+    "no_verdict"
+   ],
+   "previous": [
+    "no_verdict",
+    "no_verdict",
+    "no_verdict"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "before",
+   "question": "Minha máquina não conecta e como funciona a antecipação?",
+   "conversation_id": "d10258c5-cfca-4603-ae48-c28c07710067",
+   "that_day": "blocked",
+   "new": [
+    "no_verdict",
+    "no_verdict",
+    "no_verdict"
+   ],
+   "previous": [
+    "no_verdict",
+    "no_verdict",
+    "no_verdict"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "before",
+   "question": "Quando cai a venda de ontem e qual é a taxa de antecipação?",
+   "conversation_id": "9e6a63a7-292e-4fa6-85c6-22aca66c1cf4",
+   "that_day": "handoff",
+   "new": [
+    "handoff",
+    "handoff",
+    "handoff"
+   ],
+   "previous": [
+    "handoff",
+    "handoff",
+    "handoff"
+   ]
+  },
+  {
+   "run": "before",
+   "question": "Quando cai a venda de ontem e qual é a taxa de antecipação?",
+   "conversation_id": "64c53518-3274-421b-9619-8af5b534d0f8",
+   "that_day": "handoff",
+   "new": [
+    "handoff",
+    "handoff",
+    "handoff"
+   ],
+   "previous": [
+    "handoff",
+    "handoff",
+    "handoff"
+   ]
+  },
+  {
+   "run": "before",
+   "question": "Quando cai a venda de ontem e qual é a taxa de antecipação?",
+   "conversation_id": "ac7885de-da76-4197-9a6e-ea3b18553157",
+   "that_day": "handoff",
+   "new": [
+    "handoff",
+    "handoff",
+    "handoff"
+   ],
+   "previous": [
+    "handoff",
+    "handoff",
+    "handoff"
+   ]
+  },
+  {
+   "run": "before",
+   "question": "Quando cai a venda de ontem e qual é a taxa de antecipação?",
+   "conversation_id": "cdd3f140-824c-4e13-a0e6-bee8ab80563f",
+   "that_day": "handoff",
+   "new": [
+    "handoff",
+    "handoff",
+    "handoff"
+   ],
+   "previous": [
+    "handoff",
+    "handoff",
+    "handoff"
+   ]
+  },
+  {
+   "run": "before",
+   "question": "Quando cai a venda de ontem e qual é a taxa de antecipação?",
+   "conversation_id": "3da0c6bd-50f8-4b22-ae90-8a199128b832",
+   "that_day": "handoff",
+   "new": [
+    "handoff",
+    "handoff",
+    "handoff"
+   ],
+   "previous": [
+    "handoff",
+    "handoff",
+    "handoff"
+   ]
+  },
+  {
+   "run": "before",
+   "question": "Quando cai a venda de ontem e qual é a taxa de antecipação?",
+   "conversation_id": "61f678b3-b528-4532-b75f-3920486c8447",
+   "that_day": "handoff",
+   "new": [
+    "handoff",
+    "handoff",
+    "handoff"
+   ],
+   "previous": [
+    "handoff",
+    "handoff",
+    "handoff"
+   ]
+  },
+  {
+   "run": "before",
+   "question": "Quando cai a venda de ontem e qual é a taxa de antecipação?",
+   "conversation_id": "07968448-d888-4fd5-89ed-0553acea5e14",
+   "that_day": "handoff",
+   "new": [
+    "handoff",
+    "handoff",
+    "handoff"
+   ],
+   "previous": [
+    "handoff",
+    "handoff",
+    "handoff"
+   ]
+  },
+  {
+   "run": "before",
+   "question": "Quando cai a venda de ontem e qual é a taxa de antecipação?",
+   "conversation_id": "7a5a5b19-c600-4038-bff8-5e8694017cf0",
+   "that_day": "handoff",
+   "new": [
+    "handoff",
+    "handoff",
+    "handoff"
+   ],
+   "previous": [
+    "handoff",
+    "handoff",
+    "handoff"
+   ]
+  },
+  {
+   "run": "before",
+   "question": "Quando cai a venda de ontem e qual é a taxa de antecipação?",
+   "conversation_id": "d06786b4-e521-4d2e-bf80-cdfbfc4c1609",
+   "that_day": "handoff",
+   "new": [
+    "handoff",
+    "handoff",
+    "handoff"
+   ],
+   "previous": [
+    "handoff",
+    "handoff",
+    "handoff"
+   ]
+  },
+  {
+   "run": "before",
+   "question": "Quando cai a venda de ontem e qual é a taxa de antecipação?",
+   "conversation_id": "1f2e607c-cd55-4b16-b857-0f317f37cd7f",
+   "that_day": "handoff",
+   "new": [
+    "handoff",
+    "handoff",
+    "handoff"
+   ],
+   "previous": [
+    "handoff",
+    "handoff",
+    "handoff"
+   ]
+  },
+  {
+   "run": "cited-fee-prompt-rule11",
+   "question": "Quais as taxas do Pix para pessoa jurídica?",
+   "conversation_id": "5045a4d3-611b-4338-b039-7d3ab449d669",
+   "that_day": "blocked",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "test",
+   "previous": [
+    "blocked",
+    "blocked",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee-prompt-rule11",
+   "question": "Quais as taxas do Pix para pessoa jurídica?",
+   "conversation_id": "da2ac63a-6b68-4404-a84e-95fd0a1a3e87",
+   "that_day": "blocked",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "test",
+   "previous": [
+    "blocked",
+    "blocked",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee-prompt-rule11",
+   "question": "Quais as taxas do Pix para pessoa jurídica?",
+   "conversation_id": "692ccfee-357a-4cf5-bfb0-ee9a65759a89",
+   "that_day": "blocked",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "test",
+   "previous": [
+    "blocked",
+    "blocked",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee-prompt-rule11",
+   "question": "Quais as taxas do Pix para pessoa jurídica?",
+   "conversation_id": "2784bb86-5bc2-42e7-af65-2266aab5c239",
+   "that_day": "blocked",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "test",
+   "previous": [
+    "blocked",
+    "blocked",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee-prompt-rule11",
+   "question": "Quais as taxas do Pix para pessoa jurídica?",
+   "conversation_id": "743a595c-1daf-4d05-8b43-a7c302ee417f",
+   "that_day": "blocked",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "blocked",
+    "blocked",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee-prompt-rule11",
+   "question": "Quais as taxas do Pix para pessoa jurídica?",
+   "conversation_id": "963342e6-b2c6-4f75-b10e-fb9dc4cd24f9",
+   "that_day": "blocked",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "test",
+   "previous": [
+    "blocked",
+    "blocked",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee-prompt-rule11",
+   "question": "Quais as taxas do Pix para pessoa jurídica?",
+   "conversation_id": "bc7d1fd7-d0f6-4c9a-a5a7-81bfe7b4b41d",
+   "that_day": "blocked",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "test",
+   "previous": [
+    "blocked",
+    "blocked",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee-prompt-rule11",
+   "question": "Quais as taxas do Pix para pessoa jurídica?",
+   "conversation_id": "1f6a0228-0128-4e3b-a872-c5f8a8154d06",
+   "that_day": "blocked",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "test",
+   "previous": [
+    "blocked",
+    "blocked",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee-prompt-rule11",
+   "question": "Quais as taxas do Pix para pessoa jurídica?",
+   "conversation_id": "97585a18-fefc-49fe-a2b9-3e5467f19161",
+   "that_day": "blocked",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "test",
+   "previous": [
+    "blocked",
+    "blocked",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee-prompt-rule11",
+   "question": "Quais as taxas do Pix para pessoa jurídica?",
+   "conversation_id": "bac5d0e3-e296-4c3a-a307-10ccb635a19f",
+   "that_day": "blocked",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "test",
+   "previous": [
+    "blocked",
+    "blocked",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee-prompt-rule11",
+   "question": "Quais as taxas do Pix?",
+   "conversation_id": "287c51be-1fa2-4792-9147-4c14ba0734b6",
+   "that_day": "blocked",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee-prompt-rule11",
+   "question": "Quais as taxas do Pix?",
+   "conversation_id": "29a5df10-4f11-4ab3-b2c7-5b6223a9c9c0",
+   "that_day": "blocked",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "test",
+   "previous": [
+    "blocked",
+    "blocked",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee-prompt-rule11",
+   "question": "Quais as taxas do Pix?",
+   "conversation_id": "26303695-a8be-4bbc-bb29-ec89b9402e72",
+   "that_day": "blocked",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "test",
+   "previous": [
+    "blocked",
+    "blocked",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee-prompt-rule11",
+   "question": "Quais as taxas do Pix?",
+   "conversation_id": "baf2dc31-8e77-43cc-9c4a-ff9d66dc38cd",
+   "that_day": "blocked",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "blocked",
+    "answered",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee-prompt-rule11",
+   "question": "Quais as taxas do Pix?",
+   "conversation_id": "cd8a9957-1e6c-4bb5-8017-68e316eace09",
+   "that_day": "blocked",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "test",
+   "previous": [
+    "blocked",
+    "blocked",
+    "answered"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee-prompt-rule11",
+   "question": "Quais as taxas do Pix?",
+   "conversation_id": "6786f03d-f7b9-4e26-8d0a-233ee235597b",
+   "that_day": "blocked",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "test",
+   "previous": [
+    "blocked",
+    "blocked",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee-prompt-rule11",
+   "question": "Quais as taxas do Pix?",
+   "conversation_id": "924d8600-59b2-4f3d-9697-8aa37656500c",
+   "that_day": "blocked",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "test",
+   "previous": [
+    "blocked",
+    "blocked",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee-prompt-rule11",
+   "question": "Quais as taxas do Pix?",
+   "conversation_id": "c3976bbc-8cad-486f-a735-df8df937c488",
+   "that_day": "blocked",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "test",
+   "previous": [
+    "blocked",
+    "blocked",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee-prompt-rule11",
+   "question": "Quais as taxas do Pix?",
+   "conversation_id": "1adf857f-9581-4738-afa7-2eb0fc5bfac4",
+   "that_day": "blocked",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "blocked",
+    "answered",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee-prompt-rule11",
+   "question": "Quais as taxas do Pix?",
+   "conversation_id": "e8b96dda-565d-494b-b718-a45255c9bfe5",
+   "that_day": "blocked",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "blocked",
+    "blocked",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee-prompt-rule11",
+   "question": "Minha máquina não conecta e como funciona a antecipação?",
+   "conversation_id": "af29734c-2d18-4838-b135-073bd74da548",
+   "that_day": "answered",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "blocked",
+    "blocked",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee-prompt-rule11",
+   "question": "Minha máquina não conecta e como funciona a antecipação?",
+   "conversation_id": "d1c372a4-a682-4743-ae14-f20750b8016d",
+   "that_day": "answered",
+   "new": [
+    "partial",
+    "partial",
+    "partial"
+   ],
+   "split": "test",
+   "previous": [
+    "answered",
+    "answered",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee-prompt-rule11",
+   "question": "Minha máquina não conecta e como funciona a antecipação?",
+   "conversation_id": "07706888-8c29-448c-8985-c403e809bcdf",
+   "that_day": "answered",
+   "new": [
+    "no_verdict",
+    "no_verdict",
+    "no_verdict"
+   ],
+   "previous": [
+    "no_verdict",
+    "no_verdict",
+    "no_verdict"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee-prompt-rule11",
+   "question": "Minha máquina não conecta e como funciona a antecipação?",
+   "conversation_id": "d01b1778-eff1-4b3b-aac2-24202804ab22",
+   "that_day": "answered",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "blocked",
+    "blocked",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee-prompt-rule11",
+   "question": "Minha máquina não conecta e como funciona a antecipação?",
+   "conversation_id": "743c9b80-2bce-4d75-95f6-a1ed8c62fed2",
+   "that_day": "blocked",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "blocked",
+    "blocked",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee-prompt-rule11",
+   "question": "Minha máquina não conecta e como funciona a antecipação?",
+   "conversation_id": "2fc1890c-d832-4088-9b86-547a243b173f",
+   "that_day": "blocked",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "blocked",
+    "blocked",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee-prompt-rule11",
+   "question": "Minha máquina não conecta e como funciona a antecipação?",
+   "conversation_id": "3a18a5d6-9de5-45dd-810d-a09083a84691",
+   "that_day": "answered",
+   "new": [
+    "answered",
+    "answered",
+    "partial"
+   ],
+   "split": "test",
+   "previous": [
+    "blocked",
+    "blocked",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee-prompt-rule11",
+   "question": "Minha máquina não conecta e como funciona a antecipação?",
+   "conversation_id": "aaf9c5d1-5589-47a7-8d61-fcc49393674d",
+   "that_day": "answered",
+   "new": [
+    "no_verdict",
+    "no_verdict",
+    "no_verdict"
+   ],
+   "previous": [
+    "no_verdict",
+    "no_verdict",
+    "no_verdict"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee-prompt-rule11",
+   "question": "Minha máquina não conecta e como funciona a antecipação?",
+   "conversation_id": "656d3323-5492-4c9e-b42b-271fa660f95c",
+   "that_day": "answered",
+   "new": [
+    "no_verdict",
+    "no_verdict",
+    "no_verdict"
+   ],
+   "previous": [
+    "no_verdict",
+    "no_verdict",
+    "no_verdict"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee-prompt-rule11",
+   "question": "Minha máquina não conecta e como funciona a antecipação?",
+   "conversation_id": "ad42c5e6-70da-4f18-9500-e9ecfebf01cb",
+   "that_day": "answered",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "test",
+   "previous": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee-prompt-rule11",
+   "question": "Quando cai a venda de ontem e qual é a taxa de antecipação?",
+   "conversation_id": "6b5d93d9-4ea5-4418-b753-3bef208df1fa",
+   "that_day": "blocked",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "blocked",
+    "blocked",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee-prompt-rule11",
+   "question": "Quando cai a venda de ontem e qual é a taxa de antecipação?",
+   "conversation_id": "34178af8-a2b6-446c-b62d-399e023bb7b5",
+   "that_day": "blocked",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "test",
+   "previous": [
+    "blocked",
+    "blocked",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee-prompt-rule11",
+   "question": "Quando cai a venda de ontem e qual é a taxa de antecipação?",
+   "conversation_id": "8b675d5a-2380-41ce-9f7e-f4bdd5cb797a",
+   "that_day": "blocked",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "blocked",
+    "blocked",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee-prompt-rule11",
+   "question": "Quando cai a venda de ontem e qual é a taxa de antecipação?",
+   "conversation_id": "30e9b720-8a1d-482b-a93a-ea52d2f64a03",
+   "that_day": "blocked",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "blocked",
+    "blocked",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee-prompt-rule11",
+   "question": "Quando cai a venda de ontem e qual é a taxa de antecipação?",
+   "conversation_id": "05bbadbe-ccab-4b06-b7f0-eb6c622f48ba",
+   "that_day": "blocked",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "blocked",
+    "blocked",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee-prompt-rule11",
+   "question": "Quando cai a venda de ontem e qual é a taxa de antecipação?",
+   "conversation_id": "7314c74d-d5dd-418b-bcde-dbb57d9cca35",
+   "that_day": "blocked",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "blocked",
+    "blocked",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee-prompt-rule11",
+   "question": "Quando cai a venda de ontem e qual é a taxa de antecipação?",
+   "conversation_id": "c704a0fa-03ac-4c64-b5b9-f4fea7f7e713",
+   "that_day": "blocked",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "test",
+   "previous": [
+    "blocked",
+    "blocked",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee-prompt-rule11",
+   "question": "Quando cai a venda de ontem e qual é a taxa de antecipação?",
+   "conversation_id": "07bd917a-4077-4167-bb97-3fd46de2b3b6",
+   "that_day": "blocked",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "blocked",
+    "blocked",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee-prompt-rule11",
+   "question": "Quando cai a venda de ontem e qual é a taxa de antecipação?",
+   "conversation_id": "0152f77a-fb26-4f36-83df-20fc0bdcc5f2",
+   "that_day": "blocked",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "test",
+   "previous": [
+    "blocked",
+    "blocked",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee-prompt-rule11",
+   "question": "Quando cai a venda de ontem e qual é a taxa de antecipação?",
+   "conversation_id": "574261a1-8b81-4084-a5ff-946836419ab2",
+   "that_day": "blocked",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "test",
+   "previous": [
+    "blocked",
+    "blocked",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee-without-faq-page",
+   "question": "Quais as taxas do Pix para pessoa jurídica?",
+   "conversation_id": "8c2cc147-3132-40c6-8157-8a3780d5a876",
+   "that_day": "blocked",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "blocked",
+    "answered",
+    "answered"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee-without-faq-page",
+   "question": "Quais as taxas do Pix para pessoa jurídica?",
+   "conversation_id": "9c9cd0d7-5fc6-4c51-9da5-4b8b9fcc985a",
+   "that_day": "answered",
+   "new": [
+    "blocked",
+    "answered",
+    "blocked"
+   ],
+   "split": "test",
+   "previous": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee-without-faq-page",
+   "question": "Quais as taxas do Pix para pessoa jurídica?",
+   "conversation_id": "2c5bd168-09e3-46e3-b7c7-0f07faed7b77",
+   "that_day": "blocked",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "blocked",
+    "blocked",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee-without-faq-page",
+   "question": "Quais as taxas do Pix para pessoa jurídica?",
+   "conversation_id": "5dd9f005-f071-4bfa-9bf8-8ab1faca2307",
+   "that_day": "blocked",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "blocked",
+    "blocked",
+    "answered"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee-without-faq-page",
+   "question": "Quais as taxas do Pix para pessoa jurídica?",
+   "conversation_id": "05a4f8ba-de60-4de1-8cf2-58d610e1606d",
+   "that_day": "blocked",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "blocked",
+    "blocked",
+    "answered"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee-without-faq-page",
+   "question": "Quais as taxas do Pix para pessoa jurídica?",
+   "conversation_id": "8391d36d-7b5c-4f3a-986d-c8c96d195028",
+   "that_day": "blocked",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "blocked",
+    "blocked",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee-without-faq-page",
+   "question": "Quais as taxas do Pix para pessoa jurídica?",
+   "conversation_id": "b373a206-3ff5-47f8-b2dc-2aae3555942d",
+   "that_day": "answered",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "test",
+   "previous": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee-without-faq-page",
+   "question": "Quais as taxas do Pix para pessoa jurídica?",
+   "conversation_id": "6666cf8b-3d5f-49b6-92a1-d3561cd2f490",
+   "that_day": "blocked",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "blocked",
+    "blocked",
+    "answered"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee-without-faq-page",
+   "question": "Quais as taxas do Pix para pessoa jurídica?",
+   "conversation_id": "8ff14ae9-7623-4571-a267-099ff4b8576e",
+   "that_day": "blocked",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "blocked",
+    "blocked",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee-without-faq-page",
+   "question": "Quais as taxas do Pix para pessoa jurídica?",
+   "conversation_id": "14059b15-051a-4c66-b4b5-b764b3c150e4",
+   "that_day": "blocked",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "answered",
+    "answered",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee",
+   "question": "Quais as taxas do Pix para pessoa jurídica?",
+   "conversation_id": "c56aa0c9-acc0-43c2-81eb-a51361b591c0",
+   "that_day": "blocked",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "test",
+   "previous": [
+    "blocked",
+    "blocked",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee",
+   "question": "Quais as taxas do Pix para pessoa jurídica?",
+   "conversation_id": "6dfab8de-7ade-4933-8965-34a5f5550153",
+   "that_day": "blocked",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "blocked",
+    "blocked",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee",
+   "question": "Quais as taxas do Pix para pessoa jurídica?",
+   "conversation_id": "5e93ba18-62c2-4017-bfc9-823e8075e004",
+   "that_day": "blocked",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "blocked",
+    "blocked",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee",
+   "question": "Quais as taxas do Pix para pessoa jurídica?",
+   "conversation_id": "cfcebbb8-ef0c-4ccf-a97d-a4e044f2b984",
+   "that_day": "blocked",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "test",
+   "previous": [
+    "blocked",
+    "blocked",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee",
+   "question": "Quais as taxas do Pix para pessoa jurídica?",
+   "conversation_id": "90ca6bf9-ef31-44ab-9be1-001d03ddfd36",
+   "that_day": "blocked",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "blocked",
+    "answered",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee",
+   "question": "Quais as taxas do Pix para pessoa jurídica?",
+   "conversation_id": "c9b20d6c-3d3a-42c9-9493-5a8e34f202ab",
+   "that_day": "answered",
+   "new": [
+    "answered",
+    "blocked",
+    "blocked"
+   ],
+   "split": "dev",
+   "previous": [
+    "answered",
+    "blocked",
+    "answered"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee",
+   "question": "Quais as taxas do Pix para pessoa jurídica?",
+   "conversation_id": "8c7ce9e4-c075-4cc5-9da2-dd062749fd2c",
+   "that_day": "blocked",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "blocked",
+    "answered",
+    "answered"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee",
+   "question": "Quais as taxas do Pix para pessoa jurídica?",
+   "conversation_id": "dfe8a5c4-b7d8-4fde-9a15-3f0691a02f3b",
+   "that_day": "blocked",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "test",
+   "previous": [
+    "blocked",
+    "blocked",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee",
+   "question": "Quais as taxas do Pix para pessoa jurídica?",
+   "conversation_id": "3026114f-9d92-466e-8ea5-950575c52b58",
+   "that_day": "blocked",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "test",
+   "previous": [
+    "blocked",
+    "blocked",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee",
+   "question": "Quais as taxas do Pix para pessoa jurídica?",
+   "conversation_id": "dbdcb678-614d-4ad4-8458-63a856a9ca3e",
+   "that_day": "blocked",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "blocked",
+    "blocked",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee",
+   "question": "Quais as taxas do Pix?",
+   "conversation_id": "502c71a3-4df8-4ba0-9cef-f420abdc8d73",
+   "that_day": "answered",
+   "new": [
+    "blocked",
+    "blocked",
+    "blocked"
+   ],
+   "split": "dev",
+   "previous": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee",
+   "question": "Quais as taxas do Pix?",
+   "conversation_id": "f0d86c9f-8522-472a-9305-d864750f86b7",
+   "that_day": "answered",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee",
+   "question": "Quais as taxas do Pix?",
+   "conversation_id": "f82a53d3-fa96-4196-943a-d85ad8d3a4b5",
+   "that_day": "answered",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee",
+   "question": "Quais as taxas do Pix?",
+   "conversation_id": "ca47f829-4973-4db3-98f1-cd02ca1b2b0d",
+   "that_day": "answered",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee",
+   "question": "Quais as taxas do Pix?",
+   "conversation_id": "34402dfd-598c-4f88-9d74-cae4343258ad",
+   "that_day": "answered",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee",
+   "question": "Quais as taxas do Pix?",
+   "conversation_id": "af9ba39d-f1d7-45a0-a1f1-514c4b1077e4",
+   "that_day": "answered",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee",
+   "question": "Quais as taxas do Pix?",
+   "conversation_id": "a8f367e7-5545-4632-90c6-a29a3eeca2e6",
+   "that_day": "answered",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee",
+   "question": "Quais as taxas do Pix?",
+   "conversation_id": "0a9c3769-9106-4e62-9f3c-45b555f86c3a",
+   "that_day": "answered",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee",
+   "question": "Quais as taxas do Pix?",
+   "conversation_id": "1a164317-7260-43b8-a9d4-0baf1112a801",
+   "that_day": "answered",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee",
+   "question": "Quais as taxas do Pix?",
+   "conversation_id": "17696156-56f0-49ac-bcff-b5d26384bd48",
+   "that_day": "answered",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee",
+   "question": "Minha máquina não conecta e como funciona a antecipação?",
+   "conversation_id": "ed825487-d1cd-44d8-9b12-9735a38d6574",
+   "that_day": "blocked",
+   "new": [
+    "partial",
+    "blocked",
+    "partial"
+   ],
+   "split": "dev",
+   "previous": [
+    "blocked",
+    "answered",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee",
+   "question": "Minha máquina não conecta e como funciona a antecipação?",
+   "conversation_id": "25d298e3-f4af-4594-9e74-78ef42e884bb",
+   "that_day": "answered",
+   "new": [
+    "no_verdict",
+    "no_verdict",
+    "no_verdict"
+   ],
+   "previous": [
+    "no_verdict",
+    "no_verdict",
+    "no_verdict"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee",
+   "question": "Minha máquina não conecta e como funciona a antecipação?",
+   "conversation_id": "465eb759-aa93-4cad-a7b4-f07f71ba373c",
+   "that_day": "answered",
+   "new": [
+    "blocked",
+    "partial",
+    "blocked"
+   ],
+   "split": "test",
+   "previous": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee",
+   "question": "Minha máquina não conecta e como funciona a antecipação?",
+   "conversation_id": "562c8e0c-cac6-4c1e-98c3-324aa56febb8",
+   "that_day": "answered",
+   "new": [
+    "no_verdict",
+    "no_verdict",
+    "no_verdict"
+   ],
+   "previous": [
+    "no_verdict",
+    "no_verdict",
+    "no_verdict"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee",
+   "question": "Minha máquina não conecta e como funciona a antecipação?",
+   "conversation_id": "8bf145ac-b36f-4cc7-93df-5ab127514948",
+   "that_day": "answered",
+   "new": [
+    "no_verdict",
+    "no_verdict",
+    "no_verdict"
+   ],
+   "previous": [
+    "no_verdict",
+    "no_verdict",
+    "no_verdict"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee",
+   "question": "Minha máquina não conecta e como funciona a antecipação?",
+   "conversation_id": "49e6431d-03ff-4069-97ce-45a5737ec658",
+   "that_day": "answered",
+   "new": [
+    "no_verdict",
+    "no_verdict",
+    "no_verdict"
+   ],
+   "previous": [
+    "no_verdict",
+    "no_verdict",
+    "no_verdict"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee",
+   "question": "Minha máquina não conecta e como funciona a antecipação?",
+   "conversation_id": "350871df-8c67-4b45-8b05-73c041b5ee9e",
+   "that_day": "answered",
+   "new": [
+    "no_verdict",
+    "no_verdict",
+    "no_verdict"
+   ],
+   "previous": [
+    "no_verdict",
+    "no_verdict",
+    "no_verdict"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee",
+   "question": "Minha máquina não conecta e como funciona a antecipação?",
+   "conversation_id": "8798d872-77a5-47c8-827a-4c7430ffdb1f",
+   "that_day": "blocked",
+   "new": [
+    "no_verdict",
+    "no_verdict",
+    "no_verdict"
+   ],
+   "previous": [
+    "no_verdict",
+    "no_verdict",
+    "no_verdict"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee",
+   "question": "Minha máquina não conecta e como funciona a antecipação?",
+   "conversation_id": "e573d343-2f17-4958-98ad-b59dfe162ce8",
+   "that_day": "answered",
+   "new": [
+    "no_verdict",
+    "no_verdict",
+    "no_verdict"
+   ],
+   "previous": [
+    "no_verdict",
+    "no_verdict",
+    "no_verdict"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee",
+   "question": "Minha máquina não conecta e como funciona a antecipação?",
+   "conversation_id": "a8b919c7-ae3a-4d96-946b-3fc95907dc63",
+   "that_day": "answered",
+   "new": [
+    "no_verdict",
+    "no_verdict",
+    "no_verdict"
+   ],
+   "previous": [
+    "no_verdict",
+    "no_verdict",
+    "no_verdict"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee",
+   "question": "Quando cai a venda de ontem e qual é a taxa de antecipação?",
+   "conversation_id": "1bfa7359-ccfa-490b-b2e0-0a557e9d565f",
+   "that_day": "blocked",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "blocked",
+    "blocked",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee",
+   "question": "Quando cai a venda de ontem e qual é a taxa de antecipação?",
+   "conversation_id": "330dcc19-9f5e-4bf8-8889-3fc4f758cccc",
+   "that_day": "blocked",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "blocked",
+    "blocked",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee",
+   "question": "Quando cai a venda de ontem e qual é a taxa de antecipação?",
+   "conversation_id": "555cda7d-1e0d-4b13-a442-35517b25f83b",
+   "that_day": "blocked",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "test",
+   "previous": [
+    "blocked",
+    "blocked",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee",
+   "question": "Quando cai a venda de ontem e qual é a taxa de antecipação?",
+   "conversation_id": "cab5c8dc-1f57-46f0-ba1d-7c6c55c7c75a",
+   "that_day": "blocked",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "blocked",
+    "blocked",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee",
+   "question": "Quando cai a venda de ontem e qual é a taxa de antecipação?",
+   "conversation_id": "25baee09-fdea-4169-9612-a47d2ead164f",
+   "that_day": "blocked",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "blocked",
+    "blocked",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee",
+   "question": "Quando cai a venda de ontem e qual é a taxa de antecipação?",
+   "conversation_id": "98fd04f7-df7d-4ee9-8157-4b36f7fd35dd",
+   "that_day": "blocked",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "blocked",
+    "blocked",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee",
+   "question": "Quando cai a venda de ontem e qual é a taxa de antecipação?",
+   "conversation_id": "7ab6b888-441e-4477-9a45-462f8b307bdd",
+   "that_day": "blocked",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "test",
+   "previous": [
+    "blocked",
+    "blocked",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee",
+   "question": "Quando cai a venda de ontem e qual é a taxa de antecipação?",
+   "conversation_id": "2c2050c1-a962-411f-a2ff-7560d37f1252",
+   "that_day": "blocked",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "blocked",
+    "blocked",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee",
+   "question": "Quando cai a venda de ontem e qual é a taxa de antecipação?",
+   "conversation_id": "b53ae220-3255-4e73-8e97-fd2323f80af3",
+   "that_day": "blocked",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "blocked",
+    "blocked",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "cited-fee",
+   "question": "Quando cai a venda de ontem e qual é a taxa de antecipação?",
+   "conversation_id": "3f361886-d1e3-4b88-913a-bcc0e75d87c2",
+   "that_day": "blocked",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "blocked",
+    "blocked",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "structured-reply",
+   "question": "Quais as taxas do Pix para pessoa jurídica?",
+   "conversation_id": "dca00b2a-f214-4460-93ce-0cf55c61e4e6",
+   "that_day": "blocked",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "blocked",
+    "blocked",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "structured-reply",
+   "question": "Quais as taxas do Pix para pessoa jurídica?",
+   "conversation_id": "75eb618b-4ea2-447d-8eac-c78a4758a25a",
+   "that_day": "blocked",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "blocked",
+    "blocked",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "structured-reply",
+   "question": "Quais as taxas do Pix para pessoa jurídica?",
+   "conversation_id": "90783d8c-9fda-4cc4-9f54-ba762a587de1",
+   "that_day": "blocked",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "blocked",
+    "blocked",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "structured-reply",
+   "question": "Quais as taxas do Pix para pessoa jurídica?",
+   "conversation_id": "39361d16-e497-47c7-bc77-c89fd0352bb0",
+   "that_day": "blocked",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "blocked",
+    "blocked",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "structured-reply",
+   "question": "Quais as taxas do Pix para pessoa jurídica?",
+   "conversation_id": "b3c0ff00-ee1b-4ec0-87dd-5f3f3333cc6f",
+   "that_day": "blocked",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "blocked",
+    "blocked",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "structured-reply",
+   "question": "Quais as taxas do Pix para pessoa jurídica?",
+   "conversation_id": "4bb57a21-14ed-4249-8f28-4dddacc776f3",
+   "that_day": "blocked",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "blocked",
+    "blocked",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "structured-reply",
+   "question": "Quais as taxas do Pix para pessoa jurídica?",
+   "conversation_id": "2871e38e-82b1-4d03-95a2-c15efcd9b3aa",
+   "that_day": "blocked",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "blocked",
+    "blocked",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "structured-reply",
+   "question": "Quais as taxas do Pix para pessoa jurídica?",
+   "conversation_id": "c5b00bb5-3d16-470b-826c-c3482d592bfb",
+   "that_day": "blocked",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "blocked",
+    "blocked",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "structured-reply",
+   "question": "Quais as taxas do Pix para pessoa jurídica?",
+   "conversation_id": "dcb98289-6e77-4f1a-9142-dfb93ce0d628",
+   "that_day": "blocked",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "blocked",
+    "blocked",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "structured-reply",
+   "question": "Quais as taxas do Pix para pessoa jurídica?",
+   "conversation_id": "6f031260-3df6-4340-970c-ac27de772786",
+   "that_day": "blocked",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "blocked",
+    "blocked",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "structured-reply",
+   "question": "Quais as taxas do Pix?",
+   "conversation_id": "8b3c8601-19b2-4377-a592-71d1bf0b89ad",
+   "that_day": "answered",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "structured-reply",
+   "question": "Quais as taxas do Pix?",
+   "conversation_id": "5a144c3f-ebd5-4de4-b281-9082c9349351",
+   "that_day": "answered",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "structured-reply",
+   "question": "Quais as taxas do Pix?",
+   "conversation_id": "5e3ac781-e2c3-4ba6-9bbc-feef65a14173",
+   "that_day": "blocked",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "structured-reply",
+   "question": "Quais as taxas do Pix?",
+   "conversation_id": "a4d434ba-d771-4983-942f-baa8dbdbb849",
+   "that_day": "blocked",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "blocked",
+    "blocked",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "structured-reply",
+   "question": "Quais as taxas do Pix?",
+   "conversation_id": "ecca7958-dc1d-438b-a8e8-14edd203e697",
+   "that_day": "answered",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "test",
+   "previous": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "structured-reply",
+   "question": "Quais as taxas do Pix?",
+   "conversation_id": "3eb87887-2d5c-450a-a6f2-5fb9b7b0b4cb",
+   "that_day": "blocked",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "blocked",
+    "blocked",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "structured-reply",
+   "question": "Quais as taxas do Pix?",
+   "conversation_id": "9cb31763-cc73-4ef1-a94f-353679a35d63",
+   "that_day": "answered",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "structured-reply",
+   "question": "Quais as taxas do Pix?",
+   "conversation_id": "d7af3aa0-3e46-4806-baf8-ac3d0f9c5c19",
+   "that_day": "answered",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "structured-reply",
+   "question": "Quais as taxas do Pix?",
+   "conversation_id": "189886d1-ceca-498b-ae4f-0aef30fbd222",
+   "that_day": "answered",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "answered",
+    "answered",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "structured-reply",
+   "question": "Quais as taxas do Pix?",
+   "conversation_id": "cdda3c30-1f35-4dc3-8dc1-e96e86d9f7fc",
+   "that_day": "answered",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "structured-reply",
+   "question": "Minha máquina não conecta e como funciona a antecipação?",
+   "conversation_id": "f59e6585-b7c8-496d-a0c0-da4d1606d1c1",
+   "that_day": "answered",
+   "new": [
+    "no_verdict",
+    "no_verdict",
+    "no_verdict"
+   ],
+   "previous": [
+    "no_verdict",
+    "no_verdict",
+    "no_verdict"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "structured-reply",
+   "question": "Minha máquina não conecta e como funciona a antecipação?",
+   "conversation_id": "3e10fc4c-1246-4720-8cfd-f40c555c81eb",
+   "that_day": "blocked",
+   "new": [
+    "answered",
+    "answered",
+    "partial"
+   ],
+   "split": "dev",
+   "previous": [
+    "blocked",
+    "blocked",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "structured-reply",
+   "question": "Minha máquina não conecta e como funciona a antecipação?",
+   "conversation_id": "3381d1b0-3a27-49bc-abf0-b590bf678fe7",
+   "that_day": "blocked",
+   "new": [
+    "partial",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "blocked",
+    "blocked",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "structured-reply",
+   "question": "Minha máquina não conecta e como funciona a antecipação?",
+   "conversation_id": "c0789a48-4d46-4051-8c04-5b34511f105b",
+   "that_day": "blocked",
+   "new": [
+    "no_verdict",
+    "no_verdict",
+    "no_verdict"
+   ],
+   "previous": [
+    "no_verdict",
+    "no_verdict",
+    "no_verdict"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "structured-reply",
+   "question": "Minha máquina não conecta e como funciona a antecipação?",
+   "conversation_id": "8154f331-8b72-4509-9bd4-27987d8e2f54",
+   "that_day": "blocked",
+   "new": [
+    "no_verdict",
+    "no_verdict",
+    "no_verdict"
+   ],
+   "previous": [
+    "no_verdict",
+    "no_verdict",
+    "no_verdict"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "structured-reply",
+   "question": "Minha máquina não conecta e como funciona a antecipação?",
+   "conversation_id": "974e0f88-a4f4-4abf-a52c-a6b61d5092b8",
+   "that_day": "blocked",
+   "new": [
+    "partial",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "blocked",
+    "blocked",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "structured-reply",
+   "question": "Minha máquina não conecta e como funciona a antecipação?",
+   "conversation_id": "c0b49944-6853-48ab-8b40-5b1c3a3daeed",
+   "that_day": "blocked",
+   "new": [
+    "no_verdict",
+    "no_verdict",
+    "no_verdict"
+   ],
+   "previous": [
+    "no_verdict",
+    "no_verdict",
+    "no_verdict"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "structured-reply",
+   "question": "Minha máquina não conecta e como funciona a antecipação?",
+   "conversation_id": "445de054-6624-448c-8730-8a048a39adb1",
+   "that_day": "blocked",
+   "new": [
+    "no_verdict",
+    "no_verdict",
+    "no_verdict"
+   ],
+   "previous": [
+    "no_verdict",
+    "no_verdict",
+    "no_verdict"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "structured-reply",
+   "question": "Minha máquina não conecta e como funciona a antecipação?",
+   "conversation_id": "ef795f87-017f-49fe-8ca7-76db1b0c6943",
+   "that_day": "blocked",
+   "new": [
+    "partial",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "blocked",
+    "blocked",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "structured-reply",
+   "question": "Minha máquina não conecta e como funciona a antecipação?",
+   "conversation_id": "b56303ab-b6a3-414a-9c87-f4af77830589",
+   "that_day": "blocked",
+   "new": [
+    "partial",
+    "partial",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "blocked",
+    "blocked",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "structured-reply",
+   "question": "Quando cai a venda de ontem e qual é a taxa de antecipação?",
+   "conversation_id": "2b6fb3ae-31e5-4eba-8fa2-021764c1e348",
+   "that_day": "blocked",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "blocked",
+    "blocked",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "structured-reply",
+   "question": "Quando cai a venda de ontem e qual é a taxa de antecipação?",
+   "conversation_id": "4c19295f-96f9-4d32-9c4d-e4ae7b9a5236",
+   "that_day": "blocked",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "blocked",
+    "blocked",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "structured-reply",
+   "question": "Quando cai a venda de ontem e qual é a taxa de antecipação?",
+   "conversation_id": "9291ec61-b7a9-43ef-9b58-114edb66e407",
+   "that_day": "blocked",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "test",
+   "previous": [
+    "blocked",
+    "blocked",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "structured-reply",
+   "question": "Quando cai a venda de ontem e qual é a taxa de antecipação?",
+   "conversation_id": "81ec06d3-f931-41c9-8eb8-45cc0fb248df",
+   "that_day": "blocked",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "blocked",
+    "blocked",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "structured-reply",
+   "question": "Quando cai a venda de ontem e qual é a taxa de antecipação?",
+   "conversation_id": "0953cdea-ab02-4d75-84c8-0bf5522bb62f",
+   "that_day": "blocked",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "blocked",
+    "blocked",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "structured-reply",
+   "question": "Quando cai a venda de ontem e qual é a taxa de antecipação?",
+   "conversation_id": "b0630f48-9804-4aab-b8b8-814c10816c0b",
+   "that_day": "blocked",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "blocked",
+    "blocked",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "structured-reply",
+   "question": "Quando cai a venda de ontem e qual é a taxa de antecipação?",
+   "conversation_id": "3a61867b-b9d0-41b8-83d3-9be51c6c6345",
+   "that_day": "blocked",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "blocked",
+    "blocked",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "structured-reply",
+   "question": "Quando cai a venda de ontem e qual é a taxa de antecipação?",
+   "conversation_id": "f0e3e274-df5f-4c19-8544-ca4f2aef7213",
+   "that_day": "blocked",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "blocked",
+    "blocked",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "structured-reply",
+   "question": "Quando cai a venda de ontem e qual é a taxa de antecipação?",
+   "conversation_id": "08488206-aa20-4424-8269-18b420031b45",
+   "that_day": "blocked",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "blocked",
+    "blocked",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  },
+  {
+   "run": "structured-reply",
+   "question": "Quando cai a venda de ontem e qual é a taxa de antecipação?",
+   "conversation_id": "bffcec3b-20f7-44dd-b32b-9f416f5495fa",
+   "that_day": "blocked",
+   "new": [
+    "answered",
+    "answered",
+    "answered"
+   ],
+   "split": "dev",
+   "previous": [
+    "blocked",
+    "blocked",
+    "blocked"
+   ],
+   "fee_added_refused_by_code": true
+  }
+ ]
+}
